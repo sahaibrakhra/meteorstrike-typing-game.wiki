@@ -9,7 +9,7 @@ title: Functional Requirements
 | FR-2 | The game shall move asteroids downward from the top of the screen toward the planet at the bottom. | 3.1.1.2 |
 | FR-3 | If an asteroid reaches the planet before its word is typed, the game shall remove the asteroid and reduce the planet shield by one bar. | 3.1.1.2, 3.1.1.7 |
 | FR-4 | The game shall increase asteroid fall speed and spawn rate as the player destroys more asteroids within a level. | 3.1.1.4 |
-| FR-5 | The game shall draw words from a word bank of at least 200 words, grouped into difficulty tiers by length and complexity. | 3.1.1.3 |
+| FR-5 | The game shall draw words from a word bank of at least 1000 words, grouped into difficulty tiers by length and complexity. | 3.1.1.3 |
 | FR-6 | The game shall not repeat a word until at least 20 other words have been shown. | 3.1.1.3 |
 | FR-7 | The game shall provide at least three levels, each using harder word tiers and faster asteroids than the one before. | 3.1.1.4 |
 | FR-8 | The game shall mark a level complete when the player destroys 20 asteroids without losing all shield bars. | 3.1.1.4 |
