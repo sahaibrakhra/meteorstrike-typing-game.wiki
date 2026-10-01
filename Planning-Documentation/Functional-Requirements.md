@@ -115,3 +115,23 @@ title: Functional Requirements
 # Typing Statistics (3.1.12) 
 
 Typing statistics: Lifetime asteroids destroyed (words typed), lifetime Asteroid boosters used (capitalized words typed), lifetime bosses defeated, lifetime hours played (in level), lifetime incorrect keystrokes, best wpm in each level, best WPM of all time, accuracy: total correct characters divided by total characters typed. We will also include session versions of each of these statistics. 
+
+# Housekeeping & Error Handling (3.1.13)
+
+* **Resolution & Scaling:** The game application will be locked to a fixed window resolution (e.g., 1920x1080) to ensure that UI elements, typing prompts, and gameplay sprites scale correctly and consistently. 
+* **Menu Continuity:** A consistent exit/log-out button will be anchored in the top-left corner of the screen across all menus and interfaces. 
+
+
+* **Persistent Escapes:** Every screen within the application (including active gameplay, pause screens, settings, and error states) will feature clear, accessible navigation options, ensuring the user can always cleanly return to the main menu or previous screen without getting stuck. 
+* **Clean Exit Protocol:** Upon clicking the exit button, the application will intercept the closure and prompt the user with a dialog box confirming whether they wish to save their progress/data or exit without saving. 
+
+
+* **Data Integrity:** The application will safely write the relevant state data (e.g., high scores, current level, settings) to a local file based on the user's selection before fully terminating the application process, ensuring data is available upon the next launch. 
+* **Active Error Interception:** Any software errors raised by the application will immediately pause the active game state to prevent unhandled crashes to the desktop. 
+
+
+* **User Feedback:** The system will display a dedicated error screen containing a clear, simple English explanation of the fault, alongside a designated button that safely flushes the error and returns the user to the main menu.
+* **Sanitization:** All text fields requiring user input (such as player name entry for high scores) will be strictly validated to accept only expected character types (e.g., standard alphanumeric characters). 
+
+
+* **Fault Prevention:** Input fields will feature hard character limits to prevent buffer overflow vulnerabilities. Any invalid keystrokes will be immediately rejected or trigger a localized warning prompt to guide the user to the correct input format. 
