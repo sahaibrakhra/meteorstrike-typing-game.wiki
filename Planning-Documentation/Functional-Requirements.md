@@ -66,3 +66,5 @@ title: Functional Requirements
 |  |  |  |
 |  |  |  |
 
+
+## Player Screen (3.1.5)
