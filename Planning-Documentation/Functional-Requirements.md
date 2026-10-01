@@ -110,7 +110,23 @@ title: Functional Requirements
 * Record of completed levels. 
 * Current level: Game will be resumed at the start of their last level that is not yet completed. 
 * Typing statistics: Lifetime asteroids destroyed (words typed), lifetime Asteroid boosters used, lifetime bosses defeated, lifetime hours played, lifetime incorrect keystrokes, best wpm in each level, best WPM of all time . We will also include session versions of each of these statistics. 
-* Settings: account password, account name, gameplay difficulty, interface modification options, about. The user will be directed to a menu displaying profile, gameplay. The profile section will allow for password reset, username change. Gameplay will be used to modify difficulty and interface setup. There are two difficulties: normal & hardcore. Normal difficulty will 
+* Settings: account password, account name, gameplay difficulty, interface modification options, about. The user will be directed to a menu displaying profile, gameplay. The profile section will allow for password reset, username change. Gameplay will be used to modify difficulty and interface setup. There are two difficulties: normal & hardcore. 
+
+# Gameplay Screen (3.1.10)
+
+**Upon start game:**
+
+* Background image: The background image will be a night sky with stars.
+* Sprites:
+  * Asteroids will be falling down on the screen as sprites, and slowly rotating.
+  * The planet will be a sprite at the bottom of the screen that will get highlighted upon damage.
+* Words: Words will appear on the asteroid, each character is highlighted on asteroid as it is being typed out.
+* Score: Score will be displayed on the top right of the screen and will dynamically update.
+* Exit/Back button: Top left of the screen will have an exit to the main menu, with a confirmation prompt.
+* Powerups: Power ups will also be displayed in the game status bar at the bottom of the screen.
+* Current Lives/Health points: Health bar will appear at the bottom of the screen and will be the background of the status bar that will dynamically update and change color as health goes down.
+* Words per minute (WPM): WPM will be displayed also in the status bar
+* Game Over: Game over screen will appear upon level completion or no health remaining that shows the score and other game stats, alongside a button to go back to main menu, restart level or progress to new level (if applicable). This screen will be on top of the game screen as a smaller window.
 
 # Parental/Teacher Controls (3.1.11)
 
@@ -122,8 +138,7 @@ title: Functional Requirements
   * 
   * ◦ Statistics, this tab is for viewing a selected user's typing statistics and currect progress.
   * 
-  * ◦ Reset High Score Table, this tab is for resetting the high score table to the default high scores.
-    * 
+  * ◦ Reset High Score Table, this tab is for resetting the high score table to the default high scores. \*
 
 # Typing Statistics (3.1.12) 
 
