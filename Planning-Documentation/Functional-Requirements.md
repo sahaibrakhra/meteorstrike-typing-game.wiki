@@ -73,7 +73,7 @@ title: Functional Requirements
 
 **First screen that will pop up is the login screen. On login or guess play, the player screen will appear:**
 
-* Top right of the screen will show the player name and some minor statistics regarding player performance.                                                  
+* Top right of the screen will show the player name and some minor statistics regarding player performance.
 * Top left of the screen will show a logout button, parental controls button, and a help button.
 * Bottom of the screen will show a template planet that will dynamically update as levels are selected.
 * The top middle part of the screen will show the game title.
@@ -89,3 +89,16 @@ title: Functional Requirements
   If either username or password is entered incorrectly, an error message will be displayed.\
   If a user logs in successfully, they will be redirected to the player screen.\
   User can press esc key to get back to the main menu from the login screen.
+
+# Account Management (3.1.7)
+
+* On the main menu, a tab named **Profile** will have a sub-menu dedicated for all account management actions, within that sub-menu:
+  * Create new accounts, this tab is for creation of a new user account, user needs to provide his username and password.
+  * 
+  * Password reset, this tab is for resetting an existing user account, user needs to provide a correct username in order to reset the corresponding password. This action can only be performed by parents/teachers.
+  * 
+  * Stat reset, this tab is for resetting one user's existed statistics.
+  * 
+  * All of the above actions will be done via the GUI.
+
+* 
