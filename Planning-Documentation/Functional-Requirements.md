@@ -101,31 +101,17 @@ title: Functional Requirements
   * 
   * All of the above actions will be done via the GUI.
 
-(3.1.8) 
+# Saving Player Progress (3.1.8) 
 
 * The game will use an automatic saving model for which the game will only be saved upon successful completion of a level. 
-
-
 * Players will be notified of a save in progress via a concise message in the top-right corner stating “saving...”. Once the process is over, the message will be updated to say, “Game successfully saved.” 
-
-
 * The save file will contain: 
-
-
 * High scores on each level. 
-
-
 * Record of completed levels. 
-
-
 * Current level: Game will be resumed at the start of their last level that is not yet completed. 
-
-
 * Typing statistics: Lifetime asteroids destroyed (words typed), lifetime Asteroid boosters used, lifetime bosses defeated, lifetime hours played, lifetime incorrect keystrokes, best wpm in each level, best WPM of all time . We will also include session versions of each of these statistics. 
-
-
 * Settings: account password, account name, gameplay difficulty, interface modification options, about. The user will be directed to a menu displaying profile, gameplay. The profile section will allow for password reset, username change. Gameplay will be used to modify difficulty and interface setup. There are two difficulties: normal & hardcore. Normal difficulty will 
 
-(3.1.12) 
+# Typing Statistics (3.1.12) 
 
 Typing statistics: Lifetime asteroids destroyed (words typed), lifetime Asteroid boosters used (capitalized words typed), lifetime bosses defeated, lifetime hours played (in level), lifetime incorrect keystrokes, best wpm in each level, best WPM of all time, accuracy: total correct characters divided by total characters typed. We will also include session versions of each of these statistics. 
