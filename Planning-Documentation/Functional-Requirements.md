@@ -30,10 +30,10 @@ title: Functional Requirements
 | FR-18 | The game shall capture keyboard input during gameplay so the player can type the words on the asteroids | 3.1.2.3 |
 | FR-19 | The game shall let the user press Esc to return to the previous screen from any screen except the Main Menu | 3.1.2.4 |
 | FR-20 | The game shall let the user move between buttons with Tab or the arrow keys and activate the selected button with Enter | 3.1.2.4 |
-| FR-21 | The game shall let the user press P during gameplay to pause the game | 3.1.2.4 |
+| FR-21 | The game shall let the user press 0 during gameplay to pause the game | 3.1.2.4 |
 | FR-22 | The game shall highlight a button when the mouse hovers over it, or it is selected with the keyboard. | 3.1.2.5 |
-| FR-23 | The game shall play a sound or show a visual effect when a button is clicked | 3.1.2.5 |
-| FR-24 | The game shall show a visual effect (example: an explosion) when an asteroid is destroyed and flash the shield when an asteroid hits the planet. | 3.1.2.5 |
+| FR-23 | The game shall show a visual effect when a button is clicked | 3.1.2.5 |
+| FR-24 | The game shall show a visual effect (example: an explosion) when an asteroid is destroyed and flashes the entire planet when an asteroid hits the planet. | 3.1.2.5 |
 
 ## Main menu (3.1.3)
 
@@ -46,7 +46,7 @@ title: Functional Requirements
 | FR-29 | The Main Menu shall provide a Tutorial button that opens the Tutorial screen. | 3.1.3.3 |
 | FR-30 | The Main Menu shall provide a Parent/Teacher Controls button that opens the Parent/Teacher login prompt | 3.1.3.4 |
 | FR-31 | The Main Menu shall provide an Exit button that saves all data and closes the application. | 3.1.3.5, 3.1.1.3 |
-| FR-32 | The Main Menu shall display an image of the planet and asteroids that represents the game. | 3.1.3 |
+| FR-32 | The Main Menu shall display a sprite of the planet and asteroids that represents the game. | 3.1.3 |
 | FR-33 | The Main Menu shall display the names of the developers: Sahaib, Mayar, Rayan, Ettore, and Lance | 3.1.3 |
 | FR-34 | The Main Menu shall display the team number (Group 1) | 3.1.3 |
 | FR-35 | The Main Menu shall display the term the game was created (Fall 2026) | 3.1.3 |
