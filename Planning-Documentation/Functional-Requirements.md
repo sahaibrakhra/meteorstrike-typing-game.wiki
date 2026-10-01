@@ -69,8 +69,18 @@ title: Functional Requirements
 | FR-47 | The Tutorial shall show the current page number and the total number of pages | 3.1.4 |
 | FR-48 | The Tutorial shall provide a Back button that returns the user to the Main Menu from any page | 3.1.4 |
 
-
 # Player Screen (3.1.5)
+
+**First screen that will pop up is the login screen. On login or guess play, the player screen will appear:**
+
+* Top right of the screen will show the player name and some minor statistics regarding player performance.                                                  
+* Top left of the screen will show a logout button, parental controls button, and a help button.
+* Bottom of the screen will show a template planet that will dynamically update as levels are selected.
+* The top middle part of the screen will show the game title.
+* The middle of the screen will show a level select screen. Upon a level being selected:
+  * The template planet will change to the planet that the level is based upon.
+  * The middle section of the screen will focus on level selected, displaying more details about the level.
+  * Start game button will appear under the level details, upon start, gui elements will transition/be replaced with the game elements, keeping most of the background/planet base the same.
 
 # Login Screen / Multiple User Support (3.1.6)
 
