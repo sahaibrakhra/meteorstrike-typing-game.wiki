@@ -69,3 +69,13 @@ title: Functional Requirements
 | FR-47 | The Tutorial shall show the current page number and the total number of pages | 3.1.4 |
 | FR-48 | The Tutorial shall provide a Back button that returns the user to the Main Menu from any page | 3.1.4 |
 
+
+# Player Screen (3.1.5)
+
+# Login Screen / Multiple User Support (3.1.6)
+
+* Each player's progress, settings, staatistics will be stored in a local .json file\
+  Every user's username and password will be stored in a plain text file with no security authentication.\
+  If either username or password is entered incorrectly, an error message will be displayed.\
+  If a user logs in successfully, they will be redirected to the player screen.\
+  User can press esc key to get back to the main menu from the login screen.
