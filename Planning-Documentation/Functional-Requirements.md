@@ -1,5 +1,5 @@
 ---
-title: Planning Documentation/Functional Requirements
+title: Functional Requirements
 ---
 ## Core Gameplay (3.1.1)
 
