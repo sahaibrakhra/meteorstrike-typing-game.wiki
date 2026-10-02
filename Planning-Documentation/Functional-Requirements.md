@@ -69,20 +69,20 @@ title: Functional Requirements
 | FR-46 | The Tutorial shall be split into pages with Next and Prevoius buttons to move between them. | 3.1.4.10 |
 | FR-47 | The Tutorial shall show the current page number and the total number of pages | 3.1.4.11 |
 | FR-48 | The Tutorial shall provide a Back button that returns the user to the Main Menu from any page | 3.1.4.12 |
-| FR-49 | The Tutorial shall provide a short level simulation that is impossible to lose (infinite planet shield). It will feature all of the game's mechanics such as powerups and bosses. | 3.1.4..13 |
+| FR-49 | The Tutorial shall provide a short level simulation that is impossible to lose (infinite planet shield). It will feature all of the game's mechanics such as powerups and bosses. | 3.1.4.13 |
 
 # Player Screen (3.1.5)
 
-**First screen that will pop up is the login screen. On login or guess play, the player screen will appear:**
-
-* Top right of the screen will show the player name and some minor statistics regarding player performance.
-* Top left of the screen will show a logout button, parental controls button, and a help button.
-* Bottom of the screen will show a template planet that will dynamically update as levels are selected.
-* The top middle part of the screen will show the game title.
-* The middle of the screen will show a level select screen. Upon a level being selected:
-  * The template planet will change to the planet that the level is based upon.
-  * The middle section of the screen will focus on level selected, displaying more details about the level.
-  * Start game button will appear under the level details, upon start, gui elements will transition/be replaced with the game elements, keeping most of the background/planet base the same.
+| ID | Requirement | Spec Ref |
+|----|-------------|----------|
+| FR-50 | The game shall open with a login screen. All players must login using custom credentials. A "parental controls" option will be added upon account creation that will attach a parental interface to the account. This interface can only be accessed using a parental key, which will be generated at account creation. Accounts marked with parental controls can only have their credentials changed on the parental interface. | 3.1.5.1 |
+| FR-51 | The player-screen shall show the player name and some typing statistics in the top-right corner. | 3.1.5.2 |
+| FR-52 | The player-screen shall show a logout button, parental interface button, and a help button in the top-left corner. | 3.1.5.3 |
+| FR-53 | The play-screen shall show a level selection menu in the center. It will be a rectangular box sectioned into two rows of squares with equal area. The rectangular box will have margins on each side to ensure it does not span the entire screen. Each level will have an information icon "i" that upon being toggled will display a small box conveying level details. The bottom border of the rectangular box will have a "Play" button that will play the currently selected level. | 3.1.5.4 |
+| FR-54 | The play-screen shall have a dynamic background that will be set to whichever level is selected. By default, it is set as the current level needed to progress the game. | 3.1.5.5 |
+| FR-55 | The player-screen shall display the game's title at the center-top of the screen with the developer names under it. | 3.1.5.6 |
+| FR-56 | The player-screen shall display the semester and course code the game was completed in at the bottom-left corner. Additionally, it will state "Western University". | 3.1.5.7 |
+| FR-57 | Upon selecting "Play", GUI elements will be replaced by gameplay and level specific details. | 3.1.5.8 |
 
 # Login Screen / Multiple User Support (3.1.6)
 
