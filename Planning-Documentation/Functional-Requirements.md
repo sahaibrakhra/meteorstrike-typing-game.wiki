@@ -12,7 +12,7 @@ title: Functional Requirements
 | FR-5 | The game shall draw words from a word bank of at least 1000 words, grouped into difficulty tiers by length and complexity. | 3.1.1.3 |
 | FR-6 | The game shall not repeat a word until at least 20 other words have been shown. | 3.1.1.3 |
 | FR-7 | The game shall provide at least three levels, each using harder word tiers and faster asteroids than the one before. | 3.1.1.4 |
-| FR-8 | The game shall mark a level complete when the player destroys 20 asteroids without losing all shield bars. | 3.1.1.4 |
+| FR-8 | The game shall mark a level complete when the player reaches a threshold of asteroids destroyed asteroids without losing all shield bars. This threshold will vary from level to level. | 3.1.1.4 |
 | FR-9 | The game shall provide at least two powerups (e.g. Slow Time, which slows all asteroids for 5 seconds, and Mega Blast, which destroys every asteroid on screen). | 3.1.1.5 |
 | FR-10 | The game shall spawn special powerup asteroids at random, which grant their powerup when the player types their word. | 3.1.1.5 |
 | FR-11 | The game shall award points for each destroyed asteroid based on the word's length. | 3.1.1.6 |
@@ -110,7 +110,7 @@ title: Functional Requirements
 * Record of completed levels. 
 * Current level: Game will be resumed at the start of their last level that is not yet completed. 
 * Typing statistics: Lifetime asteroids destroyed (words typed), lifetime Asteroid boosters used, lifetime bosses defeated, lifetime hours played, lifetime incorrect keystrokes, best wpm in each level, best WPM of all time . We will also include session versions of each of these statistics. 
-* Settings: account password, account name, gameplay difficulty, interface modification options, about. The user will be directed to a menu displaying profile, gameplay. The profile section will allow for password reset, username change. Gameplay will be used to modify difficulty and interface setup. There are two difficulties: normal & hardcore. 
+* Settings: account password, account name, gameplay difficulty, interface modification options, about. The user will be directed to a menu displaying profile, gameplay. The profile section will allow for password reset, username change. Gameplay will be used to modify difficulty and interface setup. There are two difficulties: normal & hardcore.
 
 # Gameplay Screen (3.1.10)
 
@@ -142,7 +142,7 @@ title: Functional Requirements
 
 # Typing Statistics (3.1.12) 
 
-Typing statistics: Lifetime asteroids destroyed (words typed), lifetime Asteroid boosters used (capitalized words typed), lifetime bosses defeated, lifetime hours played (in level), lifetime incorrect keystrokes, best wpm in each level, best WPM of all time, accuracy: total correct characters divided by total characters typed. We will also include session versions of each of these statistics. 
+Typing statistics: Lifetime asteroids destroyed (words typed), lifetime Asteroid boosters used (capitalized words typed), lifetime bosses defeated, lifetime hours played (in level), lifetime incorrect keystrokes, best wpm in each level, best WPM of all time, accuracy: total correct characters divided by total characters typed. We will also include session versions of each of these statistics.
 
 # Housekeeping & Error Handling (3.1.13)
 
