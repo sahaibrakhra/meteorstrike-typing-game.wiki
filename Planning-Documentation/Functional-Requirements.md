@@ -57,18 +57,19 @@ title: Functional Requirements
 
 | ID | Requirement | Spec Ref |
 |----|-------------|----------|
-| FR-37 | The game shall provide a Tutorial screen that explains how to play the game and use the application | 3.1.4 |
-| FR-38 | The Tutorial shall explain the goal of the game: type the word on each asteroid to destroy it before it hits the planet. | 3.1.4 |
-| FR-39 | The Tutorial shall explain what happens when the planet reaches zero bars | 3.1.4 |
-| FR-40 | The Tutorial shall explain each powerup, what it does, and how to get it | 3.1.4 |
-| FR-41 | The Tutorial shall explain how points are earned and lost, and how high scores work. | 3.1.4 |
-| FR-42 | The Tutorial shall explain the levels and how diffucuilty increases | 3.1.4 |
-| FR-43 | The Tutorial shall explain how to log in, choose a level and save progress. | 3.1.4 |
-| FR-44 | The Tutorial shall list the keybord shortcuts | 3.1.4 |
-| FR-45 | The Tutorial shall include pictures of the game (e.g. asteroids, powerups, the health bar) next to the explanations | 3.1.4 |
-| FR-46 | The Tutorial shall be split into pages with Next and Prevoius buttons to move between them. | 3.1.4 |
-| FR-47 | The Tutorial shall show the current page number and the total number of pages | 3.1.4 |
-| FR-48 | The Tutorial shall provide a Back button that returns the user to the Main Menu from any page | 3.1.4 |
+| FR-37 | The game shall provide a Tutorial screen that explains how to play the game and use the application | 3.1.4.1 |
+| FR-38 | The Tutorial shall explain the goal of the game: type the word on each asteroid to destroy it before it hits the planet. | 3.1.4.2 |
+| FR-39 | The Tutorial shall explain what happens when the planet reaches zero bars | 3.1.4.3 |
+| FR-40 | The Tutorial shall explain each powerup, what it does, and how to get it | 3.1.4.4 |
+| FR-41 | The Tutorial shall explain how points are earned and lost, and how high scores work. | 3.1.4.5 |
+| FR-42 | The Tutorial shall explain the levels and how diffucuilty increases | 3.1.4.6 |
+| FR-43 | The Tutorial shall explain how to log in, choose a level and save progress. | 3.1.4.7 |
+| FR-44 | The Tutorial shall list the keybord shortcuts | 3.1.4.8 |
+| FR-45 | The Tutorial shall include pictures of the game (e.g. asteroids, powerups, the health bar) next to the explanations | 3.1.4.9 |
+| FR-46 | The Tutorial shall be split into pages with Next and Prevoius buttons to move between them. | 3.1.4.10 |
+| FR-47 | The Tutorial shall show the current page number and the total number of pages | 3.1.4.11 |
+| FR-48 | The Tutorial shall provide a Back button that returns the user to the Main Menu from any page | 3.1.4.12 |
+| FR-49 | The Tutorial shall provide a short level simulation that is impossible to lose (infinite planet shield). It will feature all of the game's mechanics such as powerups and bosses. | 3.1.4..13 |
 
 # Player Screen (3.1.5)
 
