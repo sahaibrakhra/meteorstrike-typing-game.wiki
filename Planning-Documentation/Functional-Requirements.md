@@ -84,15 +84,26 @@ title: Functional Requirements
 | FR-56 | The player-screen shall display the semester and course code the game was completed in at the bottom-left corner. Additionally, it will state "Western University". | 3.1.5.7 |
 | FR-57 | Upon selecting "Play", GUI elements will be replaced by gameplay and level specific details. | 3.1.5.8 |
 
-# Login Screen / Multiple User Support (3.1.6)
+Here's a rough sketch of the player screen
 
-* Each player's progress, settings, staatistics will be stored in a local .json file\
-  Every user's username and password will be stored in a plain text file with no security authentication.\
-  If either username or password is entered incorrectly, an error message will be displayed.\
-  If a user logs in successfully, they will be redirected to the player screen.\
-  User can press esc key to get back to the main menu from the login screen.
+* ![Player-Screen-Drawing.jpeg](uploads/103a283a1bf4814eba6e65865e135cf7/Player-Screen-Drawing.jpeg){width=249 height=331}
 
-# Account Management (3.1.7)
+  Drawing made by Sahaib
+
+  # Login Screen / Multiple User Support (3.1.6)
+  * Each player's progress, settings, statistics will be stored in a local .json file\
+    Every user's username and password will be stored in a plain text file with no security authentication.\
+    If either username or password is entered incorrectly, an error message will be displayed.\
+    If a user logs in successfully, they will be redirected to the player screen.\
+    User can press esc key to get back to the main menu from the login screen.
+
+  Here's a rough sketch on how the login screen will look like 
+
+  ![Login-Screen-Drawing.jpeg](uploads/4c90b76a112d8a15843d7e0a2234a6f5/Login-Screen-Drawing.jpeg){width=450 height=600}
+
+  Drawing made by Sahaib
+
+# **Account Management (3.1.7)**
 
 * On the main menu, a tab named **Profile** will have a sub-menu dedicated for all account management actions, within that sub-menu:
   * Create new accounts, this tab is for creation of a new user account, user needs to provide his username and password.
@@ -130,6 +141,12 @@ title: Functional Requirements
 * Words per minute (WPM): WPM will be displayed also in the status bar
 * Game Over: Game over screen will appear upon level completion or no health remaining that shows the score and other game stats, alongside a button to go back to main menu, restart level or progress to new level (if applicable). This screen will be on top of the game screen as a smaller window.
 
+Heres a rough sketch of how the game screen will look like
+
+![Gameplay-screen-drawing.jpeg](/courses/2026/09/COMPSCI2212/group01/-/wikis/uploads/6d8d1e442e3671f9d76d4890ba540798/Gameplay-screen-drawing.jpeg){width="450" height="600"}
+
+Drawing made by Sahaib
+
 # Parental/Teacher Controls (3.1.11)
 
 * On the main menu, a tab named Profile is dedicated for account management(3.1.7), here in order to access either reset password or reset user statistics, a valid account with permission of parent/teacher is required to access those action tabs. A tab named Parent login is provided for parent/teacher account to login.
@@ -156,4 +173,4 @@ Typing statistics: Lifetime asteroids destroyed (words typed), lifetime Asteroid
 * **Active Error Interception:** Any software errors raised by the application will immediately pause the active game state to prevent unhandled crashes to the desktop. 
 * **User Feedback:** The system will display a dedicated error screen containing a clear, simple English explanation of the fault, alongside a designated button that safely flushes the error and returns the user to the main menu.
 * **Sanitization:** All text fields requiring user input (such as player name entry for high scores) will be strictly validated to accept only expected character types (e.g., standard alphanumeric characters). 
-* **Fault Prevention:** Input fields will feature hard character limits to prevent buffer overflow vulnerabilities. Any invalid keystrokes will be immediately rejected or trigger a localized warning prompt to guide the user to the correct input format. 
+* **Fault Prevention:** Input fields will feature hard character limits to prevent buffer overflow vulnerabilities. Any invalid keystrokes will be immediately rejected or trigger a localized warning prompt to guide the user to the correct input format.
