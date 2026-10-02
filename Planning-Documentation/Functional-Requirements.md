@@ -18,7 +18,7 @@ title: Functional Requirements
 | FR-11 | The game shall award points for each destroyed asteroid based on the word's length. | 3.1.1.6 |
 | FR-12 | The game shall deduct 5 points for each incorrect keystroke. | 3.1.1.6 |
 | FR-13 | The game shall end the level and show a Game Over screen when the shield reaches zero bars, and the player must restart the level to continue. | 3.1.1.7 |
-| FR-14 | The game shall provide boss levels for which the gameplay will be standard until the threshold for asteroids destroyed is reached. From here, asteroids will no longer be blown up and instead, upon successfully typing the associated word, will be redirected to the boss's HP bar. The time power up will no longer spawn and shall be replaced by "Grapeshot" power up: successfully redirecting an asteroid will cause an area of effect in which all asteroids within a specified radius will also be redirected to the boss. | 3.1.1 |
+| FR-14 | The game shall provide boss levels for which the gameplay will be standard until the threshold for asteroids destroyed is reached. From here, asteroids will no longer be blown up and instead, upon successfully typing the associated word, will be redirected to the boss's HP bar. The time power up will no longer spawn and shall be replaced by "Grapeshot" power up: successfully redirecting an asteroid will cause an area of effect in which all asteroids within a specified radius will also be redirected to the boss. | 3.1.1.8 |
 
 ## User Interface (3.1.2)
 
