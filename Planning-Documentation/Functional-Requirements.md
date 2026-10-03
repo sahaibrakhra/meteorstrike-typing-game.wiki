@@ -75,11 +75,11 @@ title: Functional Requirements
 
 | ID | Requirement | Spec Ref |
 |----|-------------|----------|
-| FR-50 | The game shall open with a login screen. All players must login using custom credentials. A "parental controls" option will be added upon account creation that will attach a parental interface to the account. This interface can only be accessed using a parental key, which will be generated at account creation. Accounts marked with parental controls can only have their credentials changed on the parental interface. | 3.1.5.1 |
-| FR-51 | The player-screen shall show the player name and some typing statistics in the top-right corner. | 3.1.5.2 |
+| FR-50 | The game shall open with a login screen. All players must login using custom credentials. A "parental controls" option will be added upon account creation that will attach a parental interface to the account. This interface can only be accessed using a parental key, which will be generated at account creation. Accounts marked with parental controls can only have their credentials and statistics modified on the parental interface. | 3.1.5.1 |
+| FR-51 | The player-screen shall show the player name and some typing statistics in the top-right corner. Clicking the typing statistics will expand the menu and show a more detailed breakdown. | 3.1.5.2 |
 | FR-52 | The player-screen shall show a logout button, parental interface button, and a help button in the top-left corner. | 3.1.5.3 |
-| FR-53 | The play-screen shall show a level selection menu in the center. It will be a rectangular box sectioned into two rows of squares with equal area. The rectangular box will have margins on each side to ensure it does not span the entire screen. Each level will have an information icon "i" that upon being toggled will display a small box conveying level details. The bottom border of the rectangular box will have a "Play" button that will play the currently selected level. | 3.1.5.4 |
-| FR-54 | The play-screen shall have a dynamic background that will be set to whichever level is selected. By default, it is set as the current level needed to progress the game. | 3.1.5.5 |
+| FR-53 | The player-screen shall show a level selection menu in the center. It will be a rectangular box sectioned into two rows of squares with equal area. The rectangular box will have margins on each side to ensure it does not span the entire screen. Each level will have an information icon "i" that upon being toggled will display a small box conveying level details. The bottom border of the rectangular box will have a "Play" button that will play the currently selected level. | 3.1.5.4 |
+| FR-54 | The player-screen shall have a dynamic background that will be set to whichever level is selected. By default, it is set as the current level needed to progress the game. | 3.1.5.5 |
 | FR-55 | The player-screen shall display the game's title at the center-top of the screen with the developer names under it. | 3.1.5.6 |
 | FR-56 | The player-screen shall display the semester and course code the game was completed in at the bottom-left corner. Additionally, it will state "Western University". | 3.1.5.7 |
 | FR-57 | Upon selecting "Play", GUI elements will be replaced by gameplay and level specific details. | 3.1.5.8 |
@@ -121,7 +121,7 @@ Here's a rough sketch of the player screen
   </tr>
   <tr>
   <td>FR-62</td>
-  <td>The account creation page shall display prompts for the desired username and password.  Moreover, there will be a togglable check box, beneath the text prompts, indicating the optional "Parent(al)" controls with a parent password prompt. Finally, a "Create Account" button will appear at the bottom-center of the page.</td>
+  <td>The account creation page shall display prompts for the desired username and password. Moreover, there will be a togglable check box, beneath the text prompts, indicating the optional "Parent(al)" controls with a parent password prompt. Finally, a "Create Account" button will appear at the bottom-center of the page.</td>
   <td>3.1.6.5</td>
   </tr>
   <tr>
@@ -162,14 +162,60 @@ Here's a rough sketch of the player screen
 
 # **Account Management (3.1.7)**
 
-* On the main menu, a tab named **Profile** will have a sub-menu dedicated for all account management actions, within that sub-menu:
-  * Create new accounts, this tab is for creation of a new user account, user needs to provide his username and password.
-  * 
-  * Password reset, this tab is for resetting an existing user account, user needs to provide a correct username in order to reset the corresponding password. This action can only be performed by parents/teachers.
-  * 
-  * Stat reset, this tab is for resetting one user's existed statistics.
-  * 
-  * All of the above actions will be done via the GUI.
+<table>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Spec Ref</th>
+</tr>
+<tr>
+<td>FR-68</td>
+<td>If any account is created with the parental controls toggled, the created parental password will act as an override for all accounts on the local system. The parental account is unique; no others can be made once one it is setup.</td>
+<td>3.1.7.1</td>
+</tr>
+<tr>
+<td>FR-67</td>
+<td>If an account is created with parental controls, then no new accounts can be made on the local system without the parental password. This shall be prompted upon pressing "create". The process then resumes as normal except if parental controls is toggled for the account, it will attach the account to the already created parental password rather than prompting for a new parental password.</td>
+<td>3.1.7.2</td>
+</tr>
+<tr>
+<td>FR-69</td>
+<td>The main menu shall have a "parent" button. If an account is attached to the parental password, then account statistics and statistics can ONLY be modified here. Otherwise, the "parent" button will display the message "no parental controls setup for this account." in the top-right corner of the screen.</td>
+<td>3.1.7.3</td>
+</tr>
+<tr>
+<td>FR-70</td>
+<td>
+
+To manage credentials for an account that doesn't have parental controls, users must press the "help" option which will redirect them to "tutorial, modify typing statistics, change credentials". Engaging with "change credentials" will pop up a menu with "change password" or "change username" as options. Pressing either will create a prompt box requesting for the new password/username. A reconfirmation textbox will appear in the case of a password change.
+
+"Modify Statistics" will open a menu displaying the accounts current typing statistics. There will be a reset button for each statistic and a master reset button to wipe all statistics at once.
+
+If parental controls are active, then the help menu will only display "Tutorial".
+</td>
+<td></td>
+</tr>
+<tr>
+<td>FR-71</td>
+<td>
+
+If an account is created with the parental controls toggled, for the first time, then a message will appear stating 
+
+"\*\*Parental account information (Make sure to write down)\*\*
+
+* Username: Parent
+* Password: (user created password)"
+
+This message will have a checkbox stating "I have written down these credentials" which will allow the pop up message to be closed. Failure to interact with this message will prevent being redirected to the login screen until action is taken.
+</td>
+<td>3.1.7.4</td>
+</tr>
+<tr>
+<td>FR-72</td>
+<td>Logging into the parental account shall take the user to the parental interface where they can see and manage all accounts toggled with parental controls.</td>
+<td>3.1.7.5</td>
+</tr>
+</table>
 
 # Saving Player Progress (3.1.8) 
 
