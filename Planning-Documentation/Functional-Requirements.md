@@ -101,37 +101,37 @@ Here's a rough sketch of the player screen
   <th>Spec Ref</th>
   </tr>
   <tr>
-  <td>FR-59</td>
+  <td>FR-60</td>
   <td>To support multiple users, the game shall store player progress in a .json file. Each save file will be an account.</td>
   <td>3.1.6.1</td>
   </tr>
   <tr>
-  <td>FR-60</td>
+  <td>FR-61</td>
   <td>The login screen shall prompt for username and password. Mismatched user input will trigger an error message in the top-right corner that will state "Wrong password or username".</td>
   <td>3.1.6.2</td>
   </tr>
   <tr>
-  <td>FR-61</td>
+  <td>FR-62</td>
   <td>The background shall be a static colour that is TBD. The login text prompt shall be rectangular with some space between each other.</td>
   <td>3.1.6.3</td>
   </tr>
   <tr>
-  <td>FR-62</td>
+  <td>FR-63</td>
   <td>The login screen shall have a "create" button that will allow someone to create a new account. Upon pressing, users will be redirected to the account creation page.</td>
   <td>3.1.6.4</td>
   </tr>
   <tr>
-  <td>FR-63</td>
+  <td>FR-64</td>
   <td>The account creation page shall display prompts for the desired username and password. Moreover, there will be a togglable check box, beneath the text prompts, indicating the optional "Parent(al)" controls with a parent password prompt. Finally, a "Create Account" button will appear at the bottom-center of the page.</td>
   <td>3.1.6.5</td>
   </tr>
   <tr>
-  <td>FR-64</td>
+  <td>FR-65</td>
   <td>If parental controls are toggled, the account creation screen shall prompt the parent for a desired password. It will then prompt a reconfirmation of this password.</td>
   <td>3.1.6.6</td>
   </tr>
   <tr>
-  <td>FR-65</td>
+  <td>FR-66</td>
   <td>
 
   The password shall have the following constraints:
@@ -144,12 +144,12 @@ Here's a rough sketch of the player screen
   <td>3.1.6.7</td>
   </tr>
   <tr>
-  <td>FR-66</td>
+  <td>FR-67</td>
   <td>Successful account creation shall lead the player back to the login screen to prompt for username and password.</td>
   <td>3.1.6.8</td>
   </tr>
   <tr>
-  <td>FR-67</td>
+  <td>FR-68</td>
   <td>Successful login shall redirect the player to the main menu.</td>
   <td>3.1.6.9</td>
   </tr>
@@ -170,22 +170,22 @@ Here's a rough sketch of the player screen
 <th>Spec Ref</th>
 </tr>
 <tr>
-<td>FR-68</td>
+<td>FR-69</td>
 <td>If any account is created with the parental controls toggled, the created parental password will act as an override for all accounts on the local system. The parental account is unique; no others can be made once one it is setup.</td>
 <td>3.1.7.1</td>
 </tr>
 <tr>
-<td>FR-69</td>
+<td>FR-70</td>
 <td>If an account is created with parental controls, then no new accounts can be made on the local system without the parental password. This shall be prompted upon pressing "create". The process then resumes as normal except if parental controls is toggled for the account, it will attach the account to the already created parental password rather than prompting for a new parental password.</td>
 <td>3.1.7.2</td>
 </tr>
 <tr>
-<td>FR-70</td>
+<td>FR-71</td>
 <td>The main menu shall have a "parent" button. If an account is attached to the parental password, then account statistics and statistics can ONLY be modified here. Otherwise, the "parent" button will display the message "no parental controls setup for this account." in the top-right corner of the screen.</td>
 <td>3.1.7.3</td>
 </tr>
 <tr>
-<td>FR-71</td>
+<td>FR-72</td>
 <td>
 
 To manage credentials for an account that doesn't have parental controls, users must press the "help" option which will redirect them to "tutorial, modify typing statistics, change credentials". Engaging with "change credentials" will pop up a menu with "change password" or "change username" as options. Pressing either will create a prompt box requesting for the new password/username. A reconfirmation textbox will appear in the case of a password change.
@@ -197,7 +197,7 @@ If parental controls are active, then the help menu will only display "Tutorial"
 <td></td>
 </tr>
 <tr>
-<td>FR-72</td>
+<td>FR-73</td>
 <td>
 
 If an account is created with the parental controls toggled, for the first time, then a message will appear stating
@@ -212,7 +212,7 @@ This message will have a checkbox stating "I have written down these credentials
 <td>3.1.7.4</td>
 </tr>
 <tr>
-<td>FR-73</td>
+<td>FR-74</td>
 <td>Logging into the parental account shall take the user to the parental interface where they can see and manage all accounts toggled with parental controls.</td>
 <td>3.1.7.5</td>
 </tr>
@@ -227,17 +227,17 @@ This message will have a checkbox stating "I have written down these credentials
 <th>Spec Ref</th>
 </tr>
 <tr>
-<td>FR-74</td>
+<td>FR-75</td>
 <td>The game shall use an automatic saving model for which the game will only be saved upon successful completion of a level. </td>
 <td>3.1.8.1</td>
 </tr>
 <tr>
-<td>FR-75</td>
+<td>FR-76</td>
 <td>Players shall be notified of a save in progress via a concise message in the top-right corner stating “saving...”. Once the process is over, the message will be updated to say, “Game successfully saved.” </td>
 <td>3.1.8.2</td>
 </tr>
 <tr>
-<td>FR-76</td>
+<td>FR-77</td>
 <td>
 
 The save file shall contain:
