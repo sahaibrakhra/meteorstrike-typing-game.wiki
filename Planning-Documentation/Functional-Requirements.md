@@ -19,71 +19,72 @@ title: Functional Requirements
 | FR-12 | The game shall deduct 5 points for each incorrect keystroke. | 3.1.1.6 |
 | FR-13 | The game shall end the level and show a Game Over screen when the shield reaches zero bars, and the player must restart the level to continue. | 3.1.1.7 |
 | FR-14 | The game shall provide boss levels for which the gameplay will be standard until the threshold for asteroids destroyed is reached. From here, asteroids will no longer be blown up and instead, upon successfully typing the associated word, will be redirected to the boss's HP bar. The time power up will no longer spawn and shall be replaced by "Grapeshot" power up: successfully redirecting an asteroid will cause an area of effect in which all asteroids within a specified radius will also be redirected to the boss. | 3.1.1.8 |
+| FR-15 | The game shall have two difficulties: Normal & Hardcore. | 3.1.1.9 |
 
 ## User Interface (3.1.2)
 
 | ID | Requirement | Spec Ref |
 |----|-------------|----------|
-| FR-14 | The game shall provide a graphical user interface built with Java Swing. | 3.1.2 |
-| FR-15 | The game shall include at least seven screens: Main Menu, Tutorial, Login, Player, Gameplay, High Scores, and Parent/Teacher controls. | 3.1.2.1 |
-| FR-16 | The game shall let the user navigate between all screens by clicking a button with the mouse. | 3.1.2.2 |
-| FR-17 | The game shall let the user select options and fill in forms (e.g.login, account creation) using the mouse | 3.1.2.2 |
-| FR-18 | The game shall capture keyboard input during gameplay so the player can type the words on the asteroids | 3.1.2.3 |
+| FR-16 | The game shall provide a graphical user interface built with Java Swing. | 3.1.2 |
+| FR-17 | The game shall include at least seven screens: Main Menu, Tutorial, Login, Player, Gameplay, High Scores, and Parent/Teacher controls. | 3.1.2.1 |
+| FR-18 | The game shall let the user navigate between all screens by clicking a button with the mouse. | 3.1.2.2 |
+| FR-19 | The game shall let the user select options and fill in forms (e.g.login, account creation) using the mouse | 3.1.2.2 |
+| FR-20 | The game shall capture keyboard input during gameplay so the player can type the words on the asteroids | 3.1.2.3 |
 | FR-19 | The game shall let the user press Esc to return to the previous screen from any screen except the Main Menu | 3.1.2.4 |
-| FR-20 | The game shall let the user move between buttons with Tab or the arrow keys and activate the selected button with Enter | 3.1.2.4 |
-| FR-21 | The game shall let the user press 0 during gameplay to pause the game | 3.1.2.4 |
-| FR-22 | The game shall highlight a button when the mouse hovers over it, or it is selected with the keyboard. | 3.1.2.5 |
-| FR-23 | The game shall show a visual effect when a button is clicked | 3.1.2.5 |
-| FR-24 | The game shall show a visual effect (example: an explosion) when an asteroid is destroyed and flashes the entire planet when an asteroid hits the planet. | 3.1.2.5 |
+| FR-21 | The game shall let the user move between buttons with Tab or the arrow keys and activate the selected button with Enter | 3.1.2.4 |
+| FR-22 | The game shall let the user press 0 during gameplay to pause the game | 3.1.2.4 |
+| FR-23 | The game shall highlight a button when the mouse hovers over it, or it is selected with the keyboard. | 3.1.2.5 |
+| FR-24 | The game shall show a visual effect when a button is clicked | 3.1.2.5 |
+| FR-25 | The game shall show a visual effect (example: an explosion) when an asteroid is destroyed and flashes the entire planet when an asteroid hits the planet. | 3.1.2.5 |
 
 ## Main menu (3.1.3)
 
 | ID | Requirement | Spec Ref |
 |----|-------------|----------|
-| FR-25 | The game shall display a Main Menu screen when the application starts. | 3.1.3 |
-| FR-26 | The Main Menu shall display the title of the game. | 3.1.3 |
-| FR-27 | The Main Menu shall provide a Login button that opens the Login screen. | 3.1.3.1 |
-| FR-28 | The Main Menu shall provide a High Scores button that opens the High Scores screen | 3.1.3.2 |
-| FR-29 | The Main Menu shall provide a Tutorial button that opens the Tutorial screen. | 3.1.3.3 |
-| FR-30 | The Main Menu shall provide a Parent/Teacher Controls button that opens the Parent/Teacher login prompt | 3.1.3.4 |
-| FR-31 | The Main Menu shall provide an Exit button that saves all data and closes the application. | 3.1.3.5, 3.1.1.3 |
-| FR-32 | The Main Menu shall display a sprite of the planet and asteroids that represents the game. | 3.1.3 |
-| FR-33 | The Main Menu shall display the names of the developers: Sahaib, Mayar, Rayan, Ettore, and Lance | 3.1.3 |
-| FR-34 | The Main Menu shall display the team number (Group 1) | 3.1.3 |
-| FR-35 | The Main Menu shall display the term the game was created (Fall 2026) | 3.1.3 |
-| FR-36 | The Main Menu shall state that the game was created as part of CS2212 at Western University | 3.1.3 |
+| FR-26 | The game shall display a Main Menu screen when the application starts. | 3.1.3 |
+| FR-27 | The Main Menu shall display the title of the game. | 3.1.3 |
+| FR-28 | The Main Menu shall provide a Login button that opens the Login screen. | 3.1.3.1 |
+| FR-29 | The Main Menu shall provide a High Scores button that opens the High Scores screen | 3.1.3.2 |
+| FR-30 | The Main Menu shall provide a Tutorial button that opens the Tutorial screen. | 3.1.3.3 |
+| FR-31 | The Main Menu shall provide a Parent/Teacher Controls button that opens the Parent/Teacher login prompt | 3.1.3.4 |
+| FR-32 | The Main Menu shall provide an Exit button that saves all data and closes the application. | 3.1.3.5, 3.1.1.3 |
+| FR-33 | The Main Menu shall display a sprite of the planet and asteroids that represents the game. | 3.1.3 |
+| FR-34 | The Main Menu shall display the names of the developers: Sahaib, Mayar, Rayan, Ettore, and Lance | 3.1.3 |
+| FR-35 | The Main Menu shall display the team number (Group 1) | 3.1.3 |
+| FR-36 | The Main Menu shall display the term the game was created (Fall 2026) | 3.1.3 |
+| FR-37 | The Main Menu shall state that the game was created as part of CS2212 at Western University | 3.1.3 |
 
 ## Instructions and/or Tutorial (3.1.4)
 
 | ID | Requirement | Spec Ref |
 |----|-------------|----------|
-| FR-37 | The game shall provide a Tutorial screen that explains how to play the game and use the application | 3.1.4.1 |
-| FR-38 | The Tutorial shall explain the goal of the game: type the word on each asteroid to destroy it before it hits the planet. | 3.1.4.2 |
-| FR-39 | The Tutorial shall explain what happens when the planet reaches zero bars | 3.1.4.3 |
-| FR-40 | The Tutorial shall explain each powerup, what it does, and how to get it | 3.1.4.4 |
-| FR-41 | The Tutorial shall explain how points are earned and lost, and how high scores work. | 3.1.4.5 |
-| FR-42 | The Tutorial shall explain the levels and how diffucuilty increases | 3.1.4.6 |
-| FR-43 | The Tutorial shall explain how to log in, choose a level and save progress. | 3.1.4.7 |
-| FR-44 | The Tutorial shall list the keybord shortcuts | 3.1.4.8 |
-| FR-45 | The Tutorial shall include pictures of the game (e.g. asteroids, powerups, the health bar) next to the explanations | 3.1.4.9 |
-| FR-46 | The Tutorial shall be split into pages with Next and Prevoius buttons to move between them. | 3.1.4.10 |
-| FR-47 | The Tutorial shall show the current page number and the total number of pages | 3.1.4.11 |
-| FR-48 | The Tutorial shall provide a Back button that returns the user to the Main Menu from any page | 3.1.4.12 |
-| FR-49 | The Tutorial shall provide a short level simulation that is impossible to lose (infinite planet shield). It will feature all of the game's mechanics such as powerups and bosses. | 3.1.4.13 |
+| FR-38 | The game shall provide a Tutorial screen that explains how to play the game and use the application | 3.1.4.1 |
+| FR-39 | The Tutorial shall explain the goal of the game: type the word on each asteroid to destroy it before it hits the planet. | 3.1.4.2 |
+| FR-40 | The Tutorial shall explain what happens when the planet reaches zero bars | 3.1.4.3 |
+| FR-41 | The Tutorial shall explain each powerup, what it does, and how to get it | 3.1.4.4 |
+| FR-42 | The Tutorial shall explain how points are earned and lost, and how high scores work. | 3.1.4.5 |
+| FR-43 | The Tutorial shall explain the levels and how diffucuilty increases | 3.1.4.6 |
+| FR-44 | The Tutorial shall explain how to log in, choose a level and save progress. | 3.1.4.7 |
+| FR-45 | The Tutorial shall list the keybord shortcuts | 3.1.4.8 |
+| FR-46 | The Tutorial shall include pictures of the game (e.g. asteroids, powerups, the health bar) next to the explanations | 3.1.4.9 |
+| FR-47 | The Tutorial shall be split into pages with Next and Prevoius buttons to move between them. | 3.1.4.10 |
+| FR-48 | The Tutorial shall show the current page number and the total number of pages | 3.1.4.11 |
+| FR-49 | The Tutorial shall provide a Back button that returns the user to the Main Menu from any page | 3.1.4.12 |
+| FR-50 | The Tutorial shall provide a short level simulation that is impossible to lose (infinite planet shield). It will feature all of the game's mechanics such as powerups and bosses. | 3.1.4.13 |
 
 # Player Screen (3.1.5)
 
 | ID | Requirement | Spec Ref |
 |----|-------------|----------|
-| FR-50 | The game shall open with a login screen. All players must login using custom credentials. A "parental controls" option will be added upon account creation that will attach a parental interface to the account. This interface can only be accessed using a parental key, which will be generated at account creation. Accounts marked with parental controls can only have their credentials and statistics modified on the parental interface. | 3.1.5.1 |
-| FR-51 | The player-screen shall show the player name and some typing statistics in the top-right corner. Clicking the typing statistics will expand the menu and show a more detailed breakdown. | 3.1.5.2 |
-| FR-52 | The player-screen shall show a logout button, parental interface button, and a help button in the top-left corner. | 3.1.5.3 |
-| FR-53 | The player-screen shall show a level selection menu in the center. It will be a rectangular box sectioned into two rows of squares with equal area. The rectangular box will have margins on each side to ensure it does not span the entire screen. Each level will have an information icon "i" that upon being toggled will display a small box conveying level details. The bottom border of the rectangular box will have a "Play" button that will play the currently selected level. | 3.1.5.4 |
-| FR-54 | The player-screen shall have a dynamic background that will be set to whichever level is selected. By default, it is set as the current level needed to progress the game. | 3.1.5.5 |
-| FR-55 | The player-screen shall display the game's title at the center-top of the screen with the developer names under it. | 3.1.5.6 |
-| FR-56 | The player-screen shall display the semester and course code the game was completed in at the bottom-left corner. Additionally, it will state "Western University". | 3.1.5.7 |
-| FR-57 | Upon selecting "Play", GUI elements will be replaced by gameplay and level specific details. | 3.1.5.8 |
-| FR-58 | "ESC" shall display a small menu with options: "Main Menu", "Logout", "Exit Game". Each of these is self-explanatory. | 3.1.5.9 |
+| FR-51 | The game shall open with a login screen. All players must login using custom credentials. A "parental controls" option will be added upon account creation that will attach a parental interface to the account. This interface can only be accessed using a parental key, which will be generated at account creation. Accounts marked with parental controls can only have their credentials and statistics modified on the parental interface. | 3.1.5.1 |
+| FR-52 | The player-screen shall show the player name and some typing statistics in the top-right corner. Clicking the typing statistics will expand the menu and show a more detailed breakdown. | 3.1.5.2 |
+| FR-53 | The player-screen shall show a logout button, parental interface button, and a help button in the top-left corner. | 3.1.5.3 |
+| FR-54 | The player-screen shall show a level selection menu in the center. It will be a rectangular box sectioned into two rows of squares with equal area. The rectangular box will have margins on each side to ensure it does not span the entire screen. Each level will have an information icon "i" that upon being toggled will display a small box conveying level details. The bottom border of the rectangular box will have a "Play" button that will play the currently selected level. | 3.1.5.4 |
+| FR-55 | The player-screen shall have a dynamic background that will be set to whichever level is selected. By default, it is set as the current level needed to progress the game. | 3.1.5.5 |
+| FR-56 | The player-screen shall display the game's title at the center-top of the screen with the developer names under it. | 3.1.5.6 |
+| FR-57 | The player-screen shall display the semester and course code the game was completed in at the bottom-left corner. Additionally, it will state "Western University". | 3.1.5.7 |
+| FR-58 | Upon selecting "Play", GUI elements will be replaced by gameplay and level specific details. | 3.1.5.8 |
+| FR-59 | "ESC" shall display a small menu with options: "Main Menu", "Logout", "Exit Game". Each of these is self-explanatory. | 3.1.5.9 |
 
 Here's a rough sketch of the player screen
 
@@ -100,37 +101,37 @@ Here's a rough sketch of the player screen
   <th>Spec Ref</th>
   </tr>
   <tr>
-  <td>FR-58</td>
+  <td>FR-59</td>
   <td>To support multiple users, the game shall store player progress in a .json file. Each save file will be an account.</td>
   <td>3.1.6.1</td>
   </tr>
   <tr>
-  <td>FR-59</td>
+  <td>FR-60</td>
   <td>The login screen shall prompt for username and password. Mismatched user input will trigger an error message in the top-right corner that will state "Wrong password or username".</td>
   <td>3.1.6.2</td>
   </tr>
   <tr>
-  <td>FR-60</td>
+  <td>FR-61</td>
   <td>The background shall be a static colour that is TBD. The login text prompt shall be rectangular with some space between each other.</td>
   <td>3.1.6.3</td>
   </tr>
   <tr>
-  <td>FR-61</td>
+  <td>FR-62</td>
   <td>The login screen shall have a "create" button that will allow someone to create a new account. Upon pressing, users will be redirected to the account creation page.</td>
   <td>3.1.6.4</td>
   </tr>
   <tr>
-  <td>FR-62</td>
+  <td>FR-63</td>
   <td>The account creation page shall display prompts for the desired username and password. Moreover, there will be a togglable check box, beneath the text prompts, indicating the optional "Parent(al)" controls with a parent password prompt. Finally, a "Create Account" button will appear at the bottom-center of the page.</td>
   <td>3.1.6.5</td>
   </tr>
   <tr>
-  <td>FR-63</td>
+  <td>FR-64</td>
   <td>If parental controls are toggled, the account creation screen shall prompt the parent for a desired password. It will then prompt a reconfirmation of this password.</td>
   <td>3.1.6.6</td>
   </tr>
   <tr>
-  <td>FR-64</td>
+  <td>FR-65</td>
   <td>
 
   The password shall have the following constraints:
@@ -143,12 +144,12 @@ Here's a rough sketch of the player screen
   <td>3.1.6.7</td>
   </tr>
   <tr>
-  <td>FR-65</td>
+  <td>FR-66</td>
   <td>Successful account creation shall lead the player back to the login screen to prompt for username and password.</td>
   <td>3.1.6.8</td>
   </tr>
   <tr>
-  <td>FR-66</td>
+  <td>FR-67</td>
   <td>Successful login shall redirect the player to the main menu.</td>
   <td>3.1.6.9</td>
   </tr>
@@ -174,17 +175,17 @@ Here's a rough sketch of the player screen
 <td>3.1.7.1</td>
 </tr>
 <tr>
-<td>FR-67</td>
+<td>FR-69</td>
 <td>If an account is created with parental controls, then no new accounts can be made on the local system without the parental password. This shall be prompted upon pressing "create". The process then resumes as normal except if parental controls is toggled for the account, it will attach the account to the already created parental password rather than prompting for a new parental password.</td>
 <td>3.1.7.2</td>
 </tr>
 <tr>
-<td>FR-69</td>
+<td>FR-70</td>
 <td>The main menu shall have a "parent" button. If an account is attached to the parental password, then account statistics and statistics can ONLY be modified here. Otherwise, the "parent" button will display the message "no parental controls setup for this account." in the top-right corner of the screen.</td>
 <td>3.1.7.3</td>
 </tr>
 <tr>
-<td>FR-70</td>
+<td>FR-71</td>
 <td>
 
 To manage credentials for an account that doesn't have parental controls, users must press the "help" option which will redirect them to "tutorial, modify typing statistics, change credentials". Engaging with "change credentials" will pop up a menu with "change password" or "change username" as options. Pressing either will create a prompt box requesting for the new password/username. A reconfirmation textbox will appear in the case of a password change.
@@ -196,10 +197,10 @@ If parental controls are active, then the help menu will only display "Tutorial"
 <td></td>
 </tr>
 <tr>
-<td>FR-71</td>
+<td>FR-72</td>
 <td>
 
-If an account is created with the parental controls toggled, for the first time, then a message will appear stating 
+If an account is created with the parental controls toggled, for the first time, then a message will appear stating
 
 "\*\*Parental account information (Make sure to write down)\*\*
 
@@ -211,7 +212,7 @@ This message will have a checkbox stating "I have written down these credentials
 <td>3.1.7.4</td>
 </tr>
 <tr>
-<td>FR-72</td>
+<td>FR-73</td>
 <td>Logging into the parental account shall take the user to the parental interface where they can see and manage all accounts toggled with parental controls.</td>
 <td>3.1.7.5</td>
 </tr>
@@ -219,12 +220,38 @@ This message will have a checkbox stating "I have written down these credentials
 
 # Saving Player Progress (3.1.8) 
 
-* The game will use an automatic saving model for which the game will only be saved upon successful completion of a level. 
-* Players will be notified of a save in progress via a concise message in the top-right corner stating “saving...”. Once the process is over, the message will be updated to say, “Game successfully saved.” 
-* The save file will contain: 
-* High scores on each level. 
+<table>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Spec Ref</th>
+</tr>
+<tr>
+<td>FR-74</td>
+<td>The game shall use an automatic saving model for which the game will only be saved upon successful completion of a level. </td>
+<td>3.1.8.1</td>
+</tr>
+<tr>
+<td>FR-75</td>
+<td>Players shall be notified of a save in progress via a concise message in the top-right corner stating “saving...”. Once the process is over, the message will be updated to say, “Game successfully saved.” </td>
+<td>3.1.8.2</td>
+</tr>
+<tr>
+<td>FR-76</td>
+<td>
+
+The save file shall contain:
+
 * Record of completed levels. 
 * Current level: Game will be resumed at the start of their last level that is not yet completed. 
+* Typing statistics: See section 3.1.12
+* Settings: account password, account name, gameplay difficulty, interface modifications. 
+* Parental controls toggle: Either true or false for each account save file.
+</td>
+<td>3.1.8.3</td>
+</tr>
+</table>
+
 * Typing statistics: Lifetime asteroids destroyed (words typed), lifetime Asteroid boosters used, lifetime bosses defeated, lifetime hours played, lifetime incorrect keystrokes, best wpm in each level, best WPM of all time . We will also include session versions of each of these statistics. 
 * Settings: account password, account name, gameplay difficulty, interface modification options, about. The user will be directed to a menu displaying profile, gameplay. The profile section will allow for password reset, username change. Gameplay will be used to modify difficulty and interface setup. There are two difficulties: normal & hardcore.
 
