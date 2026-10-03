@@ -278,15 +278,12 @@ Drawing made by Sahaib
 
 # Parental/Teacher Controls (3.1.11)
 
-* On the main menu, a tab named Profile is dedicated for account management(3.1.7), here in order to access either reset password or reset user statistics, a valid account with permission of parent/teacher is required to access those action tabs. A tab named Parent login is provided for parent/teacher account to login.
-* Once login successfully, the sub-menu will contain the following:
-  * ◦ Password reset, this tab is for resetting an existing user account, user needs to provide a correct username in order to reset the corresponding password. This action can only be performed by parents/teachers.
-  * 
-  * ◦ Stat reset, this tab is for resetting one user's existed statistics.
-  * 
-  * ◦ Statistics, this tab is for viewing a selected user's typing statistics and currect progress.
-  * 
-  * ◦ Reset High Score Table, this tab is for resetting the high score table to the default high scores. \*
+| ID | Requirement | Spec Ref |
+|----|-------------|----------|
+|  | Please refer to sections 3.1.6 & 3.1.7 |  |
+|  | The parental account interface shall display each account in a table where the first column will be usernames, second column shall be current progression, and third columns shall be their accumulated score from each level. Engaging with  a row shall redirect the parent user to a detailed report on each account that includes their typing statistics, current progression, and the ability to reset any statistics or credentials.  |  |
+|  | Detailed player reports shall have a toggle button to limit play time. Enabling the toggle shall request the time limit in minutes for the specified account. |  |
+|  | The parental interface shall have a reset to default scores button at the top-right corner. |  |
 
 # Typing Statistics (3.1.12) 
 
