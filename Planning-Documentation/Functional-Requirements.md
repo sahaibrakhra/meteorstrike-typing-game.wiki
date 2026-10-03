@@ -83,23 +83,80 @@ title: Functional Requirements
 | FR-55 | The player-screen shall display the game's title at the center-top of the screen with the developer names under it. | 3.1.5.6 |
 | FR-56 | The player-screen shall display the semester and course code the game was completed in at the bottom-left corner. Additionally, it will state "Western University". | 3.1.5.7 |
 | FR-57 | Upon selecting "Play", GUI elements will be replaced by gameplay and level specific details. | 3.1.5.8 |
+| FR-58 | "ESC" shall display a small menu with options: "Main Menu", "Logout", "Exit Game". Each of these is self-explanatory. | 3.1.5.9 |
 
 Here's a rough sketch of the player screen
 
-* ![Player-Screen-Drawing.jpeg](uploads/103a283a1bf4814eba6e65865e135cf7/Player-Screen-Drawing.jpeg){width=249 height=331}
+* ![Player-Screen-Drawing.jpeg](uploads/103a283a1bf4814eba6e65865e135cf7/Player-Screen-Drawing.jpeg){width="249" height="331"}
 
   Drawing made by Sahaib
 
   # Login Screen / Multiple User Support (3.1.6)
-  * Each player's progress, settings, statistics will be stored in a local .json file\
-    Every user's username and password will be stored in a plain text file with no security authentication.\
-    If either username or password is entered incorrectly, an error message will be displayed.\
-    If a user logs in successfully, they will be redirected to the player screen.\
-    User can press esc key to get back to the main menu from the login screen.
 
-  Here's a rough sketch on how the login screen will look like 
+  <table>
+  <tr>
+  <th>ID</th>
+  <th>Requirement</th>
+  <th>Spec Ref</th>
+  </tr>
+  <tr>
+  <td>FR-58</td>
+  <td>To support multiple users, the game shall store player progress in a .json file. Each save file will be an account.</td>
+  <td>3.1.6.1</td>
+  </tr>
+  <tr>
+  <td>FR-59</td>
+  <td>The login screen shall prompt for username and password. Mismatched user input will trigger an error message in the top-right corner that will state "Wrong password or username".</td>
+  <td>3.1.6.2</td>
+  </tr>
+  <tr>
+  <td>FR-60</td>
+  <td>The background shall be a static colour that is TBD. The login text prompt shall be rectangular with some space between each other.</td>
+  <td>3.1.6.3</td>
+  </tr>
+  <tr>
+  <td>FR-61</td>
+  <td>The login screen shall have a "create" button that will allow someone to create a new account. Upon pressing, users will be redirected to the account creation page.</td>
+  <td>3.1.6.4</td>
+  </tr>
+  <tr>
+  <td>FR-62</td>
+  <td>The account creation page shall display prompts for the desired username and password.  Moreover, there will be a togglable check box, beneath the text prompts, indicating the optional "Parent(al)" controls with a parent password prompt. Finally, a "Create Account" button will appear at the bottom-center of the page.</td>
+  <td>3.1.6.5</td>
+  </tr>
+  <tr>
+  <td>FR-63</td>
+  <td>If parental controls are toggled, the account creation screen shall prompt the parent for a desired password. It will then prompt a reconfirmation of this password.</td>
+  <td>3.1.6.6</td>
+  </tr>
+  <tr>
+  <td>FR-64</td>
+  <td>
 
-  ![Login-Screen-Drawing.jpeg](uploads/4c90b76a112d8a15843d7e0a2234a6f5/Login-Screen-Drawing.jpeg){width=450 height=600}
+  The password shall have the following constraints:
+  * minimum 6 chars.
+  * minimum two special char (eg. "!", "@", etc)
+  * minimum 1 numerical char.
+
+  Failure to adhere shall display and error message in the top-right corner stating "Password too simple" and they will be unable to progress past the account creation screen.
+  </td>
+  <td>3.1.6.7</td>
+  </tr>
+  <tr>
+  <td>FR-65</td>
+  <td>Successful account creation shall lead the player back to the login screen to prompt for username and password.</td>
+  <td>3.1.6.8</td>
+  </tr>
+  <tr>
+  <td>FR-66</td>
+  <td>Successful login shall redirect the player to the main menu.</td>
+  <td>3.1.6.9</td>
+  </tr>
+  </table>
+
+  Here's a rough sketch on how the login screen will look like
+
+  ![Login-Screen-Drawing.jpeg](uploads/4c90b76a112d8a15843d7e0a2234a6f5/Login-Screen-Drawing.jpeg){width="450" height="600"}
 
   Drawing made by Sahaib
 
