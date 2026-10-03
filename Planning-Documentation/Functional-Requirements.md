@@ -245,7 +245,7 @@ The save file shall contain:
 * Record of completed levels. 
 * Current level: Game will be resumed at the start of their last level that is not yet completed. 
 * Typing statistics: See section 3.1.12
-* Settings: account password, account name, gameplay difficulty, interface modifications. 
+* Settings: account password, account name, gameplay difficulty, interface modifications.
 * Parental controls toggle: Either true or false for each account save file.
 </td>
 <td>3.1.8.3</td>
@@ -257,19 +257,18 @@ The save file shall contain:
 
 # Gameplay Screen (3.1.10)
 
-**Upon start game:**
-
-* Background image: The background image will be a night sky with stars.
-* Sprites:
-  * Asteroids will be falling down on the screen as sprites, and slowly rotating.
-  * The planet will be a sprite at the bottom of the screen that will get highlighted upon damage.
-* Words: Words will appear on the asteroid, each character is highlighted on asteroid as it is being typed out.
-* Score: Score will be displayed on the top right of the screen and will dynamically update.
-* Exit/Back button: Top left of the screen will have an exit to the main menu, with a confirmation prompt.
-* Powerups: Power ups will also be displayed in the game status bar at the bottom of the screen.
-* Current Lives/Health points: Health bar will appear at the bottom of the screen and will be the background of the status bar that will dynamically update and change color as health goes down.
-* Words per minute (WPM): WPM will be displayed also in the status bar
-* Game Over: Game over screen will appear upon level completion or no health remaining that shows the score and other game stats, alongside a button to go back to main menu, restart level or progress to new level (if applicable). This screen will be on top of the game screen as a smaller window.
+| ID | Requirement | Spec Ref |
+|----|-------------|----------|
+|  | The background shall be a night sky with stars. | 3.1.10.1 |
+|  | There shall be a sprite of a planet at the bottom-center of the screen which will act as the player's health bar. | 3.1.10.2 |
+|  | Asteroids shall fall from the top of the screen towards the planet as sprites. They will have an animated rotation. | 3.1.10.3 |
+|  | Each asteroid shall have a word. The letters will be highlighted as the player types them in successfully. | 3.1.10.4 |
+|  | A current sore tracker shall be attached to the top-right of the screen. | 3.10.5 |
+|  | Top-left of the screen shall have "exit to main menu" which will create a confirmation prompt upon engaging. | 3.10.6 |
+|  | There shall be a status bar at the bottom of the screen. It will be a rectangular box that runs along the very bottom of the screen, spanning the entire width. Active powerups shall be displayed here with icons. | 3.10.7 |
+|  | The status bar shall have a background colour that represent the shields of the planet. The entire status bar will be a shade of green at the start of each level. As the planet takes damage, it will gradually turn to yellow to red. | 3.10.8 |
+|  | WPM will also be displayed on the status bar. | 3.10.9 |
+|  | If the planet loses all HP or the player successfully beats the mission, the player shall see a game over screen that will show their typing statistics for that attempt. It will also provide options to restart the level, progress to next level (if possible), or return to the main menu. | 3.10.10 |
 
 Heres a rough sketch of how the game screen will look like
 
