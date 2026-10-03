@@ -1,3 +1,6 @@
+---
+title: Introduction
+---
 # **Overview:**
 
 Typing itself is a valuable skill, and it can be improved by frequent practice. Typing is the core interaction of the game, and the game gives meaningful feedback and gets harder as the player improves. It also has a GUI, and we apply software engineering practices while building it. This project builds a typing game that has replayability, progression, feedback, and goals, which makes practice feel like play.
