@@ -280,14 +280,24 @@ Drawing made by Sahaib
 
 | ID | Requirement | Spec Ref |
 |----|-------------|----------|
-|  | Please refer to sections 3.1.6 & 3.1.7 |  |
-|  | The parental account interface shall display each account in a table where the first column will be usernames, second column shall be current progression, and third columns shall be their accumulated score from each level. Engaging with  a row shall redirect the parent user to a detailed report on each account that includes their typing statistics, current progression, and the ability to reset any statistics or credentials.  |  |
-|  | Detailed player reports shall have a toggle button to limit play time. Enabling the toggle shall request the time limit in minutes for the specified account. |  |
-|  | The parental interface shall have a reset to default scores button at the top-right corner. |  |
+|  | Please refer to sections 3.1.6 & 3.1.7 | 3.1.11.1 |
+|  | The parental account interface shall display each account in a table where the first column will be usernames, second column shall be current progression, and third columns shall be their accumulated score from each level. Engaging with a row shall redirect the parent user to a detailed report on each account that includes their typing statistics, current progression, and the ability to reset any statistics or credentials. | 3.1.11.2 |
+|  | Detailed player reports shall have a toggle button to limit play time. Enabling the toggle shall request the time limit in minutes for the specified account. | 3.1.11.3 |
+|  | The parental interface shall have a reset to default scores button at the top-right corner. | 3.1.11.4 |
 
 # Typing Statistics (3.1.12) 
 
-Typing statistics: Lifetime asteroids destroyed (words typed), lifetime Asteroid boosters used (capitalized words typed), lifetime bosses defeated, lifetime hours played (in level), lifetime incorrect keystrokes, best wpm in each level, best WPM of all time, accuracy: total correct characters divided by total characters typed. We will also include session versions of each of these statistics.
+| ID | Requirement | Spec Ref |
+|----|-------------|----------|
+|  | The game shall record lifetime words typed as "asteroids destroyed". | 3.1.12.1 |
+|  | The game shall record capitalized words typed as "asteroid boosters used" | 3.1.12.2 |
+|  | The game shall record lifetime bosses defeated. | 3.1.12.3 |
+|  | The game shall record lifetime hours played (in level). | 3.1.12.4 |
+|  | The game shall record lifetime incorrect keystrokes. | 3.1.12.5 |
+|  | The game shall record best WPM in each level and best WPM of all time. | 3.1.12.6 |
+|  | The game shall record accuracy: total correct chars typed divided by total chars typed. | 3.1.12.7 |
+|  | The game shall include session versions of all the above statistics. Session is defined as the elapsed time between logging in and logging out (a play session). | 3.1.12.8 |
+|  | The statistics screen on the main menu shall only display session statistics. However, if the player engaged with the statistics screen, then it will expand to show the lifetime versions. | 3.1.12.9 |
 
 # Housekeeping & Error Handling (3.1.13)
 
