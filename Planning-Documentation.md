@@ -41,9 +41,24 @@ title: Main Page
 <td>Parent interface with a table of all accounts (username, progress, scores). Clicking one opens a full report where the parent can reset stats or credentials and turn on a play time limit. Also a reset to default scores button in the top right.</td>
 </tr>
 <tr>
-<td> </td>
-<td> </td>
-<td> </td>
+<td> Created 3.1.8 and 3.1.12 for the functional requirements</td>
+<td> Ettore</td>
+<td> Determined typing statistics to be tracked and menu aspects. Determined what data needs to be saved and how it would be saved.</td>
+</tr>
+<tr>
+<td>Contributed to and revised 3.1.1, 3.1.2, 3.1.3, 3.1.4, 3.1.5, 3.1.6, 3.1.7, 3.1.10, 3.1.11, 3.1.12, 3.1.13 3.1.14</td>
+<td>Ettore</td>
+<td>Acted as quality control. Ensuring each section remained coherent and followed precedence established from prior sections. Lots of edits made to ensure the main narrative remained in tact.</td>
+</tr>
+<tr>
+<td>Team Contract</td>
+<td>Ettore</td>
+<td>Discussed each aspect with the team then recorded our agreed upon responses if proper pose.</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
 </tr>
 </table>
 
