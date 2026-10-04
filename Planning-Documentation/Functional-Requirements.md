@@ -72,7 +72,7 @@ title: Functional Requirements
 | FR-49 | The Tutorial shall provide a Back button that returns the user to the Main Menu from any page | 3.1.4.12 |
 | FR-50 | The Tutorial shall provide a short level simulation that is impossible to lose (infinite planet shield). It will feature all of the game's mechanics such as powerups and bosses. | 3.1.4.13 |
 
-# Player Screen (3.1.5)
+## Player Screen (3.1.5)
 
 | ID | Requirement | Spec Ref |
 |----|-------------|----------|
@@ -92,7 +92,7 @@ Here's a rough sketch of the player screen
 
   Drawing made by Sahaib
 
-  # Login Screen / Multiple User Support (3.1.6)
+  ## Login Screen / Multiple User Support (3.1.6)
 
   <table>
   <tr>
@@ -161,7 +161,7 @@ Here's a rough sketch of the player screen
 
   Drawing made by Sahaib
 
-# **Account Management (3.1.7)**
+## **Account Management (3.1.7)**
 
 <table>
 <tr>
@@ -218,7 +218,7 @@ This message will have a checkbox stating "I have written down these credentials
 </tr>
 </table>
 
-# Saving Player Progress (3.1.8) 
+## Saving Player Progress (3.1.8) 
 
 <table>
 <tr>
@@ -255,34 +255,34 @@ The save file shall contain:
 * Typing statistics: Lifetime asteroids destroyed (words typed), lifetime Asteroid boosters used, lifetime bosses defeated, lifetime hours played, lifetime incorrect keystrokes, best wpm in each level, best WPM of all time . We will also include session versions of each of these statistics. 
 * Settings: account password, account name, gameplay difficulty, interface modification options, about. The user will be directed to a menu displaying profile, gameplay. The profile section will allow for password reset, username change. Gameplay will be used to modify difficulty and interface setup. There are two difficulties: normal & hardcore.
 
-# High Scores(3.1.9)
-
-| ID  | Requirement | Spec Ref |
-|-----|-------------|----------|
-| FR-78 | The game shall reward a player with points based on the words they take down, their complexity, and the size of the asteroid.  | 3.1.9 |
-| FR-79 | The game shall reward a player with 10 points for each small asteroid it takes down. | 3.1.9 |
-| FR-80 | The game shall reward a player with 50 points for each medium-sized asteroid. | 3.1.9 |
-| FR-81 | The game shall reward a player with 100 points for each big asteroid.  | 3.1.9 |
-| FR-82 | The game shall save each player's highest score and shall update the high score when the player gets a new high score and store it as part of their progress. | 3.1.9 |
-| FR-83 | The game shall keep a high score table for all players. | 3.1.9 |
-| FR-84 | The high score table shall contain the list of players usernames and the scores for the 10 players.  | 3.1.9 |
-| FR-85 | The game shall show the current score during gameplay  | 3.1.9 |
-| FR-86 | The game shall show a high score table on its own screen from the main menu | 3.1.9 |
-
-# Gameplay Screen (3.1.10)
+## High Scores(3.1.9)
 
 | ID | Requirement | Spec Ref |
 |----|-------------|----------|
-|  | The background shall be a night sky with stars. | 3.1.10.1 |
-|  | There shall be a sprite of a planet at the bottom-center of the screen which will act as the player's health bar. | 3.1.10.2 |
-|  | Asteroids shall fall from the top of the screen towards the planet as sprites. They will have an animated rotation. | 3.1.10.3 |
-|  | Each asteroid shall have a word. The letters will be highlighted as the player types them in successfully. | 3.1.10.4 |
-|  | A current sore tracker shall be attached to the top-right of the screen. | 3.10.5 |
-|  | Top-left of the screen shall have "exit to main menu" which will create a confirmation prompt upon engaging. | 3.10.6 |
-|  | There shall be a status bar at the bottom of the screen. It will be a rectangular box that runs along the very bottom of the screen, spanning the entire width. Active powerups shall be displayed here with icons. | 3.10.7 |
-|  | The status bar shall have a background colour that represent the shields of the planet. The entire status bar will be a shade of green at the start of each level. As the planet takes damage, it will gradually turn to yellow to red. | 3.10.8 |
-|  | WPM will also be displayed on the status bar. | 3.10.9 |
-|  | If the planet loses all HP or the player successfully beats the mission, the player shall see a game over screen that will show their typing statistics for that attempt. It will also provide options to restart the level, progress to next level (if possible), or return to the main menu. | 3.10.10 |
+| FR-78 | The game shall reward a player with points based on the words they take down, their complexity, and the size of the asteroid. | 3.1.9 |
+| FR-79 | The game shall reward a player with 10 points for each small asteroid it takes down. | 3.1.9 |
+| FR-80 | The game shall reward a player with 50 points for each medium-sized asteroid. | 3.1.9 |
+| FR-81 | The game shall reward a player with 100 points for each big asteroid. | 3.1.9 |
+| FR-82 | The game shall save each player's highest score and shall update the high score when the player gets a new high score and store it as part of their progress. | 3.1.9 |
+| FR-83 | The game shall keep a high score table for all players. | 3.1.9 |
+| FR-84 | The high score table shall contain the list of players usernames and the scores for the 10 players. | 3.1.9 |
+| FR-85 | The game shall show the current score during gameplay | 3.1.9 |
+| FR-86 | The game shall show a high score table on its own screen from the main menu | 3.1.9 |
+
+## Gameplay Screen (3.1.10)
+
+| ID | Requirement | Spec Ref |
+|----|-------------|----------|
+| FR-87 | The background shall be a night sky with stars. | 3.1.10.1 |
+| FR-88 | There shall be a sprite of a planet at the bottom-center of the screen which will act as the player's health bar. | 3.1.10.2 |
+| FR-89 | Asteroids shall fall from the top of the screen towards the planet as sprites. They will have an animated rotation. | 3.1.10.3 |
+| FR-90             | Each asteroid shall have a word. The letters will be highlighted as the player types them in successfully. | 3.1.10.4 |
+| FR-91 | A current sore tracker shall be attached to the top-right of the screen. | 3.10.5 |
+| FR-92 | Top-left of the screen shall have "exit to main menu" which will create a confirmation prompt upon engaging. | 3.10.6 |
+| FR-93 | There shall be a status bar at the bottom of the screen. It will be a rectangular box that runs along the very bottom of the screen, spanning the entire width. Active powerups shall be displayed here with icons. | 3.10.7 |
+| FR-94 | The status bar shall have a background colour that represent the shields of the planet. The entire status bar will be a shade of green at the start of each level. As the planet takes damage, it will gradually turn to yellow to red. | 3.10.8 |
+| FR-95 | WPM will also be displayed on the status bar. | 3.10.9 |
+| FR-96 | If the planet loses all HP or the player successfully beats the mission, the player shall see a game over screen that will show their typing statistics for that attempt. It will also provide options to restart the level, progress to next level (if possible), or return to the main menu. | 3.10.10 |
 
 Heres a rough sketch of how the game screen will look like
 
@@ -290,39 +290,79 @@ Heres a rough sketch of how the game screen will look like
 
 Drawing made by Sahaib
 
-# Parental/Teacher Controls (3.1.11)
+## Parental/Teacher Controls (3.1.11)
 
 | ID | Requirement | Spec Ref |
 |----|-------------|----------|
-|  | Please refer to sections 3.1.6 & 3.1.7 | 3.1.11.1 |
-|  | The parental account interface shall display each account in a table where the first column will be usernames, second column shall be current progression, and third columns shall be their accumulated score from each level. Engaging with a row shall redirect the parent user to a detailed report on each account that includes their typing statistics, current progression, and the ability to reset any statistics or credentials. | 3.1.11.2 |
-|  | Detailed player reports shall have a toggle button to limit play time. Enabling the toggle shall request the time limit in minutes for the specified account. | 3.1.11.3 |
-|  | The parental interface shall have a reset to default scores button at the top-right corner. | 3.1.11.4 |
+| FR-97                     | Please refer to sections 3.1.6 & 3.1.7 | 3.1.11.1 |
+| FR-98 | The parental account interface shall display each account in a table where the first column will be usernames, second column shall be current progression, and third columns shall be their accumulated score from each level. Engaging with a row shall redirect the parent user to a detailed report on each account that includes their typing statistics, current progression, and the ability to reset any statistics or credentials. | 3.1.11.2 |
+| FR-99 | Detailed player reports shall have a toggle button to limit play time. Enabling the toggle shall request the time limit in minutes for the specified account. | 3.1.11.3 |
+| FR-100            | The parental interface shall have a reset to default scores button at the top-right corner. | 3.1.11.4 |
 
-# Typing Statistics (3.1.12) 
-
-| ID | Requirement | Spec Ref |
-|----|-------------|----------|
-|  | The game shall record lifetime words typed as "asteroids destroyed". | 3.1.12.1 |
-|  | The game shall record capitalized words typed as "asteroid boosters used" | 3.1.12.2 |
-|  | The game shall record lifetime bosses defeated. | 3.1.12.3 |
-|  | The game shall record lifetime hours played (in level). | 3.1.12.4 |
-|  | The game shall record lifetime incorrect keystrokes. | 3.1.12.5 |
-|  | The game shall record best WPM in each level and best WPM of all time. | 3.1.12.6 |
-|  | The game shall record accuracy: total correct chars typed divided by total chars typed. | 3.1.12.7 |
-|  | The game shall include session versions of all the above statistics. Session is defined as the elapsed time between logging in and logging out (a play session). | 3.1.12.8 |
-|  | The statistics screen on the main menu shall only display session statistics. However, if the player engaged with the statistics screen, then it will expand to show the lifetime versions. | 3.1.12.9 |
-
-# Housekeeping & Error Handling (3.1.13)
+## Typing Statistics (3.1.12) 
 
 | ID | Requirement | Spec Ref |
 |----|-------------|----------|
-|  | The game shall be locked to a fix window resolution of 1920x1080 to ensure everything scales properly. | 3.1.13.1 |
-|  | A consistent exit/log-out button will be anchored in the top-left corner of the screen across all menus and interfaces.  | 3.1.13.2 |
-|  | Upon clicking the exit button, the application will intercept the closure and prompt the user with a dialog box confirming whether they wish to save their progress/data or exit without saving.  | 3.1.13.3 |
-|  | The application will safely write the relevant state data (e.g., high scores, current level, settings) to a local file based on the user's selection before fully terminating the application process, ensuring data is available upon the next launch.  | 3.1.13.4 |
-|  | Any software errors raised by the application will immediately pause the active game state to prevent unhandled crashes to the desktop. | 3.1.13.5 |
-|  | The system will display a dedicated error screen containing a clear, simple English explanation of the fault, alongside a designated button that safely flushes the error and returns the user to the main menu. | 3.1.13.6 |
-|  | All text fields requiring user input (such as player name entry for high scores) will be strictly validated to accept only expected character types (e.g., standard alphanumeric characters).  | 3.1.13.7 |
-|  | Input fields will feature hard character limits to prevent buffer overflow vulnerabilities. Any invalid keystrokes will be immediately rejected or trigger a localized warning prompt to guide the user to the correct input format. | 3.1.13.8 |
+| FR-101         | The game shall record lifetime words typed as "asteroids destroyed". | 3.1.12.1 |
+| FR-102          | The game shall record capitalized words typed as "asteroid boosters used" | 3.1.12.2 |
+| FR-103 | The game shall record lifetime bosses defeated. | 3.1.12.3 |
+| FR-104 | The game shall record lifetime hours played (in level). | 3.1.12.4 |
+| FR-105 | The game shall record lifetime incorrect keystrokes. | 3.1.12.5 |
+| FR-106 | The game shall record best WPM in each level and best WPM of all time. | 3.1.12.6 |
+| FR-107 | The game shall record accuracy: total correct chars typed divided by total chars typed. | 3.1.12.7 |
+| FR-108 | The game shall include session versions of all the above statistics. Session is defined as the elapsed time between logging in and logging out (a play session). | 3.1.12.8 |
+| FR-109 | The statistics screen on the main menu shall only display session statistics. However, if the player engaged with the statistics screen, then it will expand to show the lifetime versions. | 3.1.12.9 |
+
+## Housekeeping & Error Handling (3.1.13)
+
+<table>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Spec Ref</th>
+</tr>
+<tr>
+<td>FR-110             </td>
+<td>The game shall be locked to a fix window resolution of 1920x1080 to ensure everything scales properly.</td>
+<td>3.1.13.1</td>
+</tr>
+<tr>
+<td>FR-111</td>
+<td>A consistent exit/log-out button will be anchored in the top-left corner of the screen across all menus and interfaces. </td>
+<td>3.1.13.2</td>
+</tr>
+<tr>
+<td>FR-112</td>
+<td>Upon clicking the exit button, the application will intercept the closure and prompt the user with a dialog box confirming whether they wish to save their progress/data or exit without saving. </td>
+<td>3.1.13.3</td>
+</tr>
+<tr>
+<td>FR-113</td>
+<td>The application will safely write the relevant state data (e.g., high scores, current level, settings) to a local file based on the user's selection before fully terminating the application process, ensuring data is available upon the next launch. </td>
+<td>3.1.13.4</td>
+</tr>
+<tr>
+<td>
+
+FR-114
+</td>
+<td>Any software errors raised by the application will immediately pause the active game state to prevent unhandled crashes to the desktop.</td>
+<td>3.1.13.5</td>
+</tr>
+<tr>
+<td>FR-115</td>
+<td>The system will display a dedicated error screen containing a clear, simple English explanation of the fault, alongside a designated button that safely flushes the error and returns the user to the main menu.</td>
+<td>3.1.13.6</td>
+</tr>
+<tr>
+<td>FR-116</td>
+<td>All text fields requiring user input (such as player name entry for high scores) will be strictly validated to accept only expected character types (e.g., standard alphanumeric characters). </td>
+<td>3.1.13.7</td>
+</tr>
+<tr>
+<td>FR-117</td>
+<td>Input fields will feature hard character limits to prevent buffer overflow vulnerabilities. Any invalid keystrokes will be immediately rejected or trigger a localized warning prompt to guide the user to the correct input format.</td>
+<td>3.1.13.8</td>
+</tr>
+</table>
 
