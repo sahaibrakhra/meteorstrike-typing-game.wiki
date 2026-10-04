@@ -276,7 +276,7 @@ The save file shall contain:
 | FR-87 | The background shall be a night sky with stars. | 3.1.10.1 |
 | FR-88 | There shall be a sprite of a planet at the bottom-center of the screen which will act as the player's health bar. | 3.1.10.2 |
 | FR-89 | Asteroids shall fall from the top of the screen towards the planet as sprites. They will have an animated rotation. | 3.1.10.3 |
-| FR-90             | Each asteroid shall have a word. The letters will be highlighted as the player types them in successfully. | 3.1.10.4 |
+| FR-90 | Each asteroid shall have a word. The letters will be highlighted as the player types them in successfully. | 3.1.10.4 |
 | FR-91 | A current sore tracker shall be attached to the top-right of the screen. | 3.10.5 |
 | FR-92 | Top-left of the screen shall have "exit to main menu" which will create a confirmation prompt upon engaging. | 3.10.6 |
 | FR-93 | There shall be a status bar at the bottom of the screen. It will be a rectangular box that runs along the very bottom of the screen, spanning the entire width. Active powerups shall be displayed here with icons. | 3.10.7 |
@@ -294,17 +294,17 @@ Drawing made by Sahaib
 
 | ID | Requirement | Spec Ref |
 |----|-------------|----------|
-| FR-97                     | Please refer to sections 3.1.6 & 3.1.7 | 3.1.11.1 |
+| FR-97 | Please refer to sections 3.1.6 & 3.1.7 | 3.1.11.1 |
 | FR-98 | The parental account interface shall display each account in a table where the first column will be usernames, second column shall be current progression, and third columns shall be their accumulated score from each level. Engaging with a row shall redirect the parent user to a detailed report on each account that includes their typing statistics, current progression, and the ability to reset any statistics or credentials. | 3.1.11.2 |
 | FR-99 | Detailed player reports shall have a toggle button to limit play time. Enabling the toggle shall request the time limit in minutes for the specified account. | 3.1.11.3 |
-| FR-100            | The parental interface shall have a reset to default scores button at the top-right corner. | 3.1.11.4 |
+| FR-100 | The parental interface shall have a reset to default scores button at the top-right corner. | 3.1.11.4 |
 
 ## Typing Statistics (3.1.12) 
 
 | ID | Requirement | Spec Ref |
 |----|-------------|----------|
-| FR-101         | The game shall record lifetime words typed as "asteroids destroyed". | 3.1.12.1 |
-| FR-102          | The game shall record capitalized words typed as "asteroid boosters used" | 3.1.12.2 |
+| FR-101 | The game shall record lifetime words typed as "asteroids destroyed". | 3.1.12.1 |
+| FR-102 | The game shall record capitalized words typed as "asteroid boosters used" | 3.1.12.2 |
 | FR-103 | The game shall record lifetime bosses defeated. | 3.1.12.3 |
 | FR-104 | The game shall record lifetime hours played (in level). | 3.1.12.4 |
 | FR-105 | The game shall record lifetime incorrect keystrokes. | 3.1.12.5 |
@@ -315,54 +315,31 @@ Drawing made by Sahaib
 
 ## Housekeeping & Error Handling (3.1.13)
 
-<table>
-<tr>
-<th>ID</th>
-<th>Requirement</th>
-<th>Spec Ref</th>
-</tr>
-<tr>
-<td>FR-110             </td>
-<td>The game shall be locked to a fix window resolution of 1920x1080 to ensure everything scales properly.</td>
-<td>3.1.13.1</td>
-</tr>
-<tr>
-<td>FR-111</td>
-<td>A consistent exit/log-out button will be anchored in the top-left corner of the screen across all menus and interfaces. </td>
-<td>3.1.13.2</td>
-</tr>
-<tr>
-<td>FR-112</td>
-<td>Upon clicking the exit button, the application will intercept the closure and prompt the user with a dialog box confirming whether they wish to save their progress/data or exit without saving. </td>
-<td>3.1.13.3</td>
-</tr>
-<tr>
-<td>FR-113</td>
-<td>The application will safely write the relevant state data (e.g., high scores, current level, settings) to a local file based on the user's selection before fully terminating the application process, ensuring data is available upon the next launch. </td>
-<td>3.1.13.4</td>
-</tr>
-<tr>
-<td>
+| ID | Requirement | Spec Ref |
+|----|-------------|----------|
+| FR-110 | The game shall be locked to a fix window resolution of 1920x1080 to ensure everything scales properly. | 3.1.13.1 |
+| FR-111 | A consistent exit/log-out button will be anchored in the top-left corner of the screen across all menus and interfaces.  | 3.1.13.2 |
+| FR-112 | Upon clicking the exit button, the application will intercept the closure and prompt the user with a dialog box confirming whether they wish to save their progress/data or exit without saving.  | 3.1.13.3 |
+| FR-113 | The application will safely write the relevant state data (e.g., high scores, current level, settings) to a local file based on the user's selection before fully terminating the application process, ensuring data is available upon the next launch.  | 3.1.13.4 |
+| FR-114 | Any software errors raised by the application will immediately pause the active game state to prevent unhandled crashes to the desktop. | 3.1.13.5 |
+| FR-115 | The system will display a dedicated error screen containing a clear, simple English explanation of the fault, alongside a designated button that safely flushes the error and returns the user to the main menu. | 3.1.13.6 |
+| FR-116 | All text fields requiring user input (such as player name entry for high scores) will be strictly validated to accept only expected character types (e.g., standard alphanumeric characters).  | 3.1.13.7 |
+| FR-117 | Input fields will feature hard character limits to prevent buffer overflow vulnerabilities. Any invalid keystrokes will be immediately rejected or trigger a localized warning prompt to guide the user to the correct input format. | 3.1.13.8 |
 
-FR-114
-</td>
-<td>Any software errors raised by the application will immediately pause the active game state to prevent unhandled crashes to the desktop.</td>
-<td>3.1.13.5</td>
-</tr>
-<tr>
-<td>FR-115</td>
-<td>The system will display a dedicated error screen containing a clear, simple English explanation of the fault, alongside a designated button that safely flushes the error and returns the user to the main menu.</td>
-<td>3.1.13.6</td>
-</tr>
-<tr>
-<td>FR-116</td>
-<td>All text fields requiring user input (such as player name entry for high scores) will be strictly validated to accept only expected character types (e.g., standard alphanumeric characters). </td>
-<td>3.1.13.7</td>
-</tr>
-<tr>
-<td>FR-117</td>
-<td>Input fields will feature hard character limits to prevent buffer overflow vulnerabilities. Any invalid keystrokes will be immediately rejected or trigger a localized warning prompt to guide the user to the correct input format.</td>
-<td>3.1.13.8</td>
-</tr>
-</table>
+
+## Two Extra Functional Requirements (3.1.14)
+
+| ID | Requirement | Spec Ref |
+|----|-------------|----------|
+| FR-118 | The game shall start a boss fight after the player destroys all 20 asteroids in a level. | 3.1.14 |
+| FR-119 | The game shall display the boss with a distinct sprite, larger than regular asteroids, along with a health bar showing its remaining health. | 3.1.14 |
+| FR-120 | The game shall display one word at a time on the boss. Each correctly typed word shall reduce the boss's health by the number of characters in that word.  | 3.1.14 |
+| FR-121 | The game shall increase the boss's starting health with each level (50 on easy, 75 on medium, 100 on hard) | 3.1.14 |
+| FR-122 | The boss shall attack the planet every 8 seconds, doing double the shield damage of a regular asteroid.  | 3.1.14 |
+| FR-123 | When the boss's health reaches zero, the game shall show the level complete screen and unlock the next level. | 3.1.14 |
+| FR-124 | If the health reaches zero during a boss fight, the game shall end and show the game over screen. | 3.1.14 |
+| FR-125 | The game shall play background music during gameplay. | 3.1.14 |
+| FR-126 | The game shall play a faster background track in each new level and a separate track during boss fights.  | 3.1.14 |
+| FR-127 | The game shall play a sound effect when an asteroid is destroyed. | 3.1.14 |
+| FR-128 | The game shall play a sound effect when the player collects a power-up. | 3.1.14 |
 
