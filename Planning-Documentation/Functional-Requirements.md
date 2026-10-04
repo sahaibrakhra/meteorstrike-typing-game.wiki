@@ -255,6 +255,20 @@ The save file shall contain:
 * Typing statistics: Lifetime asteroids destroyed (words typed), lifetime Asteroid boosters used, lifetime bosses defeated, lifetime hours played, lifetime incorrect keystrokes, best wpm in each level, best WPM of all time . We will also include session versions of each of these statistics. 
 * Settings: account password, account name, gameplay difficulty, interface modification options, about. The user will be directed to a menu displaying profile, gameplay. The profile section will allow for password reset, username change. Gameplay will be used to modify difficulty and interface setup. There are two difficulties: normal & hardcore.
 
+# High Scores(3.1.9)
+
+| ID  | Requirement | Spec Ref |
+|-----|-------------|----------|
+| FR-78 | The game shall reward a player with points based on the words they take down, their complexity, and the size of the asteroid.  | 3.1.9 |
+| FR-79 | The game shall reward a player with 10 points for each small asteroid it takes down. | 3.1.9 |
+| FR-80 | The game shall reward a player with 50 points for each medium-sized asteroid. | 3.1.9 |
+| FR-81 | The game shall reward a player with 100 points for each big asteroid.  | 3.1.9 |
+| FR-82 | The game shall save each player's highest score and shall update the high score when the player gets a new high score and store it as part of their progress. | 3.1.9 |
+| FR-83 | The game shall keep a high score table for all players. | 3.1.9 |
+| FR-84 | The high score table shall contain the list of players usernames and the scores for the 10 players.  | 3.1.9 |
+| FR-85 | The game shall show the current score during gameplay  | 3.1.9 |
+| FR-86 | The game shall show a high score table on its own screen from the main menu | 3.1.9 |
+
 # Gameplay Screen (3.1.10)
 
 | ID | Requirement | Spec Ref |
