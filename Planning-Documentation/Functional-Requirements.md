@@ -326,20 +326,19 @@ Drawing made by Sahaib
 | FR-116 | All text fields requiring user input (such as player name entry for high scores) will be strictly validated to accept only expected character types (e.g., standard alphanumeric characters).  | 3.1.13.7 |
 | FR-117 | Input fields will feature hard character limits to prevent buffer overflow vulnerabilities. Any invalid keystrokes will be immediately rejected or trigger a localized warning prompt to guide the user to the correct input format. | 3.1.13.8 |
 
-
 ## Two Extra Functional Requirements (3.1.14)
 
 | ID | Requirement | Spec Ref |
 |----|-------------|----------|
 | FR-118 | The game shall start a boss fight after the player destroys all 20 asteroids in a level. | 3.1.14 |
 | FR-119 | The game shall display the boss with a distinct sprite, larger than regular asteroids, along with a health bar showing its remaining health. | 3.1.14 |
-| FR-120 | The game shall display one word at a time on the boss. Each correctly typed word shall reduce the boss's health by the number of characters in that word.  | 3.1.14 |
+| FR-120 | The game shall display one word at a time on the boss. Each correctly typed word shall reduce the boss's health by the number of characters in that word. | 3.1.14 |
 | FR-121 | The game shall increase the boss's starting health with each level (50 on easy, 75 on medium, 100 on hard) | 3.1.14 |
-| FR-122 | The boss shall attack the planet every 8 seconds, doing double the shield damage of a regular asteroid.  | 3.1.14 |
+| FR-122 | The boss shall attack the planet every 8 seconds, doing double the damage of a regular asteroid. | 3.1.14 |
 | FR-123 | When the boss's health reaches zero, the game shall show the level complete screen and unlock the next level. | 3.1.14 |
 | FR-124 | If the health reaches zero during a boss fight, the game shall end and show the game over screen. | 3.1.14 |
 | FR-125 | The game shall play background music during gameplay. | 3.1.14 |
-| FR-126 | The game shall play a faster background track in each new level and a separate track during boss fights.  | 3.1.14 |
+| FR-126 | The game shall play a faster background track in each new level and a separate track during boss fights. | 3.1.14 |
 | FR-127 | The game shall play a sound effect when an asteroid is destroyed. | 3.1.14 |
 | FR-128 | The game shall play a sound effect when the player collects a power-up. | 3.1.14 |
 
