@@ -294,7 +294,7 @@ Drawing made by Sahaib
 | FR-97 | Please refer to sections 3.1.6 & 3.1.7 | 3.1.11.1 |
 | FR-98 | The parental account interface shall display each account in a table where the first column will be usernames, second column shall be current progression, and third columns shall be their accumulated score from each level. Engaging with a row shall redirect the parent user to a detailed report on each account that includes their typing statistics, current progression, and the ability to reset any statistics or credentials. | 3.1.11.2 |
 | FR-99 | Detailed player reports shall have a toggle button to limit play time. Enabling the toggle shall request the time limit in minutes for the specified account. | 3.1.11.3 |
-| FR-100 | The parental interface shall have a reset to default scores button at the top-right corner. | 3.1.11.4 |
+| FR-100 | The parental interface shall have a reset to default scores button at the top-right corner. The default high scores will be the highest score obtained by the developers on each level. Thus, players must beat the dev high scores in order to create a new level high score. | 3.1.11.4 |
 
 ## Typing Statistics (3.1.12) 
 
