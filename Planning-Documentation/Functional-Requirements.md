@@ -12,7 +12,7 @@ title: Functional Requirements
 | FR-5 | The game shall draw words from a word bank of at least 1000 words, grouped into difficulty tiers by length and complexity. | 3.1.1.3 |
 | FR-6 | The game shall not repeat a word until at least 20 other words have been shown. | 3.1.1.3 |
 | FR-7 | The game shall provide at least three levels, each using harder word tiers and faster asteroids than the one before. | 3.1.1.4 |
-| FR-8 | The game shall mark a level complete when the player reaches a threshold of asteroids destroyed without losing all shield bars. This threshold will vary from level to level. | 3.1.1.4 |
+| FR-8 | The game shall mark a level complete when the player reaches a threshold of asteroids destroyed without losing all shield bars. However, if it's a boss level, then the threshold will trigger a boss fight that must be completed before the level is marked finished. This threshold will vary from level to level. | 3.1.1.4 |
 | FR-9 | The game shall provide at least two powerups (e.g. Slow Time, which slows all asteroids for 5 seconds, and Mega Blast, which destroys every asteroid on screen). | 3.1.1.5 |
 | FR-10 | The game shall spawn special powerup asteroids at random, which grant their powerup when the player types their word. | 3.1.1.5 |
 | FR-11 | The game shall award points for each destroyed asteroid based on the word's length. | 3.1.1.6 |
@@ -252,9 +252,6 @@ The save file shall contain:
 </tr>
 </table>
 
-* Typing statistics: Lifetime asteroids destroyed (words typed), lifetime Asteroid boosters used, lifetime bosses defeated, lifetime hours played, lifetime incorrect keystrokes, best wpm in each level, best WPM of all time . We will also include session versions of each of these statistics. 
-* Settings: account password, account name, gameplay difficulty, interface modification options, about. The user will be directed to a menu displaying profile, gameplay. The profile section will allow for password reset, username change. Gameplay will be used to modify difficulty and interface setup. There are two difficulties: normal & hardcore.
-
 ## High Scores(3.1.9)
 
 | ID | Requirement | Spec Ref |
@@ -267,7 +264,7 @@ The save file shall contain:
 | FR-83 | The game shall keep a high score table for all players. | 3.1.9 |
 | FR-84 | The high score table shall contain the list of players usernames and the scores for the 10 players. | 3.1.9 |
 | FR-85 | The game shall show the current score during gameplay | 3.1.9 |
-| FR-86 | The game shall show a high score table on its own screen from the main menu | 3.1.9 |
+| FR-86 | The game shall show a high score table on its own screen from the main menu. It will be accessed in the statistics menu in the top-right corner. | 3.1.9 |
 
 ## Gameplay Screen (3.1.10)
 
@@ -330,11 +327,11 @@ Drawing made by Sahaib
 
 | ID | Requirement | Spec Ref |
 |----|-------------|----------|
-| FR-118 | The game shall start a boss fight after the player destroys all 20 asteroids in a level. | 3.1.14 |
+| FR-118 | The game shall start a boss fight after the player reaches a certain threshold of asteroids destroyed on a boss level. | 3.1.14 |
 | FR-119 | The game shall display the boss with a distinct sprite, larger than regular asteroids, along with a health bar showing its remaining health. | 3.1.14 |
-| FR-120 | The game shall display one word at a time on the boss. Each correctly typed word shall reduce the boss's health by the number of characters in that word. | 3.1.14 |
-| FR-121 | The game shall increase the boss's starting health with each level (50 on easy, 75 on medium, 100 on hard) | 3.1.14 |
-| FR-122 | The boss shall attack the planet every 8 seconds, doing double the damage of a regular asteroid. | 3.1.14 |
+| FR-120 | The game shall redirect all asteroids to the boss upon successful typing of the asteroid's word. Failure to type the asteroid will mimic normal mechanics as the asteroid will damage the planet. | 3.1.14 |
+| FR-121 | The game shall increase the boss's starting health with each level (50 on normal, 100 on hardcore) | 3.1.14 |
+| FR-122 | The boss shall attack the planet every 8 seconds, doing double the damage of a big asteroid. | 3.1.14 |
 | FR-123 | When the boss's health reaches zero, the game shall show the level complete screen and unlock the next level. | 3.1.14 |
 | FR-124 | If the health reaches zero during a boss fight, the game shall end and show the game over screen. | 3.1.14 |
 | FR-125 | The game shall play background music during gameplay. | 3.1.14 |
