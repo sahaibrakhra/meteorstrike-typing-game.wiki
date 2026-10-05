@@ -56,9 +56,19 @@ title: Main Page
 <td>Discussed each aspect with the team then recorded our agreed upon responses if proper pose.</td>
 </tr>
 <tr>
-<td></td>
-<td></td>
-<td></td>
+<td>Created 3.1.1, 3.1.2, 3.1.3, 3.1.4, 3.1.9, 3.1.14 for functional requirements</td>
+<td>Rayan</td>
+<td>Wrote all the functional requirements for all these sections, that cover core gameplay, user interface, main menu, instruction and tutorials, high scores, and two extra functional requirements.</td>
+</tr>
+<tr>
+<td>Contributed to and revised all the functional requirements</td>
+<td>Rayan</td>
+<td>Anything that I saw needed fixing, I fixed. Revised them to make sure there arent any issues.</td>
+</tr>
+<tr>
+<td>Set up the wiki subpage</td>
+<td>Rayan</td>
+<td>I set up the wiki subpage for the functional requirements.</td>
 </tr>
 </table>
 
