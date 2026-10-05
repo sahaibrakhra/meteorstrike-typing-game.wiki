@@ -73,7 +73,22 @@ title: Main Page
 <tr>
 <td>Created the summary (2.7)</td>
 <td>Rayan</td>
-<td>I created the brief summary wrapping up our project document. </td>
+<td>I created the brief summary wrapping up our project document.</td>
+</tr>
+<tr>
+<td>Created Player Screen (3.1.5) for functional requirements and Created Gameplay screen(3.1.10) for functional requirements</td>
+<td>Mayar</td>
+<td>I created the content within 3.1.5 and 3.1.10 to add functional requirements explaining how the player screen will look like and operate, and how the gameplay screen will look and operate.</td>
+</tr>
+<tr>
+<td>Created Domain Analysis Page</td>
+<td>Mayar</td>
+<td>Created Domain Analysis page to provide an analysis of the software domain for the project. This betters our understanding of the needs and expectations of the software which in turn helps us deliver value to the primary audience, and improves the team's work efficiency.</td>
+</tr>
+<tr>
+<td>Created Non-Functional Requirements page</td>
+<td>Mayar</td>
+<td>All required non-functional requirements added + an additional 6 game-specific requirements.</td>
 </tr>
 </table>
 
