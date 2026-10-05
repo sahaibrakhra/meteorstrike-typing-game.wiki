@@ -78,7 +78,7 @@ title: Main Page
 <tr>
 <td>Created Player Screen (3.1.5) for functional requirements and Created Gameplay screen(3.1.10) for functional requirements</td>
 <td>Mayar</td>
-<td>I created the content within 3.1.5 and 3.1.10 to add functional requirements explaining how the player screen will look like and operate, and how the gameplay screen will look and operate.</td>
+<td>Created the content within 3.1.5 and 3.1.10 of functional requirements explaining how the player screen will look like and operate, and how the gameplay screen will look and operate.</td>
 </tr>
 <tr>
 <td>Created Domain Analysis Page</td>
@@ -89,6 +89,28 @@ title: Main Page
 <td>Created Non-Functional Requirements page</td>
 <td>Mayar</td>
 <td>All required non-functional requirements added + an additional 6 game-specific requirements.</td>
+</tr>
+<tr>
+<td>Created Player Screen (3.1.13) for functional requirements</td>
+<td>Sahaib</td>
+<td>Created the content within 3.1.13 of functional requirements explaining housekeeping rules and how errors will be handled. </td>
+</tr>
+<tr>
+<td>
+
+Created functional requirement drawings for: 
+
+* Player Screen (3.1.5)
+* Login Screen / Multiple User Support (3.1.6)
+* Gameplay Screen (3.1.10)
+</td>
+<td>Sahaib</td>
+<td>Created the drawings for functional requirements to better organize our ideas and keep everyone on the same page.</td>
+</tr>
+<tr>
+<td>Contributed to Gantt Chart</td>
+<td>Sahaib</td>
+<td>Got the Gantt chart setup started to make it easy for other members to add to it.</td>
 </tr>
 </table>
 
