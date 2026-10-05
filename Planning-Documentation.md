@@ -56,24 +56,24 @@ title: Main Page
 <td>Discussed each aspect with the team then recorded our agreed upon responses if proper pose.</td>
 </tr>
 <tr>
-<td>Created 3.1.1, 3.1.2, 3.1.3, 3.1.4, 3.1.9, 3.1.14 for functional requirements</td>
+<td>Created 3.1.1, 3.1.2, 3.1.3, 3.1.4, 3.1.9, and 3.1.14 for functional requirements</td>
 <td>Rayan</td>
-<td>Wrote all the functional requirements for all these sections, which cover core gameplay, user interface, main menu, instructions and tutorials, high scores, and two extra functional requirements.</td>
+<td>Wrote the functional requirements for these sections, covering core gameplay, user interface, main menu, instructions and tutorials, high scores, and the two extra functional requirements.</td>
 </tr>
 <tr>
 <td>Contributed to and revised all the functional requirements</td>
 <td>Rayan</td>
-<td>Anything that I saw needed fixing, I fixed. Revised them to make sure there aren't any issues.</td>
+<td>Reviewed every functional requirement section and fixed errors, unclear wording, and inconsistencies. </td>
 </tr>
 <tr>
 <td>Set up the wiki subpage</td>
 <td>Rayan</td>
-<td>I set up the wiki subpage for the functional requirements and summary.</td>
+<td>Set up the wiki subpage for the functional requirements and summary.</td>
 </tr>
 <tr>
 <td>Created the summary (2.7)</td>
 <td>Rayan</td>
-<td>I created the brief summary wrapping up our project document. It has the paragraph and table of terms, notations, and acronyms.</td>
+<td>Wrote the summary that wraps up our project document, including the closing paragraph and the table of terms, notations, and acronyms. </td>
 </tr>
 <tr>
 <td>Created Player Screen (3.1.5) for functional requirements and Created Gameplay screen(3.1.10) for functional requirements</td>
