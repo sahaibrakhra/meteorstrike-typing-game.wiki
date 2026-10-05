@@ -63,7 +63,7 @@ title: Main Page
 <tr>
 <td>Contributed to and revised all the functional requirements</td>
 <td>Rayan</td>
-<td>Reviewed every functional requirement section and fixed errors, unclear wording, and inconsistencies. </td>
+<td>Reviewed every functional requirement section and fixed errors, unclear wording, and inconsistencies.</td>
 </tr>
 <tr>
 <td>Set up the wiki subpage</td>
@@ -73,7 +73,7 @@ title: Main Page
 <tr>
 <td>Created the summary (2.7)</td>
 <td>Rayan</td>
-<td>Wrote the summary that wraps up our project document, including the closing paragraph and the table of terms, notations, and acronyms. </td>
+<td>Wrote the summary that wraps up our project document, including the closing paragraph and the table of terms, notations, and acronyms.</td>
 </tr>
 <tr>
 <td>Created Player Screen (3.1.5) for functional requirements and Created Gameplay screen(3.1.10) for functional requirements</td>
@@ -111,6 +111,16 @@ Created functional requirement drawings for:
 <td>Contributed to Gantt Chart</td>
 <td>Sahaib</td>
 <td>Got the Gantt chart setup started to make it easy for other members to add to it.</td>
+</tr>
+<tr>
+<td>Timeline/Gantt chart</td>
+<td>
+
+Lance
+
+Ettore
+</td>
+<td>Finished the Gantt chart, did the dependency, wrote the schedule, calibrated the dates, fixed all the errors in the date conflicts.</td>
 </tr>
 </table>
 
