@@ -18,7 +18,7 @@ title: Domain Analysis
 
 **Primary Target Audience:** Children of ages 8 and up learning or improving their typing skills. The game will use gameplay, level progression, and feedback to make typing practice fun and enjoyable.
 
-**Secondary Target Audience:** Parents/Teachers. Adults will supervise and have control over the player's accounts. They can manage the accounts, view typing statistics, reset statistics/passwords, manage high scores, and manage player screen times all through the game's parental controls page.
+**Secondary Target Audience:** Parents/Teachers. Adults will be able to supervise and have control over the player's account. They can manage the accounts, view typing statistics, reset statistics/passwords, manage high scores, and manage player screen times all through the game's parental controls page.
 
 ### **2.3.3 Subdomain/Category**
 
@@ -44,7 +44,7 @@ title: Domain Analysis
 | Balancing difficulty with player skill: Levels that are too easy will become boring, and hard levels will frustrate players. | Add progressive difficulty, each level will increase in difficulty as the player's typing skills improve. |
 | Keeping practice varied: Encountering the same words or exercises can make the game feel even more repetitive and predictable. | Add a large and varied word bank of 1000+ words. Each word will be tagged with a specific difficulty and each level will use corresponding words of similar difficulty. |
 
-### **2.3.6**  How can we use this domain understanding to improve or accelerate development of this project?
+### **2.3.6** How can we use this domain understanding to improve or accelerate development of this project?
 
 <table>
 <tr>
@@ -54,7 +54,7 @@ title: Domain Analysis
 <tr>
 <td>
 
-1. Reuse proven solutions                       
+1. Reuse proven solutions
 </td>
 <td>By understanding common educational and typing game problems, this allows the team to use battle-tested approaches instead of designing everything from scratch.</td>
 </tr>
