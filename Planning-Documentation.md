@@ -70,5 +70,10 @@ title: Main Page
 <td>Rayan</td>
 <td>I set up the wiki subpage for the functional requirements.</td>
 </tr>
+<tr>
+<td>Created the summary (2.7)</td>
+<td>Rayan</td>
+<td>I created the brief summary wrapping up our project document. </td>
+</tr>
 </table>
 
