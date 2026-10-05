@@ -73,7 +73,7 @@ title: Main Page
 <tr>
 <td>Created the summary (2.7)</td>
 <td>Rayan</td>
-<td>I created the brief summary wrapping up our project document.</td>
+<td>I created the brief summary wrapping up our project document. It has the paragraph and table of terms, notations, and acronyms. </td>
 </tr>
 <tr>
 <td>Created Player Screen (3.1.5) for functional requirements and Created Gameplay screen(3.1.10) for functional requirements</td>
@@ -93,12 +93,12 @@ title: Main Page
 <tr>
 <td>Created Player Screen (3.1.13) for functional requirements</td>
 <td>Sahaib</td>
-<td>Created the content within 3.1.13 of functional requirements explaining housekeeping rules and how errors will be handled. </td>
+<td>Created the content within 3.1.13 of functional requirements explaining housekeeping rules and how errors will be handled.</td>
 </tr>
 <tr>
 <td>
 
-Created functional requirement drawings for: 
+Created functional requirement drawings for:
 
 * Player Screen (3.1.5)
 * Login Screen / Multiple User Support (3.1.6)
