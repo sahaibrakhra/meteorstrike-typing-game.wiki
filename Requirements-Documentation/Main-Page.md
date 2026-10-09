@@ -1,0 +1,9 @@
+## Game Title: Meteor Strike
+
+### Requirement Documentation
+
+| Task / Part | Contributors | Description / Notes |
+|-------------|--------------|---------------------|
+| Wiki requirement doumentation, main page setup | Lance | Created the main page, updated requirements documentation assignment wiki structure. |
+|  |  |  |
+
