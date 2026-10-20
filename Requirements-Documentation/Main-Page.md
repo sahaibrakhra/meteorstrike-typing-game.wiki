@@ -1,6 +1,6 @@
 ## Game Title: Meteor Strike
 
-### Requirement Documentation
+### Requirements Documentation
 
 | Task / Part | Contributors | Description / Notes |
 |-------------|--------------|---------------------|
