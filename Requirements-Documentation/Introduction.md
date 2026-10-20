@@ -3,7 +3,7 @@ title: Introduction
 ---
 # **Overview:**
 
-This document is for Team 1’s group project – **Meteor Strike**, a typing game aimed at  kids who wants to improve their typing speed. Typing practice can feel repetitive, especially for kids, so Meteor Strike solves this by turning practice into a game that rewards improvement in speed and accuracy.
+This document is for Team 1’s group project – **Meteor Strike**, a typing game aimed at kids who wants to improve their typing speed. Typing practice can feel repetitive, especially for kids, so Meteor Strike solves this by turning practice into a game that rewards improvement in speed and accuracy.
 
 This document serves as the continuation of our planning documentation, and contains the following topics:
 
