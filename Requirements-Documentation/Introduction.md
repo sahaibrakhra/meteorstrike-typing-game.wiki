@@ -15,6 +15,6 @@ This document serves as the continuation of our planning documentation, and cont
 
 # References:
 
-[-CS2212 project specification](https://westernu.brightspace.com/d2l/le/lessons/201453/topics/3932882)
+[CS2212 project specification](https://westernu.brightspace.com/d2l/le/lessons/201453/topics/3932882)
 
-\-Team 1 planning documentation
+[Team 1 planning documentation](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Planning-Documentation/Introduction)
