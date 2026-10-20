@@ -3,7 +3,7 @@ title: Introduction
 ---
 # **Overview:**
 
-This document is for team 1’s group project – **Meteor Strike**, a typing game aimed at  kids who wants to improve their typing speed. Typing practice can feel repetitive, especially for kids, so Meteor Strike solves this by turning practice into a game that rewards improvement in speed and accuracy.
+This document is for Team 1’s group project – **Meteor Strike**, a typing game aimed at  kids who wants to improve their typing speed. Typing practice can feel repetitive, especially for kids, so Meteor Strike solves this by turning practice into a game that rewards improvement in speed and accuracy.
 
 This document serves as the continuation of our planning documentation, and contains the following topics:
 
@@ -15,6 +15,5 @@ This document serves as the continuation of our planning documentation, and cont
 
 # References:
 
-[CS2212 project specification](https://westernu.brightspace.com/d2l/le/lessons/201453/topics/3932882)
-
-[Team 1 planning documentation](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Planning-Documentation/Introduction)
+1. [CS2212 project specification](https://westernu.brightspace.com/d2l/le/lessons/201453/topics/3932882)
+2. [Team 1 planning documentation](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Planning-Documentation/Introduction)
