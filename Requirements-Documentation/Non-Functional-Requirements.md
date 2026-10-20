@@ -17,7 +17,7 @@ title: Non-Functional Requirements
 
 **Automated**: Compile the application with JDK 25.
 </td>
-<td></td>
+<td>Highest</td>
 </tr>
 <tr>
 <td>2</td>
@@ -27,7 +27,7 @@ title: Non-Functional Requirements
 
 **Manual**: Check the design and code for classes and relationships with an OOP design checklist.
 </td>
-<td></td>
+<td>High</td>
 </tr>
 <tr>
 <td>3</td>
@@ -37,7 +37,7 @@ title: Non-Functional Requirements
 
 **Manual**: Review all text, graphics, animations, sounds, and words with an age 8+ checklist.
 </td>
-<td></td>
+<td>Highest</td>
 </tr>
 <tr>
 <td>4</td>
@@ -47,7 +47,7 @@ title: Non-Functional Requirements
 
 **Manual**: Each developer should complete key tasks and record whether labels, controls, and navigation are clear.
 </td>
-<td></td>
+<td>Highest</td>
 </tr>
 <tr>
 <td>5</td>
@@ -57,7 +57,7 @@ title: Non-Functional Requirements
 
 **Manual**: Disconnect from the internal, save and reload the data, check the local JSON files, and confirm game works without an internet connection.
 </td>
-<td></td>
+<td>High</td>
 </tr>
 <tr>
 <td>6</td>
@@ -67,7 +67,7 @@ title: Non-Functional Requirements
 
 **Manual**: Check all the dependencies are freely available and follow the setup instructions on a clean development environment.
 </td>
-<td></td>
+<td>High</td>
 </tr>
 <tr>
 <td>7</td>
@@ -77,7 +77,7 @@ title: Non-Functional Requirements
 
 **Manual**: Review the gitlab repo and commit history for the app's source files.
 </td>
-<td></td>
+<td>High</td>
 </tr>
 <tr>
 <td>8</td>
@@ -87,7 +87,7 @@ title: Non-Functional Requirements
 
 **Manual**: Check that project diagrams and design documents are on the GitLab wiki and review the update history.
 </td>
-<td></td>
+<td>Medium</td>
 </tr>
 <tr>
 <td>9</td>
@@ -97,7 +97,7 @@ title: Non-Functional Requirements
 
 **Manual**: Review GitLab issues to confirm tasks, bugs, and feature work are all tracked and updated.
 </td>
-<td></td>
+<td>Medium</td>
 </tr>
 <tr>
 <td>10</td>
@@ -107,7 +107,7 @@ title: Non-Functional Requirements
 
 **Manual:** Check source-file headers, method comments, and citations for GUI Builder or AI-generated code.
 </td>
-<td></td>
+<td>Medium</td>
 </tr>
 <tr>
 <td>11</td>
@@ -119,7 +119,7 @@ title: Non-Functional Requirements
 
 **Manual**: Review a coverage report for non-GUI business logic, and decide what "majority" means so the result has a benchmark it needs to pass.
 </td>
-<td></td>
+<td>High</td>
 </tr>
 <tr>
 <td>12</td>
@@ -131,7 +131,7 @@ title: Non-Functional Requirements
 
 **Manual**: Review the code for consistency.
 </td>
-<td></td>
+<td>High</td>
 </tr>
 <tr>
 <td>13</td>
@@ -141,7 +141,7 @@ title: Non-Functional Requirements
 
 **Manual**: Have each team member compile and run the game on Windows 11 with Java 25 using the agreed development environment.
 </td>
-<td></td>
+<td>Highest</td>
 </tr>
 <tr>
 <td>14</td>
@@ -151,7 +151,7 @@ title: Non-Functional Requirements
 
 **Manual:** Attempt file operations outside the installation directory and confirm they are blocked.
 </td>
-<td></td>
+<td>High</td>
 </tr>
 <tr>
 <td>15</td>
@@ -161,7 +161,7 @@ title: Non-Functional Requirements
 
 **Manual:** Follow a checklist of possible user actions, which include invalid actions, and confirm each produce the correct feedback/error message.
 </td>
-<td></td>
+<td>High</td>
 </tr>
 <tr>
 <td>16</td>
@@ -171,7 +171,7 @@ title: Non-Functional Requirements
 
 **Automatic/Manual:** Check whether project size is below 500 MB, verify before release.
 </td>
-<td></td>
+<td>Low</td>
 </tr>
 <tr>
 <td>17</td>
@@ -181,7 +181,7 @@ title: Non-Functional Requirements
 
 **Manual/Automated**: Run game tests and record responsiveness and resource use. Define what the acceptable limits before testing so "no lag" can be tested against a specific threshold.
 </td>
-<td></td>
+<td>Highest</td>
 </tr>
 <tr>
 <td>18</td>
@@ -193,7 +193,7 @@ title: Non-Functional Requirements
 
 **Automatic**: Use contract-checking tools.
 </td>
-<td></td>
+<td>High</td>
 </tr>
 <tr>
 <td>19</td>
@@ -201,9 +201,9 @@ title: Non-Functional Requirements
 <td>Application code shall be as reusable as possible, shall be organized into reusable components, and structured so that every part of the application can be modified without affecting unrelated code, making maintenance and updates manageable.</td>
 <td>
 
-**Manual:** Review each component for reuse. Change one component and check if unrelated features still work. 
+**Manual:** Review each component for reuse. Change one component and check if unrelated features still work.
 </td>
-<td></td>
+<td>High</td>
 </tr>
 <tr>
 <td>20</td>
@@ -213,7 +213,7 @@ title: Non-Functional Requirements
 
 **Manual:** Review all game content, interface, documentations, and comments and ensure clear english.
 </td>
-<td></td>
+<td>High</td>
 </tr>
 <tr>
 <td>21</td>
@@ -223,7 +223,7 @@ title: Non-Functional Requirements
 
 **Manual:** Check all design and implementation against a checklist of the course's software engineering principles.
 </td>
-<td></td>
+<td>High</td>
 </tr>
 <tr>
 <td>22</td>
@@ -233,7 +233,7 @@ title: Non-Functional Requirements
 
 **Manual:** Check all parts of the game to be readable across different gameplay states and backgrounds.
 </td>
-<td></td>
+<td>Highest</td>
 </tr>
 <tr>
 <td>23</td>
@@ -243,7 +243,7 @@ title: Non-Functional Requirements
 
 **Manual:** Compare each screen within the game against a consistency checklist for button appearance, placement, controls, and behaviors.
 </td>
-<td></td>
+<td>High</td>
 </tr>
 <tr>
 <td>24</td>
@@ -253,7 +253,7 @@ title: Non-Functional Requirements
 
 **Manual:** Create two test accounts and attempt to modify one account from the other, ensure the saved data remains isolated.
 </td>
-<td></td>
+<td>High</td>
 </tr>
 <tr>
 <td>25</td>
@@ -263,7 +263,7 @@ title: Non-Functional Requirements
 
 **Manual:** Review instructions, errors, and labels for age 8+ readability against a readability check.
 </td>
-<td></td>
+<td>High</td>
 </tr>
 <tr>
 <td>26</td>
@@ -273,7 +273,7 @@ title: Non-Functional Requirements
 
 **Automatic/Manual:** Trigger the expected errors and confirm the application stays open and provides a way back to the appropriate screen.
 </td>
-<td></td>
+<td>High</td>
 </tr>
 <tr>
 <td>27</td>
@@ -283,7 +283,7 @@ title: Non-Functional Requirements
 
 **Automatic/Manual:** Start a destructive action, verify a confirmation appears, cancel and confirm data is unchanged, and then confirm the action and verify only the intended data changed.
 </td>
-<td></td>
+<td>Medium</td>
 </tr>
 </table>
 
