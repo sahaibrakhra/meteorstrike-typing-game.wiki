@@ -1,5 +1,5 @@
 ---
-title: /Requirements Documentation/Actors
+title: Actors
 ---
 <table>
 <tr>
