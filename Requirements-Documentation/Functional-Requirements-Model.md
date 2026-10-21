@@ -9,7 +9,7 @@ title: Functional Requirements Model
 | Primary Actor |  |
 | Secondary Actor(s) |  |
 | Goal in context |  |
-| Preonditions |  |
+| Preconditions |  |
 | Trigger |  |
 | Scenario |  |
 | Alternatives |  |
@@ -22,7 +22,7 @@ title: Functional Requirements Model
 | Primary Actor |  |
 | Secondary Actor(s) |  |
 | Goal in context |  |
-| Preonditions |  |
+| Preconditions |  |
 | Trigger |  |
 | Scenario |  |
 | Alternatives |  |
@@ -35,7 +35,7 @@ title: Functional Requirements Model
 | Primary Actor |  |
 | Secondary Actor(s) |  |
 | Goal in context |  |
-| Preonditions |  |
+| Preconditions |  |
 | Trigger |  |
 | Scenario |  |
 | Alternatives |  |
@@ -48,7 +48,7 @@ title: Functional Requirements Model
 | Primary Actor |  |
 | Secondary Actor(s) |  |
 | Goal in context |  |
-| Preonditions |  |
+| Preconditions |  |
 | Trigger |  |
 | Scenario |  |
 | Alternatives |  |
@@ -61,7 +61,7 @@ title: Functional Requirements Model
 | Primary Actor |  |
 | Secondary Actor(s) |  |
 | Goal in context |  |
-| Preonditions |  |
+| Preconditions |  |
 | Trigger |  |
 | Scenario |  |
 | Alternatives |  |
@@ -74,7 +74,7 @@ title: Functional Requirements Model
 | Primary Actor |  |
 | Secondary Actor(s) |  |
 | Goal in context |  |
-| Preonditions |  |
+| Preconditions |  |
 | Trigger |  |
 | Scenario |  |
 | Alternatives |  |
@@ -83,6 +83,19 @@ title: Functional Requirements Model
 
 | Name | Play Tutorial |
 |------|---------------|
+| Requirements |  |
+| Primary Actor |  |
+| Secondary Actor(s) |  |
+| Goal in context |  |
+| Preconditions |  |
+| Trigger |  |
+| Scenario |  |
+| Alternatives |  |
+| Exceptions |  |
+| Priority |  |
+
+| Name | Parental Logins |
+|------|-----------------|
 | Requirements |  |
 | Primary Actor |  |
 | Secondary Actor(s) |  |
