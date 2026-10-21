@@ -1,3 +1,6 @@
+---
+title: Meeting 1
+---
 Meeting Minutes 1 
 
 September 23<sup>rd</sup>, 2026 | Middlesex College 202 
