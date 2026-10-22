@@ -93,7 +93,7 @@ At step 2, the player can alternatively select "Create":
 </tr>
 <tr>
 <td>Primary Actor</td>
-<td></td>
+<td>Player</td>
 </tr>
 <tr>
 <td>Secondary Actor(s)</td>
@@ -101,7 +101,7 @@ At step 2, the player can alternatively select "Create":
 </tr>
 <tr>
 <td>Goal in context</td>
-<td></td>
+<td>If the player finds the game too easy or too hard then they will have the functionality to lower or heighten their difficulty experience from the normal game's difficulty. The player merely needs to have the game launched and be logged in. Then they can navigate to the help menu and proceed to change their difficulty.</td>
 </tr>
 <tr>
 <td>Preconditions</td>
@@ -118,7 +118,7 @@ At step 2, the player can alternatively select "Create":
 1. Player presses the help button.
 2. Player selects "Change Difficulty" in the new submenu which will prompt, using a drop down menu, for user input.
 3. Players interacts with drop down menu and selects either Easy, Normal, or Hard.
-4. Player presses  "Save Modification" button which informs them that their changed have been made successfully in the top right corner.
+4. Player presses "Save Modification" button which informs them that their changed have been made successfully in the top right corner.
 </td>
 </tr>
 <tr>
