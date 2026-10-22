@@ -3,15 +3,15 @@ title: Main Page
 ---
 [CS2212-Team1-ProjectDocumentation.pdf](uploads/5b3bc6d4525bb49a6eb80337ab0b4fc9/CS2212-Team1-ProjectDocumentation.pdf) (Full Planning-doc pdf)
 
-## Contents
+## Table of Contents
 
-- [Planning Documentation](Main-Page/Planning-Documentation)
-- [Contract](Main-Page/Contract)
-- [Domain Analysis](Main-Page/Domain-Analysis)
-- [Functional Requirements](Main-Page/Functional-Requirements)
-- [Introduction](Main-Page/Introduction)
-- [Non-Functional Requirements](Main-Page/Non-Functional-Requirements)
-- [Timeline](Main-Page/Timeline)
+- [Planning Documentation](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Planning-Documentation/-Summary-\(2.7\))
+- [Contract](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Planning-Documentation/Contract)
+- [Domain Analysis](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Planning-Documentation/Domain-Analysis)
+- [Functional Requirements](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Planning-Documentation/Functional-Requirements)
+- [Introduction](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Planning-Documentation/Introduction)
+- [Non-Functional Requirements](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Planning-Documentation/Non-Functional-Requirements)
+- [Timeline](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Planning-Documentation/Timeline)
 
 # **Game Title: Meteor Strike**
 
