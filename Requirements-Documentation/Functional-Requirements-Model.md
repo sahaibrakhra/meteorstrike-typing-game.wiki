@@ -405,7 +405,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 <td>Scenario</td>
 <td>
 
-1. Upon logging in 
+1. Upon logging in
 </td>
 </tr>
 <tr>
@@ -424,6 +424,83 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 
 | Name | Parental Logins |
 |------|-----------------|
+| Requirements |  |
+| Primary Actor |  |
+| Secondary Actor(s) |  |
+| Goal in context |  |
+| Preonditions |  |
+| Trigger |  |
+| Scenario |  |
+| Alternatives |  |
+| Exceptions |  |
+| Priority |  |
+
+<table>
+<tr>
+<th>
+
+
+Name
+</th>
+<th>Accessing the Main Menu</th>
+</tr>
+<tr>
+<td>Requirements</td>
+<td></td>
+</tr>
+<tr>
+<td>Primary Actor</td>
+<td></td>
+</tr>
+<tr>
+<td>Secondary Actor(s)</td>
+<td></td>
+</tr>
+<tr>
+<td>Goal in context</td>
+<td></td>
+</tr>
+<tr>
+<td>Preonditions</td>
+<td></td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td></td>
+</tr>
+<tr>
+<td>Scenario</td>
+<td></td>
+</tr>
+<tr>
+<td>Alternatives</td>
+<td></td>
+</tr>
+<tr>
+<td>Exceptions</td>
+<td></td>
+</tr>
+<tr>
+<td>Priority</td>
+<td></td>
+</tr>
+</table>
+
+| Name | Setting Gameplay Time Limits |
+|------|------------------------------|
+| Requirements |  |
+| Primary Actor |  |
+| Secondary Actor(s) |  |
+| Goal in context |  |
+| Preonditions |  |
+| Trigger |  |
+| Scenario |  |
+| Alternatives |  |
+| Exceptions |  |
+| Priority |  |
+
+| Name | Saving Account Progress |
+|------|-------------------------|
 | Requirements |  |
 | Primary Actor |  |
 | Secondary Actor(s) |  |
