@@ -38,7 +38,7 @@ title: Functional Requirements Model
 
 1. Player launches the game.
 2. Player chooses to enter account credentials.
-3. If the player credentials do not match up in the system, upon hitting "login", then inform them that the account does not exist, please try again (go back to 2). 
+3. If the player credentials do not match up in the system, upon hitting "login", then inform them that the account does not exist, please try again (go back to 2).
 4. Credentials are valid, game proceed to boot the main menu.
 </td>
 </tr>
@@ -82,18 +82,63 @@ At step 2, the player can alternatively select "Create":
 | Exceptions |  |
 | Priority |  |
 
-| Name | Change difficulty |
-|------|-------------------|
-| Requirements |  |
-| Primary Actor |  |
-| Secondary Actor(s) |  |
-| Goal in context |  |
-| Preconditions |  |
-| Trigger |  |
-| Scenario |  |
-| Alternatives |  |
-| Exceptions |  |
-| Priority |  |
+<table>
+<tr>
+<th>Name</th>
+<th>Change difficulty</th>
+</tr>
+<tr>
+<td>Requirements</td>
+<td></td>
+</tr>
+<tr>
+<td>Primary Actor</td>
+<td></td>
+</tr>
+<tr>
+<td>Secondary Actor(s)</td>
+<td></td>
+</tr>
+<tr>
+<td>Goal in context</td>
+<td></td>
+</tr>
+<tr>
+<td>Preconditions</td>
+<td>Game is already launched and the player is currently on the main menu.</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Player wants the difficulty changed.</td>
+</tr>
+<tr>
+<td>Scenario</td>
+<td>
+
+1. Player presses the help button.
+2. Player selects "Change Difficulty" in the new submenu which will prompt, using a drop down menu, for user input.
+3. Players interacts with drop down menu and selects either Easy, Normal, or Hard.
+4. Player presses  "Save Modification" button which informs them that their changed have been made successfully in the top right corner.
+</td>
+</tr>
+<tr>
+<td>Alternatives</td>
+<td>None.</td>
+</tr>
+<tr>
+<td>Exceptions</td>
+<td>
+
+* Help button is not properly mapped to the "new" submenu.
+* Player forgets to save their changes and accesses a different menu using ESC.
+* The modification is unsuccessfully saved due to system error.
+</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>Low</td>
+</tr>
+</table>
 
 | Name | Change login credentials |
 |------|--------------------------|
