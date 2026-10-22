@@ -69,18 +69,75 @@ At step 2, the player can alternatively select "Create":
 </tr>
 </table>
 
-| Name | Play Level |
-|------|------------|
-| Requirements |  |
-| Primary Actor |  |
-| Secondary Actor(s) |  |
-| Goal in context |  |
-| Preconditions |  |
-| Trigger |  |
-| Scenario |  |
-| Alternatives |  |
-| Exceptions |  |
-| Priority |  |
+<table>
+<tr>
+<th>Name</th>
+<th>Play Level</th>
+</tr>
+<tr>
+<td>Requirements</td>
+<td></td>
+</tr>
+<tr>
+<td>Primary Actor</td>
+<td>Player</td>
+</tr>
+<tr>
+<td>Secondary Actor(s)</td>
+<td></td>
+</tr>
+<tr>
+<td>Goal in context</td>
+<td>The objective is for the player to successfully access and play a level.</td>
+</tr>
+<tr>
+<td>Preconditions</td>
+<td>The player is on the main menu.</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>The player seeks to play a level.</td>
+</tr>
+<tr>
+<td>Scenario</td>
+<td>
+
+1. Player selects a level in the level panel of the main menu.
+2. Player presses play.
+3. Player types words to destroy asteroids as they appear on screen.
+4. Player is met with the victory end results screen that informs them of their level completion and score breakdown.
+</td>
+</tr>
+<tr>
+<td>Alternatives</td>
+<td>
+
+If the player selects a boss level, then from step 3 do:
+
+1. Boss appears after sufficient number of asteroids are destroyed.
+2. Player types words to redirect asteroids to the boss and obtain boosters.
+3. Player is met with the end results screen that informs them of their level completion and score breakdown.
+
+If the player is defeated (planet takes too much dmg from boss/asteroids) then from step 3 do:
+
+1. Player is met with defeated end results screen that breaks down their score.
+</td>
+</tr>
+<tr>
+<td>Exceptions</td>
+<td>
+
+* Crash occurs due to system or code errors during gameplay.
+* Main menu level buttons are not properly mapped to selected levels.
+* Asteroids are not properly redirected to boss due to coding error.
+* Boosters not spawning due to coding bug.
+</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>Very High</td>
+</tr>
+</table>
 
 <table>
 <tr>
@@ -151,7 +208,7 @@ At step 2, the player can alternatively select "Create":
 | Scenario |  |
 | Alternatives |  |
 | Exceptions |  |
-| Priority |  |
+| Priority | Medium |
 
 | Name | Reset to Default Scores |
 |------|-------------------------|
