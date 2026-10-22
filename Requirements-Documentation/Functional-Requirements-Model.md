@@ -3,18 +3,71 @@ title: Functional Requirements Model
 ---
 # **Use Case Diagrams:**
 
-| Name | Login |
-|------|-------|
-| Requirements |  |
-| Primary Actor |  |
-| Secondary Actor(s) |  |
-| Goal in context |  |
-| Preconditions |  |
-| Trigger |  |
-| Scenario |  |
-| Alternatives |  |
-| Exceptions |  |
-| Priority |  |
+<table>
+<tr>
+<th>Name</th>
+<th>Login</th>
+</tr>
+<tr>
+<td>Requirements</td>
+<td></td>
+</tr>
+<tr>
+<td>Primary Actor</td>
+<td>Player</td>
+</tr>
+<tr>
+<td>Secondary Actor(s)</td>
+<td>Potentially the parent, if parental controls are/will (be) activated.</td>
+</tr>
+<tr>
+<td>Goal in context</td>
+<td>Player will fill in the text fields with their account credentials. If no account has been made yet, they will be prompted to create an account. During this process, parental controls can be activated for the account which will create a unique password override for all accounts stored on the local machine.</td>
+</tr>
+<tr>
+<td>Preconditions</td>
+<td>Game is either not launched or the player is on a different game screen.</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Game is launched or player clicks "logout" in the escape menu.</td>
+</tr>
+<tr>
+<td>Scenario</td>
+<td>
+
+1. Player launches the game.
+2. Player chooses to enter account credentials.
+3. If the player credentials do not match up in the system, upon hitting "login", then inform them that the account does not exist, please try again (go back to 2). 
+4. Credentials are valid, game proceed to boot the main menu.
+</td>
+</tr>
+<tr>
+<td>Alternatives</td>
+<td>
+
+At step 2, the player can alternatively select "Create":
+
+1. Player will fill out their desired username and password in the text fields. The password must match the outlined password criteria in functional requirements.
+2. Player then makes a decision to toggle parental controls. If toggled, go to 5 otherwise go to
+3. Parent/player fills out desired parental controls password in prompted field.
+4. Parent/player reconfirms desired password.
+5. Parent/player interacts with CREATE ACCOUNT button at the bottom of the screen which will send them back to the login screen.
+</td>
+</tr>
+<tr>
+<td>Exceptions</td>
+<td>
+
+* Player tries to create an account with a username that already exists.
+* Player may not be an actual parent nor acting on the authority of a parent when activating parental controls on step 3.
+</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>High</td>
+</tr>
+</table>
 
 | Name | Play Level |
 |------|------------|
