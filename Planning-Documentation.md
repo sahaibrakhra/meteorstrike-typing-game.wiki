@@ -3,6 +3,8 @@ title: Main Page
 ---
 [CS2212-Team1-ProjectDocumentation.pdf](uploads/5b3bc6d4525bb49a6eb80337ab0b4fc9/CS2212-Team1-ProjectDocumentation.pdf) (Full Planning-doc pdf)
 
+[[_TOC_]]
+
 # **Game Title: Meteor Strike**
 
 ### **Planning Documentation**
