@@ -46,13 +46,19 @@ title: Functional Requirements Model
 <td>Alternatives</td>
 <td>
 
-At step 2, the player can alternatively select "Create":
+At step 2, the player can alternatively select "Create". If parental controls are not setup on the local machine then:
 
 1. Player will fill out their desired username and password in the text fields. The password must match the outlined password criteria in functional requirements.
 2. Player then makes a decision to toggle parental controls. If toggled, go to 5 otherwise go to
 3. Parent/player fills out desired parental controls password in prompted field.
 4. Parent/player reconfirms desired password.
 5. Parent/player interacts with CREATE ACCOUNT button at the bottom of the screen which will send them back to the login screen.
+
+Otherwise, if parental controls are already activated:
+
+1. Prompt Player for parental password, continue upon valid repsonse.
+2. Player will fill out their desired username and password in the text fields. The password must match the outlined password criteria in functional requirements.
+3. Parent/player interacts with CREATE ACCOUNT button at the bottom of the screen which will send them back to the login screen.
 </td>
 </tr>
 <tr>
@@ -197,18 +203,63 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 </tr>
 </table>
 
-| Name | Change login credentials |
-|------|--------------------------|
-| Requirements |  |
-| Primary Actor |  |
-| Secondary Actor(s) |  |
-| Goal in context |  |
-| Preconditions |  |
-| Trigger |  |
-| Scenario |  |
-| Alternatives |  |
-| Exceptions |  |
-| Priority | Medium |
+<table>
+<tr>
+<th>Name</th>
+<th>Change login credentials</th>
+</tr>
+<tr>
+<td>Requirements</td>
+<td></td>
+</tr>
+<tr>
+<td>Primary Actor</td>
+<td>Player or Parent: User</td>
+</tr>
+<tr>
+<td>Secondary Actor(s)</td>
+<td></td>
+</tr>
+<tr>
+<td>Goal in context</td>
+<td>The objective is to allow the user to change their login credentials for all future login attempts. </td>
+</tr>
+<tr>
+<td>Preconditions</td>
+<td>User must be logged in and on the main menu.</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>User wishes to change their login credentials.</td>
+</tr>
+<tr>
+<td>Scenario</td>
+<td>
+
+1. User locates the help button.
+2. User presses the button "Change Username" or "Change Password".
+3. User fills prompted text field with their current password as a verification check.
+4. User then fills out prompted text field for new username or password.
+5. User Clicks the "Save Change" button at bottom-center of screen.
+</td>
+</tr>
+<tr>
+<td>Alternatives</td>
+<td>If user is a parent, their default page is not the main menu. In this case, they must first press the "Main Menu" Button on their interface screen. </td>
+</tr>
+<tr>
+<td>Exceptions</td>
+<td>
+
+* New login credentials fail to save.
+* User forgets their current password.
+</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>Medium</td>
+</tr>
+</table>
 
 | Name | Reset to Default Scores |
 |------|-------------------------|
