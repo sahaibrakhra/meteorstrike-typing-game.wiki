@@ -422,8 +422,59 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 </tr>
 </table>
 
-| Name | Parental Logins |
-|------|-----------------|
+<table>
+<tr>
+<th>Name</th>
+<th>Parental Logins</th>
+</tr>
+<tr>
+<td>Requirements</td>
+<td></td>
+</tr>
+<tr>
+<td>Primary Actor</td>
+<td>Parent</td>
+</tr>
+<tr>
+<td>Secondary Actor(s)</td>
+<td></td>
+</tr>
+<tr>
+<td>Goal in context</td>
+<td>The objective is to allow parental accounts to be logged into and to let the parental password to act as an account login override for any account stored on the local system.</td>
+</tr>
+<tr>
+<td>Preonditions</td>
+<td>Parental controls must be enabled on the local system. Game must be booted and on the login screen.</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Parent either boots the game or navigates to the login screen via esc menu.</td>
+</tr>
+<tr>
+<td>Scenario</td>
+<td>
+
+1. Parent enters login credentials. By default, parental account username is "Parent".
+2. Parent clicks "login" at the bottom center of the screen.
+</td>
+</tr>
+<tr>
+<td>Alternatives</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Exceptions</td>
+<td>Credentials are not properly saved on the system, or somehow mismatched due to coding error which causes the account to be "lost".</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>Low</td>
+</tr>
+</table>
+
+| Name | Accessing the Main Menu |
+|------|-------------------------|
 | Requirements |  |
 | Primary Actor |  |
 | Secondary Actor(s) |  |
@@ -434,57 +485,6 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 | Alternatives |  |
 | Exceptions |  |
 | Priority |  |
-
-<table>
-<tr>
-<th>
-
-
-Name
-</th>
-<th>Accessing the Main Menu</th>
-</tr>
-<tr>
-<td>Requirements</td>
-<td></td>
-</tr>
-<tr>
-<td>Primary Actor</td>
-<td></td>
-</tr>
-<tr>
-<td>Secondary Actor(s)</td>
-<td></td>
-</tr>
-<tr>
-<td>Goal in context</td>
-<td></td>
-</tr>
-<tr>
-<td>Preonditions</td>
-<td></td>
-</tr>
-<tr>
-<td>Trigger</td>
-<td></td>
-</tr>
-<tr>
-<td>Scenario</td>
-<td></td>
-</tr>
-<tr>
-<td>Alternatives</td>
-<td></td>
-</tr>
-<tr>
-<td>Exceptions</td>
-<td></td>
-</tr>
-<tr>
-<td>Priority</td>
-<td></td>
-</tr>
-</table>
 
 | Name | Setting Gameplay Time Limits |
 |------|------------------------------|
