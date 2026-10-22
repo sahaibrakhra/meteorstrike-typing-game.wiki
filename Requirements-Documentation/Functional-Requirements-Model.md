@@ -222,7 +222,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 </tr>
 <tr>
 <td>Goal in context</td>
-<td>The objective is to allow the user to change their login credentials for all future login attempts. </td>
+<td>The objective is to allow the user to change their login credentials for all future login attempts.</td>
 </tr>
 <tr>
 <td>Preconditions</td>
@@ -245,7 +245,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 </tr>
 <tr>
 <td>Alternatives</td>
-<td>If user is a parent, their default page is not the main menu. In this case, they must first press the "Main Menu" Button on their interface screen. </td>
+<td>If user is a parent, their default page is not the main menu. In this case, they must first press the "Main Menu" Button on their interface screen.</td>
 </tr>
 <tr>
 <td>Exceptions</td>
@@ -261,18 +261,61 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 </tr>
 </table>
 
-| Name | Reset to Default Scores |
-|------|-------------------------|
-| Requirements |  |
-| Primary Actor |  |
-| Secondary Actor(s) |  |
-| Goal in context |  |
-| Preconditions |  |
-| Trigger |  |
-| Scenario |  |
-| Alternatives |  |
-| Exceptions |  |
-| Priority |  |
+<table>
+<tr>
+<th>Name</th>
+<th>Reset to Default Scores</th>
+</tr>
+<tr>
+<td>Requirements</td>
+<td></td>
+</tr>
+<tr>
+<td>Primary Actor</td>
+<td>Parent</td>
+</tr>
+<tr>
+<td>Secondary Actor(s)</td>
+<td></td>
+</tr>
+<tr>
+<td>Goal in context</td>
+<td>The objective is to allow the parent to reset all account high scores on the local machine to default scores. In other words, erase the high scores of each account and display the default scores obtained by the developers on each mission.</td>
+</tr>
+<tr>
+<td>Preconditions</td>
+<td>Parent must be logged in.</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Parent wishes to reset high scores to default scores.</td>
+</tr>
+<tr>
+<td>Scenario</td>
+<td>
+
+1. Parent will select the "reset to default scores" button in the top-right corner of their screen.
+2. Parent will select yes to the prompted yes, no option for verification.
+3. The game will display a message to the parent stating "success".
+</td>
+</tr>
+<tr>
+<td>Alternatives</td>
+<td>If the parent hits "No", 3 will not happen and the parent will merely be returned to the default state of their interface.</td>
+</tr>
+<tr>
+<td>Exceptions</td>
+<td>
+
+* Scores fail to reset.
+* Yes, No are not properly mapped to their expected consequences.
+</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>Low</td>
+</tr>
+</table>
 
 | Name | View Account Statistics |
 |------|-------------------------|
