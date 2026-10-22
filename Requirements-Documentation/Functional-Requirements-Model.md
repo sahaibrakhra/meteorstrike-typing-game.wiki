@@ -317,31 +317,110 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 </tr>
 </table>
 
-| Name | View Account Statistics |
-|------|-------------------------|
-| Requirements |  |
-| Primary Actor |  |
-| Secondary Actor(s) |  |
-| Goal in context |  |
-| Preconditions |  |
-| Trigger |  |
-| Scenario |  |
-| Alternatives |  |
-| Exceptions |  |
-| Priority |  |
+<table>
+<tr>
+<th>Name</th>
+<th>View Account Statistics (Player)</th>
+</tr>
+<tr>
+<td>Requirements</td>
+<td></td>
+</tr>
+<tr>
+<td>Primary Actor</td>
+<td>Player</td>
+</tr>
+<tr>
+<td>Secondary Actor(s)</td>
+<td></td>
+</tr>
+<tr>
+<td>Goal in context</td>
+<td>The objective is to display statistical information about a player's account to the player themself.</td>
+</tr>
+<tr>
+<td>Preconditions</td>
+<td>Player is logged in and on the main menu.</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Player wishes to view their account statistics.</td>
+</tr>
+<tr>
+<td>Scenario</td>
+<td>
 
-| Name | Play Tutorial |
-|------|---------------|
-| Requirements |  |
-| Primary Actor |  |
-| Secondary Actor(s) |  |
-| Goal in context |  |
-| Preconditions |  |
-| Trigger |  |
-| Scenario |  |
-| Alternatives |  |
-| Exceptions |  |
-| Priority |  |
+1. Player interacts with the statistics panel in the top-right corner of the screen.
+2. Statistics panel expands for the player to view rigorous data about their gameplay.
+3. Player clicks "Close" at the bottom center of the statistics panel.
+</td>
+</tr>
+<tr>
+<td>Alternatives</td>
+<td>None.</td>
+</tr>
+<tr>
+<td>Exceptions</td>
+<td>
+
+* Main menu interface does not properly morph to expand the statistics window as intended.
+</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>Medium</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>Name</th>
+<th>Play Tutorial</th>
+</tr>
+<tr>
+<td>Requirements</td>
+<td></td>
+</tr>
+<tr>
+<td>Primary Actor</td>
+<td>Player</td>
+</tr>
+<tr>
+<td>Secondary Actor(s)</td>
+<td></td>
+</tr>
+<tr>
+<td>Goal in context</td>
+<td>The objective is to give a guided level simulation to inform the player on how to play the game.</td>
+</tr>
+<tr>
+<td>Preconditions</td>
+<td>Player is logged in and on the main menu.</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Player wishes to play the game for the first time OR they wish to revisit the tutorial level.</td>
+</tr>
+<tr>
+<td>Scenario</td>
+<td>
+
+1. Upon logging in 
+</td>
+</tr>
+<tr>
+<td>Alternatives</td>
+<td></td>
+</tr>
+<tr>
+<td>Exceptions</td>
+<td></td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>High</td>
+</tr>
+</table>
 
 | Name | Parental Logins |
 |------|-----------------|
