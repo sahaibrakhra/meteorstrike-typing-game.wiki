@@ -457,15 +457,20 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 
 1. Parent enters login credentials. By default, parental account username is "Parent".
 2. Parent clicks "login" at the bottom center of the screen.
+3. Parent is redirected to the main menu screen.
 </td>
 </tr>
 <tr>
 <td>Alternatives</td>
-<td>None</td>
+<td>If credentials are wrong, display error message and loop back to 1.</td>
 </tr>
 <tr>
 <td>Exceptions</td>
-<td>Credentials are not properly saved on the system, or somehow mismatched due to coding error which causes the account to be "lost".</td>
+<td>
+
+* Credentials are not properly saved on the system, or somehow mismatched due to coding error which causes the account to be "lost".
+* Parent does not remember their credentials.
+</td>
 </tr>
 <tr>
 <td>Priority</td>
@@ -473,18 +478,68 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 </tr>
 </table>
 
-| Name | Accessing the Main Menu |
-|------|-------------------------|
-| Requirements |  |
-| Primary Actor |  |
-| Secondary Actor(s) |  |
-| Goal in context |  |
-| Preonditions |  |
-| Trigger |  |
-| Scenario |  |
-| Alternatives |  |
-| Exceptions |  |
-| Priority |  |
+<table>
+<tr>
+<th>Name</th>
+<th>Accessing the Main Menu</th>
+</tr>
+<tr>
+<td>Requirements</td>
+<td></td>
+</tr>
+<tr>
+<td>Primary Actor</td>
+<td>Player</td>
+</tr>
+<tr>
+<td>Secondary Actor(s)</td>
+<td></td>
+</tr>
+<tr>
+<td>Goal in context</td>
+<td></td>
+</tr>
+<tr>
+<td>Preonditions</td>
+<td>Game is booted.</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Player is logged in and on a game screen other than the main menu.</td>
+</tr>
+<tr>
+<td>Scenario</td>
+<td>
+
+1. Player presses ESC or clicks the main menu button in top left corner of screen.
+2. Player selects "Return to Main Menu" button.
+</td>
+</tr>
+<tr>
+<td>Alternatives</td>
+<td>
+
+If the player is in a level:
+
+1. Player presses ESC or clicks the main menu button in top left corner of screen.
+2. Player selects "Return to Main Menu" button.
+3. Game displays "Yes", "No" prompt. 
+4. If player engages with yes then return to main menu otherwise loop back to 1.
+</td>
+</tr>
+<tr>
+<td>Exceptions</td>
+<td>
+
+* Player accidentally hits yes during a level despite not wanting to lose their current progress.
+* Return to main menu is not properly mapped to the main menu.
+</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>High</td>
+</tr>
+</table>
 
 | Name | Setting Gameplay Time Limits |
 |------|------------------------------|
@@ -497,7 +552,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 | Scenario |  |
 | Alternatives |  |
 | Exceptions |  |
-| Priority |  |
+| Priority | Very Low |
 
 | Name | Saving Account Progress |
 |------|-------------------------|
@@ -510,5 +565,5 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 | Scenario |  |
 | Alternatives |  |
 | Exceptions |  |
-| Priority |  |
+| Priority | Very High |
 
