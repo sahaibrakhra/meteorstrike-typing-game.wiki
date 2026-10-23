@@ -497,7 +497,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 </tr>
 <tr>
 <td>Goal in context</td>
-<td></td>
+<td>The objective is to allow the player to access the main menu while on any game screen.</td>
 </tr>
 <tr>
 <td>Preonditions</td>
@@ -523,7 +523,7 @@ If the player is in a level:
 
 1. Player presses ESC or clicks the main menu button in top left corner of screen.
 2. Player selects "Return to Main Menu" button.
-3. Game displays "Yes", "No" prompt. 
+3. Game displays "Yes", "No" prompt.
 4. If player engages with yes then return to main menu otherwise loop back to 1.
 </td>
 </tr>
@@ -544,7 +544,7 @@ If the player is in a level:
 | Name | Setting Gameplay Time Limits |
 |------|------------------------------|
 | Requirements |  |
-| Primary Actor |  |
+| Primary Actor | Parent |
 | Secondary Actor(s) |  |
 | Goal in context |  |
 | Preonditions |  |
@@ -557,7 +557,7 @@ If the player is in a level:
 | Name | Saving Account Progress |
 |------|-------------------------|
 | Requirements |  |
-| Primary Actor |  |
+| Primary Actor | Player |
 | Secondary Actor(s) |  |
 | Goal in context |  |
 | Preonditions |  |
