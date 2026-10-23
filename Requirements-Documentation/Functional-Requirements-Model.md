@@ -541,18 +541,66 @@ If the player is in a level:
 </tr>
 </table>
 
-| Name | Setting Gameplay Time Limits |
-|------|------------------------------|
-| Requirements |  |
-| Primary Actor | Parent |
-| Secondary Actor(s) |  |
-| Goal in context |  |
-| Preonditions |  |
-| Trigger |  |
-| Scenario |  |
-| Alternatives |  |
-| Exceptions |  |
-| Priority | Very Low |
+<table>
+<tr>
+<th>Name</th>
+<th>Setting Gameplay Time Limits</th>
+</tr>
+<tr>
+<td>Requirements</td>
+<td></td>
+</tr>
+<tr>
+<td>Primary Actor</td>
+<td>Parent</td>
+</tr>
+<tr>
+<td>Secondary Actor(s)</td>
+<td></td>
+</tr>
+<tr>
+<td>Goal in context</td>
+<td>The objective is to allow parents (figures of authority) to set gameplay time limits on accounts stored to the local machine. This way, use can be regulated.</td>
+</tr>
+<tr>
+<td>Preonditions</td>
+<td>Parent is logged into their account and on the Parental Controls screen (Default screen for parental accounts).</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Parent wishes to set game time limits on certain accounts.</td>
+</tr>
+<tr>
+<td>Scenario</td>
+<td>
+
+1. Parent clicks on an account in the statistics overview table.
+2. Parent is redirected to a more detailed profile for the account.
+3. Parent clicks "Time Limit" button on the account that will be to the right of the account's statistics.
+4. Parent clicks drop down box in new prompt that allows them to choose either a weekly or daily restriction.
+5. Parent enters time limit, in hour, that the account is permitted to play on a daily/weekly basis.
+6. Parent engages with "Save Changes" at the bottom center of the prompt window.
+</td>
+</tr>
+<tr>
+<td>Alternatives</td>
+<td>None.</td>
+</tr>
+<tr>
+<td>Exceptions</td>
+<td>
+
+* Overview table is not showing all accounts.
+* Buttons not properly mapped to expected redirections.
+* Parent enters unintended restriction (100 hours instead of 12).
+* Parent forgets to save changes.
+</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>Very Low</td>
+</tr>
+</table>
 
 | Name | Saving Account Progress |
 |------|-------------------------|
