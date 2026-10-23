@@ -605,11 +605,11 @@ If the player is in a level:
 | Name | Saving Account Progress |
 |------|-------------------------|
 | Requirements |  |
-| Primary Actor | Player |
-| Secondary Actor(s) |  |
-| Goal in context |  |
-| Preonditions |  |
-| Trigger |  |
+| Primary Actor | Game |
+| Secondary Actor(s) | Player |
+| Goal in context | The objective is to force autosaves upon triggers being met by the player. |
+| Preonditions | Level is in progress for the player. |
+| Trigger | Player finishes a level, whether in defeat or victory. OR player enters a boss sequence after destroying required threshold of asteroids. |
 | Scenario |  |
 | Alternatives |  |
 | Exceptions |  |
