@@ -73,6 +73,13 @@ Otherwise, if parental controls are already activated:
 <td>Priority</td>
 <td>High</td>
 </tr>
+<tr>
+<td>Activity Diagram</td>
+<td>
+
+![Untitled Diagram.drawio.png](uploads/ba6b8dde1cbe3d3cb03599e53373812c/Untitled_Diagram.drawio.png){width=830 height=600}
+</td>
+</tr>
 </table>
 
 <table>
