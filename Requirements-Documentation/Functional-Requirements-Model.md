@@ -678,7 +678,7 @@ If the player is in a level:
 <table>
 <tr>
 <th>Name</th>
-<th>Boss Spawns and Boosters</th>
+<th>Boss Spawns</th>
 </tr>
 <tr>
 <td>Requirements</td>
@@ -686,11 +686,11 @@ If the player is in a level:
 </tr>
 <tr>
 <td>Primary Actor</td>
-<td>Game</td>
+<td>Player</td>
 </tr>
 <tr>
 <td>Secondary Actor(s)</td>
-<td>Player</td>
+<td></td>
 </tr>
 <tr>
 <td>Goal in context</td>
@@ -698,24 +698,28 @@ If the player is in a level:
 </tr>
 <tr>
 <td>Preonditions</td>
-<td>Level is in progress for the player.</td>
+<td>Player is in a "boss" level.</td>
 </tr>
 <tr>
 <td>Trigger</td>
-<td>Player finishes a level, whether in defeat or victory. OR player enters a boss sequence after destroying required threshold of asteroids.</td>
+<td>Player destroys a sufficient number of asteroids.</td>
 </tr>
 <tr>
 <td>Scenario</td>
 <td>
 
-1. Game recognizes that sufficient number of asteroids have been destroyed or boss has been defeated.
-2. Game attempts to store current progress on the account's save file.
-3. Game displays a "saving game" message in the top right corner.
+1. Player destroys sufficient number of asteroids.
+2. Boss spawns in player's current level.
+3. Player redirects asteroids towards boss by typing their associated words in order to damage them.
+4. Player types capslock asteroids in order to obtain the grapeshot effect.
+5. Player uses grapeshot to direct multiple asteroids to the boss at a time.
+6. Player damages the boss to 0 HP.
+7. Player is redirected to the victory end level results screen.
 </td>
 </tr>
 <tr>
 <td>Alternatives</td>
-<td>None.</td>
+<td>If the player does not destroy the boss before they destroy the planet then the player will be redirected to the defeat screen.</td>
 </tr>
 <tr>
 <td>Exceptions</td>
