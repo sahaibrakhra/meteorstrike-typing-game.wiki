@@ -635,7 +635,7 @@ If the player is in a level:
 <td>Scenario</td>
 <td>
 
-1. Game detects that the player has completed the level through checking number of asteroids destroyed and, if theres a boss, that the boss's HP is 0. 
+1. Game detects that the player has completed the level through checking number of asteroids destroyed and, if theres a boss, that the boss's HP is 0.
 2. Game displays end screen results and saves their current progress.
 3. The game remember their current level for future play.
 </td>
@@ -658,16 +658,59 @@ If the player is in a level:
 </tr>
 </table>
 
-| Name | Boss Spawns and Boosters |
-|------|--------------------------|
-| Requirements |  |
-| Primary Actor | Game |
-| Secondary Actor(s) | Player |
-| Goal in context | The objective is to force autosaves upon triggers being met by the player. |
-| Preonditions | Level is in progress for the player. |
-| Trigger | Player finishes a level, whether in defeat or victory. OR player enters a boss sequence after destroying required threshold of asteroids. |
-| Scenario |  |
-| Alternatives |  |
-| Exceptions |  |
-| Priority | Very High |
+<table>
+<tr>
+<th>Name</th>
+<th>Boss Spawns and Boosters</th>
+</tr>
+<tr>
+<td>Requirements</td>
+<td></td>
+</tr>
+<tr>
+<td>Primary Actor</td>
+<td>Game</td>
+</tr>
+<tr>
+<td>Secondary Actor(s)</td>
+<td>Player</td>
+</tr>
+<tr>
+<td>Goal in context</td>
+<td>The objective is to force autosaves upon triggers being met by the player.</td>
+</tr>
+<tr>
+<td>Preonditions</td>
+<td>Level is in progress for the player.</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Player finishes a level, whether in defeat or victory. OR player enters a boss sequence after destroying required threshold of asteroids.</td>
+</tr>
+<tr>
+<td>Scenario</td>
+<td>
+
+1. Game recognizes that sufficient number of asteroids have been destroyed or boss has been defeated.
+2. Game attempts to store current progress on the account's save file.
+3. Game displays a "saving game" message in the top right corner.
+</td>
+</tr>
+<tr>
+<td>Alternatives</td>
+<td>None.</td>
+</tr>
+<tr>
+<td>Exceptions</td>
+<td>
+
+* Save gets interrupted.
+* Asteroid threshold is not properly monitored.
+</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>Very High</td>
+</tr>
+</table>
 
