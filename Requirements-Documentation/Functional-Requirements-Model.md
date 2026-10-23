@@ -550,7 +550,7 @@ If the player is in a level:
 <td>Activity Diagram</td>
 <td>
 
-![Accessing Main Menu Activity Diagram.drawio.png](uploads/7b235cb0b44cca0a2d9acc840f2d6e0d/Accessing_Main_Menu_Activity_Diagram.drawio.png){width=415 height=600}
+![Accessing Main Menu Activity Diagram.drawio.png](uploads/7b235cb0b44cca0a2d9acc840f2d6e0d/Accessing_Main_Menu_Activity_Diagram.drawio.png){width="415" height="600"}
 </td>
 </tr>
 </table>
@@ -627,11 +627,11 @@ If the player is in a level:
 </tr>
 <tr>
 <td>Primary Actor</td>
-<td>Game</td>
+<td>Player</td>
 </tr>
 <tr>
 <td>Secondary Actor(s)</td>
-<td>Player</td>
+<td></td>
 </tr>
 <tr>
 <td>Goal in context</td>
@@ -649,9 +649,12 @@ If the player is in a level:
 <td>Scenario</td>
 <td>
 
-1. Game detects that the player has completed the level through checking number of asteroids destroyed and, if theres a boss, that the boss's HP is 0.
-2. Game displays end screen results and saves their current progress.
-3. The game remember their current level for future play.
+1. Player has completed the level by destroying the required number of asteroids and, if there's a boss, bringing the boss's HP down to 0.
+2. Player sees "autosave in progress" message in the top right corner
+3. Local memory is accessed on the player's hardware for their progress to be saved.
+4. Progress is saved.
+5. Message in top-right corner states "Success".
+6. Player recieves information about their performance on the end game screen.
 </td>
 </tr>
 <tr>
