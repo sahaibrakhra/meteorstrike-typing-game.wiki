@@ -201,6 +201,13 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 <td>Priority</td>
 <td>Low</td>
 </tr>
+<tr>
+<td>Activity Diagram</td>
+<td>
+
+![Change Difficulty Activity Diagram.drawio.png](uploads/1ffa1650568c93838908d11f4ccc55af/Change_Difficulty_Activity_Diagram.drawio.png){width=122 height=600}
+</td>
+</tr>
 </table>
 
 <table>
