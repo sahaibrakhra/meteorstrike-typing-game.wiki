@@ -615,3 +615,16 @@ If the player is in a level:
 | Exceptions |  |
 | Priority | Very High |
 
+| Name | Boss Spawns and Boosters |
+|------|--------------------------|
+| Requirements |  |
+| Primary Actor | Game |
+| Secondary Actor(s) | Player |
+| Goal in context | The objective is to force autosaves upon triggers being met by the player. |
+| Preonditions | Level is in progress for the player. |
+| Trigger | Player finishes a level, whether in defeat or victory. OR player enters a boss sequence after destroying required threshold of asteroids. |
+| Scenario |  |
+| Alternatives |  |
+| Exceptions |  |
+| Priority | Very High |
+
