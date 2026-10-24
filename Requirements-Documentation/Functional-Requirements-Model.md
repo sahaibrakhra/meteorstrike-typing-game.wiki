@@ -18,7 +18,12 @@ title: Functional Requirements Model
 </tr>
 <tr>
 <td>Secondary Actor(s)</td>
-<td>Potentially the parent, if parental controls are/will (be) activated.</td>
+<td>
+
+Potentially the parent, if parental controls are/will (be) activated.
+
+File System
+</td>
 </tr>
 <tr>
 <td>Goal in context</td>
@@ -52,7 +57,7 @@ At step 2, the player can alternatively select "Create". If parental controls ar
 2. Player then makes a decision to toggle parental controls. If toggled, go to 5 otherwise go to
 3. Parent/player fills out desired parental controls password in prompted field.
 4. Parent/player reconfirms desired password.
-5. Parent/player interacts with CREATE ACCOUNT button at the bottom of the screen which will send them back to the login screen.
+5. Parent/player interacts with CREATE ACCOUNT button at the bottom of the screen which will send them back to the login screen and saves their credentials to their file system.
 
 Otherwise, if parental controls are already activated:
 
