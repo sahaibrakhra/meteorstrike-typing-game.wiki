@@ -77,7 +77,7 @@ Otherwise, if parental controls are already activated:
 <td>Activity Diagram</td>
 <td>
 
-![Untitled Diagram.drawio.png](uploads/ba6b8dde1cbe3d3cb03599e53373812c/Untitled_Diagram.drawio.png){width=830 height=600}
+![Untitled Diagram.drawio.png](uploads/ba6b8dde1cbe3d3cb03599e53373812c/Untitled_Diagram.drawio.png){width="830" height="600"}
 </td>
 </tr>
 </table>
@@ -739,6 +739,13 @@ If the player is in a level:
 <tr>
 <td>Priority</td>
 <td>Very High</td>
+</tr>
+<tr>
+<td>Activity Diagram</td>
+<td>
+
+![ExtraFeatures.drawio.png](uploads/ae59cc3ed83234e1ef118ac91c74f348/ExtraFeatures.drawio.png){width=533 height=600}
+</td>
 </tr>
 </table>
 
