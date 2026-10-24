@@ -685,7 +685,7 @@ If the player is in a level:
 <table>
 <tr>
 <th>Name</th>
-<th>Boss Spawns</th>
+<th>Boss Spawns & Boosters (Extra Features)</th>
 </tr>
 <tr>
 <td>Requirements</td>
@@ -744,7 +744,7 @@ If the player is in a level:
 <td>Activity Diagram</td>
 <td>
 
-![ExtraFeatures.drawio.png](uploads/ae59cc3ed83234e1ef118ac91c74f348/ExtraFeatures.drawio.png){width=533 height=600}
+![ExtraFeatures.drawio.png](uploads/ae59cc3ed83234e1ef118ac91c74f348/ExtraFeatures.drawio.png){width="533" height="600"}
 </td>
 </tr>
 </table>
