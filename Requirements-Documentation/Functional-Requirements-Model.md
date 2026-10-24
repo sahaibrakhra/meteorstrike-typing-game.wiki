@@ -82,10 +82,7 @@ Otherwise, if parental controls are already activated:
 <td>Activity Diagram</td>
 <td>
 
-
-![Login.drawio.png](uploads/e178914db8c09431976ca75d241772d1/Login.drawio.png){width=900 height=576}
-
-![Login.drawio.png](uploads/cf497f4a37e89c2c0910609c9a4dc5a0/Login.drawio.png){width=900 height=576}
+![Login.drawio.png](uploads/e178914db8c09431976ca75d241772d1/Login.drawio.png){width="900" height="576"}
 </td>
 </tr>
 </table>
