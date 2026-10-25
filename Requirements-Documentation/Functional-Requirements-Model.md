@@ -134,11 +134,7 @@ Otherwise, if parental controls are already activated:
 <td>Alternatives</td>
 <td>
 
-If the player selects a boss level, then from step 3 do:
-
-1. Boss appears after sufficient number of asteroids are destroyed.
-2. Player types words to redirect asteroids to the boss and obtain boosters.
-3. Player is met with the end results screen that informs them of their level completion and score breakdown.
+If the player selects a boss level, then from step 3 refer to the Extra Features use case at the bottom of this page.
 
 If the player is defeated (planet takes too much dmg from boss/asteroids) then from step 3 do:
 
@@ -262,10 +258,10 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 
 1. User locates the help button.
 2. User presses the button "Change Username" or "Change Password".
-3. User fills prompted text field with their current password as a verification check. It is then checked against the File System. 
+3. User fills prompted text field with their current password as a verification check. It is then checked against the File System.
 4. User then fills out prompted text field for new username or password.
 5. User Clicks the "Save Change" button at bottom-center of screen.
-6. New credentials are saved to the File System 
+6. New credentials are saved to the File System
 </td>
 </tr>
 <tr>
@@ -377,7 +373,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 <td>
 
 1. Player interacts with the statistics panel in the top-right corner of the screen.
-2. The stats are loaded from the File System. 
+2. The stats are loaded from the File System.
 3. Statistics panel expands for the player to view rigorous data about their gameplay.
 4. Player clicks "Close" at the bottom center of the statistics panel.
 </td>
@@ -484,7 +480,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 
 1. Parent enters login credentials. By default, parental account username is "Parent".
 2. Parent clicks "login" at the bottom center of the screen.
-3. Credentials are checked against the File System. 
+3. Credentials are checked against the File System.
 4. Parent is redirected to the main menu screen.
 </td>
 </tr>
@@ -615,7 +611,7 @@ If the player is in a level:
 4. Parent clicks drop down box in new prompt that allows them to choose either a weekly or daily restriction.
 5. Parent enters time limit, in hour, that the account is permitted to play on a daily/weekly basis.
 6. Parent engages with "Save Changes" at the bottom center of the prompt window.
-7. The time limit is saved to the File System. 
+7. The time limit is saved to the File System.
 </td>
 </tr>
 <tr>
@@ -748,7 +744,9 @@ If the player is in a level:
 <td>Exceptions</td>
 <td>
 
-* Save gets interrupted.
+* Asteroids are not properly redirected to the boss.
+* Grapeshot does not work properly.
+* 
 * Asteroid threshold is not properly monitored.
 </td>
 </tr>
