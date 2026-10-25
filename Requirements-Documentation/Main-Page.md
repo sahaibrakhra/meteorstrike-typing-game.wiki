@@ -78,5 +78,10 @@ Created all use cases.
 <td>Ettore</td>
 <td>Created Diagram and page.</td>
 </tr>
+<tr>
+<td>Summary</td>
+<td>Lance</td>
+<td>Added summary on wiki</td>
+</tr>
 </table>
 
