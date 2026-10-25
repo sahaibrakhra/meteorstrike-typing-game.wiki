@@ -20,7 +20,7 @@
 <tr>
 <td>Meeting Minutes</td>
 <td>Sahaib</td>
-<td>Documented weekly team meetings, including discussion topics, thought processes, decisions, and changes.</td>
+<td>Created page and documented weekly team meetings, including discussion topics, thought processes, decisions, and changes.</td>
 </tr>
 <tr>
 <td>Wiki requirement documentation, main page setup</td>
@@ -81,10 +81,10 @@ Created all use cases.
 </tr>
 <tr>
 <td>Functional Requirements Model</td>
-<td>Sahaib </td>
+<td>Sahaib</td>
 <td>
 
-Assisted in the creation of use cases 
+Assisted in the creation of use cases
 
 Created and added all activity diagrams excluding Login and Extra Features
 
