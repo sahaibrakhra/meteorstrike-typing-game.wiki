@@ -7,6 +7,7 @@
 - [Introduction](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Requirements-Documentation/Introduction)
 - [Non-Functional Requirements](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Requirements-Documentation/Non-Functional-Requirements)
 - [Use Case Diagram](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Requirements-Documentation/Use-Case-Diagram)
+- [Summary](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Requirements-Documentation/Summary)
 
 ### Requirements Documentation
 
