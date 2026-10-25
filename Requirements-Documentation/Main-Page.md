@@ -18,6 +18,11 @@
 <th>Description / Notes</th>
 </tr>
 <tr>
+<td>Meeting Minutes</td>
+<td>Sahaib</td>
+<td>Documented weekly team meetings, including discussion topics, thought processes, decisions, and changes.</td>
+</tr>
+<tr>
 <td>Wiki requirement documentation, main page setup</td>
 <td>Lance</td>
 <td>Created the main page, updated requirements documentation assignment wiki structure.</td>
@@ -73,6 +78,23 @@ Added Activity Diagrams for Login and Extra Features.
 
 Created all use cases.
 </td>
+</tr>
+<tr>
+<td>Functional Requirements Model</td>
+<td>Sahaib </td>
+<td>
+
+Assisted in the creation of use cases 
+
+Created and added all activity diagrams excluding Login and Extra Features
+
+Verified the logic for each scenario and converted it into UML activity diagrams
+</td>
+</tr>
+<tr>
+<td>Review</td>
+<td>Sahaib</td>
+<td>Reviewed all components of the Requirements documentation.</td>
 </tr>
 <tr>
 <td>Use Case Diagram</td>
