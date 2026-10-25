@@ -727,7 +727,7 @@ If the player is in a level:
 <td>
 
 1. Player destroys sufficient number of asteroids.
-2. Boss spawns in player's current level.
+2. Boss spawns in player's current level and starts attacking the planet with an attack cooldown.
 3. The progress is autosaved to the File System.
 4. Player redirects asteroids towards boss by typing their associated words in order to damage them.
 5. Player types capslock asteroids in order to obtain the grapeshot effect.
@@ -746,7 +746,8 @@ If the player is in a level:
 
 * Asteroids are not properly redirected to the boss.
 * Grapeshot does not work properly.
-* 
+* Boss doesn't spawn.
+* Boss doesn't wait between attacks.
 * Asteroid threshold is not properly monitored.
 </td>
 </tr>
