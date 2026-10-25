@@ -43,8 +43,9 @@ File System
 
 1. Player launches the game.
 2. Player chooses to enter account credentials.
-3. If the player credentials do not match up in the system, upon hitting "login", then inform them that the account does not exist, please try again (go back to 2).
-4. Credentials are valid, game proceed to boot the main menu.
+3. The game checks them against the file system.
+4. If the player credentials do not match up in the system, upon hitting "login", then inform them that the account does not exist, please try again (go back to 2).
+5. Credentials are valid, game proceed to boot the main menu.
 </td>
 </tr>
 <tr>
@@ -57,13 +58,14 @@ At step 2, the player can alternatively select "Create". If parental controls ar
 2. Player then makes a decision to toggle parental controls. If toggled, go to 5 otherwise go to
 3. Parent/player fills out desired parental controls password in prompted field.
 4. Parent/player reconfirms desired password.
-5. Parent/player interacts with CREATE ACCOUNT button at the bottom of the screen which will send them back to the login screen and saves their credentials to their file system.
+5. Parent/player interacts with CREATE ACCOUNT button at the bottom of the screen which will send them back to the login screen and saves their credentials to the file system.
+6. 
 
 Otherwise, if parental controls are already activated:
 
 1. Prompt Player for parental password, continue upon valid repsonse.
 2. Player will fill out their desired username and password in the text fields. The password must match the outlined password criteria in functional requirements.
-3. Parent/player interacts with CREATE ACCOUNT button at the bottom of the screen which will send them back to the login screen.
+3. Parent/player interacts with CREATE ACCOUNT button at the bottom of the screen which will send them back to the login screen, and credentials aare saved to the File System.
 </td>
 </tr>
 <tr>
@@ -102,7 +104,7 @@ Otherwise, if parental controls are already activated:
 </tr>
 <tr>
 <td>Secondary Actor(s)</td>
-<td></td>
+<td>File System</td>
 </tr>
 <tr>
 <td>Goal in context</td>
@@ -121,9 +123,11 @@ Otherwise, if parental controls are already activated:
 <td>
 
 1. Player selects a level in the level panel of the main menu.
-2. Player presses play.
-3. Player types words to destroy asteroids as they appear on screen.
-4. Player is met with the victory end results screen that informs them of their level completion and score breakdown.
+2. Unlocked levels are loaded from the File System
+3. Player presses play.
+4. Player types words to destroy asteroids as they appear on screen.
+5. Progress is saved to the File system
+6. Player is met with the victory end results screen that informs them of their level completion and score breakdown.
 </td>
 </tr>
 <tr>
@@ -172,7 +176,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 </tr>
 <tr>
 <td>Secondary Actor(s)</td>
-<td></td>
+<td>File System</td>
 </tr>
 <tr>
 <td>Goal in context</td>
@@ -194,6 +198,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 2. Player selects "Change Difficulty" in the new submenu which will prompt, using a drop down menu, for user input.
 3. Players interacts with drop down menu and selects either Easy, Normal, or Hard.
 4. Player presses "Save Modification" button which informs them that their changed have been made successfully in the top right corner.
+5. The new difficulty is saved to the File System
 </td>
 </tr>
 <tr>
@@ -237,7 +242,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 </tr>
 <tr>
 <td>Secondary Actor(s)</td>
-<td></td>
+<td>File System</td>
 </tr>
 <tr>
 <td>Goal in context</td>
@@ -257,9 +262,10 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 
 1. User locates the help button.
 2. User presses the button "Change Username" or "Change Password".
-3. User fills prompted text field with their current password as a verification check.
+3. User fills prompted text field with their current password as a verification check. It is then checked against the File System. 
 4. User then fills out prompted text field for new username or password.
 5. User Clicks the "Save Change" button at bottom-center of screen.
+6. New credentials are saved to the File System 
 </td>
 </tr>
 <tr>
@@ -295,7 +301,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 </tr>
 <tr>
 <td>Secondary Actor(s)</td>
-<td></td>
+<td>File System</td>
 </tr>
 <tr>
 <td>Goal in context</td>
@@ -315,7 +321,8 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 
 1. Parent will select the "reset to default scores" button in the top-right corner of their screen.
 2. Parent will select yes to the prompted yes, no option for verification.
-3. The game will display a message to the parent stating "success".
+3. The high scores in the File System are replaced with the defaults.
+4. The game will display a message to the parent stating "success".
 </td>
 </tr>
 <tr>
@@ -351,7 +358,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 </tr>
 <tr>
 <td>Secondary Actor(s)</td>
-<td></td>
+<td>File System</td>
 </tr>
 <tr>
 <td>Goal in context</td>
@@ -370,8 +377,9 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 <td>
 
 1. Player interacts with the statistics panel in the top-right corner of the screen.
-2. Statistics panel expands for the player to view rigorous data about their gameplay.
-3. Player clicks "Close" at the bottom center of the statistics panel.
+2. The stats are loaded from the File System. 
+3. Statistics panel expands for the player to view rigorous data about their gameplay.
+4. Player clicks "Close" at the bottom center of the statistics panel.
 </td>
 </tr>
 <tr>
@@ -456,7 +464,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 </tr>
 <tr>
 <td>Secondary Actor(s)</td>
-<td></td>
+<td>File System</td>
 </tr>
 <tr>
 <td>Goal in context</td>
@@ -476,7 +484,8 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 
 1. Parent enters login credentials. By default, parental account username is "Parent".
 2. Parent clicks "login" at the bottom center of the screen.
-3. Parent is redirected to the main menu screen.
+3. Credentials are checked against the File System. 
+4. Parent is redirected to the main menu screen.
 </td>
 </tr>
 <tr>
@@ -582,7 +591,7 @@ If the player is in a level:
 </tr>
 <tr>
 <td>Secondary Actor(s)</td>
-<td></td>
+<td>File System</td>
 </tr>
 <tr>
 <td>Goal in context</td>
@@ -606,6 +615,7 @@ If the player is in a level:
 4. Parent clicks drop down box in new prompt that allows them to choose either a weekly or daily restriction.
 5. Parent enters time limit, in hour, that the account is permitted to play on a daily/weekly basis.
 6. Parent engages with "Save Changes" at the bottom center of the prompt window.
+7. The time limit is saved to the File System. 
 </td>
 </tr>
 <tr>
@@ -643,7 +653,7 @@ If the player is in a level:
 </tr>
 <tr>
 <td>Secondary Actor(s)</td>
-<td></td>
+<td>File System</td>
 </tr>
 <tr>
 <td>Goal in context</td>
@@ -663,7 +673,7 @@ If the player is in a level:
 
 1. Player has completed the level by destroying the required number of asteroids and, if there's a boss, bringing the boss's HP down to 0.
 2. Player sees "autosave in progress" message in the top right corner
-3. Local memory is accessed on the player's hardware for their progress to be saved.
+3. File System is accessed on the player's hardware for their progress to be saved.
 4. Progress is saved.
 5. Message in top-right corner states "Success".
 6. Player recieves information about their performance on the end game screen.
@@ -702,7 +712,7 @@ If the player is in a level:
 </tr>
 <tr>
 <td>Secondary Actor(s)</td>
-<td></td>
+<td>File System</td>
 </tr>
 <tr>
 <td>Goal in context</td>
@@ -722,11 +732,12 @@ If the player is in a level:
 
 1. Player destroys sufficient number of asteroids.
 2. Boss spawns in player's current level.
-3. Player redirects asteroids towards boss by typing their associated words in order to damage them.
-4. Player types capslock asteroids in order to obtain the grapeshot effect.
-5. Player uses grapeshot to direct multiple asteroids to the boss at a time.
-6. Player damages the boss to 0 HP.
-7. Player is redirected to the victory end level results screen.
+3. The progress is autosaved to the File System.
+4. Player redirects asteroids towards boss by typing their associated words in order to damage them.
+5. Player types capslock asteroids in order to obtain the grapeshot effect.
+6. Player uses grapeshot to direct multiple asteroids to the boss at a time.
+7. Player damages the boss to 0 HP.
+8. Player is redirected to the victory end level results screen.
 </td>
 </tr>
 <tr>
