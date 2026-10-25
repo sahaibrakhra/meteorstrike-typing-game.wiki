@@ -428,7 +428,13 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 <td>Scenario</td>
 <td>
 
-1. Upon logging in
+1. Upon logging in, the program will check if it is the first time logging in for the user
+2. If yes, the program will initiate the tutorial sequence
+3. The tutorial levels load in
+4. The user is prompted with the sample word "asteroid"
+5. The player does this repeatedly until they successfully complete the objective
+6. The system returns the player to the main menu upon completion
+7. There is a skip tutorial button at any point which allows the user to exit the tutorial sequence
 </td>
 </tr>
 <tr>
