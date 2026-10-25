@@ -44,5 +44,13 @@ title: Actors
 <td>Person</td>
 <td>Active</td>
 </tr>
+<tr>
+<td>File System </td>
+<td>The File System isn't part of the game. It's storage built into the computer's operating system. The game doesn't build it or control how it physically stores things. It asks the operating system to save or open files. It holds all the data that has to survive after the game is closed. It is used when the game needs: Reading: when a player logs in and when their progress loads so they can pick a level. Writing: when an account is created, when a level is completed, when a new high score is set, when the game exits, when Parent/Teacher changes accounts or resets stats. It never starts anything on its own. It doesn't decide to save, load, or contact the game. Just sits there until the game asks it to read or write something, then responds.</td>
+<td>Local storage</td>
+<td>None</td>
+<td>External System</td>
+<td>Passive</td>
+</tr>
 </table>
 
