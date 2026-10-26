@@ -354,7 +354,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 <td>Activity Diagram</td>
 <td>
 
-![ResetToDefaultScore.drawio.png](uploads/27b4a8a26706ae987e7267e509e6cfee/ResetToDefaultScore.drawio.png){width=705 height=366}
+![ResetToDefaultScore.drawio.png](uploads/27b4a8a26706ae987e7267e509e6cfee/ResetToDefaultScore.drawio.png){width="705" height="366"}
 </td>
 </tr>
 </table>
@@ -496,7 +496,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 </tr>
 <tr>
 <td>Requirements</td>
-<td></td>
+<td>FR-52, FR-19</td>
 </tr>
 <tr>
 <td>Primary Actor</td>
@@ -560,7 +560,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 </tr>
 <tr>
 <td>Requirements</td>
-<td></td>
+<td>FR-18, FR-21, FR-60, NFR-27</td>
 </tr>
 <tr>
 <td>Primary Actor</td>
@@ -568,7 +568,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 </tr>
 <tr>
 <td>Secondary Actor(s)</td>
-<td></td>
+<td>N/A</td>
 </tr>
 <tr>
 <td>Goal in context</td>
@@ -630,7 +630,7 @@ If the player is in a level:
 </tr>
 <tr>
 <td>Requirements</td>
-<td></td>
+<td>FR-17, FR-19, FR-52, NFR-5</td>
 </tr>
 <tr>
 <td>Primary Actor</td>
@@ -699,7 +699,7 @@ If the player is in a level:
 </tr>
 <tr>
 <td>Requirements</td>
-<td></td>
+<td>FR-8, FR-13, NFR-5, NFR-15</td>
 </tr>
 <tr>
 <td>Primary Actor</td>
@@ -765,7 +765,7 @@ If the player is in a level:
 </tr>
 <tr>
 <td>Requirements</td>
-<td></td>
+<td>FR-8, FR-10, FR-13, FR-14, NFR-5</td>
 </tr>
 <tr>
 <td>Primary Actor</td>
