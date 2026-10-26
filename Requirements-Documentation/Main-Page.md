@@ -86,7 +86,7 @@ Created all use cases.
 
 Assisted in the creation of use cases
 
-Created and added all activity diagrams excluding Login and Extra Features
+Created and added all activity diagrams excluding Login, Extra Features, Change Difficulty, Access main menu.
 
 Verified the logic for each scenario and converted it into UML activity diagrams
 </td>
