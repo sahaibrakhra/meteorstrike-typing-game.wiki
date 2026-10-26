@@ -10,7 +10,7 @@ title: Functional Requirements Model
 </tr>
 <tr>
 <td>Requirements</td>
-<td></td>
+<td>FR-52, FR-19, FR-27</td>
 </tr>
 <tr>
 <td>Primary Actor</td>
@@ -59,7 +59,6 @@ At step 2, the player can alternatively select "Create". If parental controls ar
 3. Parent/player fills out desired parental controls password in prompted field.
 4. Parent/player reconfirms desired password.
 5. Parent/player interacts with CREATE ACCOUNT button at the bottom of the screen which will send them back to the login screen and saves their credentials to the file system.
-6. 
 
 Otherwise, if parental controls are already activated:
 
@@ -159,7 +158,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 <td>Activity Diagram</td>
 <td>
 
-![PlayLevel.drawio.png](uploads/6979d197e09c70ff5bb7c87aeb6e43df/PlayLevel.drawio.png){width=426 height=600}
+![PlayLevel.drawio.png](uploads/6979d197e09c70ff5bb7c87aeb6e43df/PlayLevel.drawio.png){width="426" height="600"}
 </td>
 </tr>
 </table>
@@ -291,7 +290,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 <td>Activity Diagram</td>
 <td>
 
-![ChangeLoginCredentials.drawio.png](uploads/784892c6717dce13b232769553040912/ChangeLoginCredentials.drawio.png){width=500 height=600}
+![ChangeLoginCredentials.drawio.png](uploads/784892c6717dce13b232769553040912/ChangeLoginCredentials.drawio.png){width="500" height="600"}
 </td>
 </tr>
 </table>
@@ -353,9 +352,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 </tr>
 <tr>
 <td>Activity Diagram</td>
-<td>
-
-</td>
+<td></td>
 </tr>
 </table>
 
@@ -417,7 +414,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 <td>Activity Diagram</td>
 <td>
 
-![ViewAccountStatisticsPlayer.drawio.png](uploads/2cf4d1cd73afa78c777d7a95c9388e6c/ViewAccountStatisticsPlayer.drawio.png){width=584 height=386}
+![ViewAccountStatisticsPlayer.drawio.png](uploads/2cf4d1cd73afa78c777d7a95c9388e6c/ViewAccountStatisticsPlayer.drawio.png){width="584" height="386"}
 </td>
 </tr>
 </table>
@@ -480,7 +477,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 <td>Activity Diagram</td>
 <td>
 
-![Tutorial.drawio.png](uploads/a3547f188b28f6be2604921c94d30416/Tutorial.drawio.png){width=429 height=600}
+![Tutorial.drawio.png](uploads/a3547f188b28f6be2604921c94d30416/Tutorial.drawio.png){width="429" height="600"}
 </td>
 </tr>
 </table>
@@ -544,7 +541,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 <td>Activity Diagram</td>
 <td>
 
-![ParentalLogins.drawio.png](uploads/6fa1133e012f91320afce745eace8ee5/ParentalLogins.drawio.png){width=397 height=392}
+![ParentalLogins.drawio.png](uploads/6fa1133e012f91320afce745eace8ee5/ParentalLogins.drawio.png){width="397" height="392"}
 </td>
 </tr>
 </table>
@@ -683,7 +680,7 @@ If the player is in a level:
 <td>Activity Diagram</td>
 <td>
 
-![SettingGameplayTimeLimits.drawio.png](uploads/29a13d9d7a0f971bec2584f14075cc5e/SettingGameplayTimeLimits.drawio.png){width=900 height=382}
+![SettingGameplayTimeLimits.drawio.png](uploads/29a13d9d7a0f971bec2584f14075cc5e/SettingGameplayTimeLimits.drawio.png){width="900" height="382"}
 </td>
 </tr>
 </table>
@@ -749,7 +746,7 @@ If the player is in a level:
 <td>Activity Diagram</td>
 <td>
 
-![SavingAccountProgress.drawio.png](uploads/9bbd2211a7f0adb477e81b03e650303e/SavingAccountProgress.drawio.png){width=821 height=566}
+![SavingAccountProgress.drawio.png](uploads/9bbd2211a7f0adb477e81b03e650303e/SavingAccountProgress.drawio.png){width="821" height="566"}
 </td>
 </tr>
 </table>
