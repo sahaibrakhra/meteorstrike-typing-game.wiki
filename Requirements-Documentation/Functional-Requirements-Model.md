@@ -95,7 +95,7 @@ Otherwise, if parental controls are already activated:
 </tr>
 <tr>
 <td>Requirements</td>
-<td></td>
+<td>FR-55 , FR-1, FR-20, FR-8, FR-13</td>
 </tr>
 <tr>
 <td>Primary Actor</td>
