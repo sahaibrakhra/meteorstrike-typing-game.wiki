@@ -170,7 +170,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 </tr>
 <tr>
 <td>Requirements</td>
-<td></td>
+<td>FR-15, FR-19</td>
 </tr>
 <tr>
 <td>Primary Actor</td>
@@ -236,7 +236,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 </tr>
 <tr>
 <td>Requirements</td>
-<td></td>
+<td>FR-19, FR-52, FR-54</td>
 </tr>
 <tr>
 <td>Primary Actor</td>
@@ -302,7 +302,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 </tr>
 <tr>
 <td>Requirements</td>
-<td></td>
+<td>FR-27, FR-52</td>
 </tr>
 <tr>
 <td>Primary Actor</td>
@@ -352,7 +352,10 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 </tr>
 <tr>
 <td>Activity Diagram</td>
-<td></td>
+<td>
+
+![ResetToDefaultScore.drawio.png](uploads/27b4a8a26706ae987e7267e509e6cfee/ResetToDefaultScore.drawio.png){width=705 height=366}
+</td>
 </tr>
 </table>
 
@@ -363,7 +366,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 </tr>
 <tr>
 <td>Requirements</td>
-<td></td>
+<td>FR-53</td>
 </tr>
 <tr>
 <td>Primary Actor</td>
@@ -426,7 +429,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 </tr>
 <tr>
 <td>Requirements</td>
-<td></td>
+<td>FR-31, FR-39, FR-51</td>
 </tr>
 <tr>
 <td>Primary Actor</td>
@@ -434,7 +437,7 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 </tr>
 <tr>
 <td>Secondary Actor(s)</td>
-<td></td>
+<td>N/A</td>
 </tr>
 <tr>
 <td>Goal in context</td>
@@ -458,16 +461,20 @@ If the player is defeated (planet takes too much dmg from boss/asteroids) then f
 4. The user is prompted with the sample word "asteroid"
 5. The player does this repeatedly until they successfully complete the objective
 6. The system returns the player to the main menu upon completion
-7. There is a skip tutorial button at any point which allows the user to exit the tutorial sequence
 </td>
 </tr>
 <tr>
 <td>Alternatives</td>
-<td></td>
+<td>There is a skip tutorial button at any point which allows the user to exit the tutorial sequence</td>
 </tr>
 <tr>
 <td>Exceptions</td>
-<td></td>
+<td>
+
+* The tutorial level fails to load from the File System.
+* The system fails to detect the player's keyboard input during the typing prompt.
+* The system crashes or encounters a coding error during the guided simulation.
+</td>
 </tr>
 <tr>
 <td>Priority</td>
