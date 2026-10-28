@@ -11,7 +11,7 @@ title: Main Page
 - [Introduction](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Planning-Documentation/Introduction)
 - [Non-Functional Requirements](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Planning-Documentation/Non-Functional-Requirements)
 - [Timeline](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Planning-Documentation/Timeline)
-- [Summary](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Planning-Documentation/-Summary-\(2.7\))
+- [Summary](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Planning-Documentation/Summary-\(2.7\))
 
 # **Game Title: Meteor Strike**
 
