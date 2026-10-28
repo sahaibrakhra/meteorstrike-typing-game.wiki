@@ -1,3 +1,3 @@
 ---
-title: Project Documentation
+title: Planning Documentation
 ---
