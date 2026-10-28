@@ -5,13 +5,13 @@ title: Main Page
 
 ## Table of Contents
 
-- [Planning Documentation](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Planning-Documentation/-Summary-\(2.7\))
 - [Contract](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Planning-Documentation/Contract)
 - [Domain Analysis](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Planning-Documentation/Domain-Analysis)
 - [Functional Requirements](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Planning-Documentation/Functional-Requirements)
 - [Introduction](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Planning-Documentation/Introduction)
 - [Non-Functional Requirements](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Planning-Documentation/Non-Functional-Requirements)
 - [Timeline](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Planning-Documentation/Timeline)
+- [Summary](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Planning-Documentation/-Summary-\(2.7\))
 
 # **Game Title: Meteor Strike**
 
