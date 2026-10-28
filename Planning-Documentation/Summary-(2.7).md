@@ -1,5 +1,5 @@
 ---
-title: Planning Documentation/ Summary (2.7)
+title: Summary (2.7)
 ---
 This is the document that describes the requirements for Group 1's typing game, built in Java for CS2212 at Western University in Fall 2026. The player defends a planet from falling asteroids by typing the word on each asteroid before it hits. As the player progresses, levels get harder through longer words, faster asteroids, and more frequent spawns, and boss levels end with a boss fight that the player wins by redirecting asteroids into the boss. Power-ups, a points system, high score tables, and detailed typing statistics reward skill and keep players motivated to improve their speed and accuracy. The game also includes a login system that supports multiple player accounts, automatic saving when a level is completed, and keyboard and mouse navigation across every screen. Parental and teacher controls let a supervising adult view each linked players progress, reset stats or credentials, and set play time limits. 
 
