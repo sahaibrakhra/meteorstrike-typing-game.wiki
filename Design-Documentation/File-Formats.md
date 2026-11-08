@@ -9,25 +9,27 @@ All game data will be saved in JSON files. We chose JSON because it is easy to r
 
 | File | Purpose |
 |------|---------|
-| data/players/\<username\>/credentials.json | Login information for one account. |
-| data/players/\<username\>/progress.json | Difficulty and level progress for one account. |
+| data/players/\<username\>/credentials.json | Login information for one account and parental control settings for one account. |
+| data/players/\<username\>/progress.json | Difficulty, level progress, and settings for one account. |
 | data/players/\<username\>/statistics.json | Typing statistics for one account. |
-| data/highscores.json | The top 10 high score table shared by all players. |
+| data/highscores.json | The top 10 scores for each level, plus default developer scores. |
 | data/settings.json | Game-wide settings, such as parental passwords. |
 
-Each account has its own folder with three files, so the game only needs to update the file that changed.
+Each account has its own folder with three files, so the game only needs to update the file that changed. Each account's folder is named after its username, and if a player changes their username, the folder is renamed to match.
 
 ## 5.3 File Contents
 
 credentials.json
 
-Stores the account's login information
+Stores the account's login information and parental control setttings.
 
 | Field | Type | Description |
 |-------|------|-------------|
 | username | String | The account's username |
 | password | String | The account's password |
 | parentalControls | boolean | Wether parental controls are turned on for this account |
+| playTimeLimitEnabled | boolean | Whether a parent has turned on a play time limit |
+| playTimeLimitMinutes | int | The play time limit, in minutes |
 
 {
 
@@ -35,20 +37,57 @@ Stores the account's login information
 
 "password": "typing123",
 
-"parentalControls": false
+"parentalControls": false,
+
+"playTimeLimitEnabled": true,
+
+"playTimeLimitMinutes": 60
 
 }
 
 progress.json
 
-Stores the player's difficulty and how far they have gotten in the game.
+Stores the player's difficulty and how far they have gotten in the game, and their personal settings.
 
-| Field | Type | Description |
-|-------|------|-------------|
-| difficulty | String | "NORMAL" or "HARDCORE" |
-| currentLevel | int | The level the player is currently on |
-| completedLevels | list of int | The levels the player has completed |
-| levelHighScores | map of String to int | The player's best score on each level (level number to score) |
+<table>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>difficulty</td>
+<td>String</td>
+<td>"NORMAL", "MEDIUM", or "HARDCORE"</td>
+</tr>
+<tr>
+<td>currentLevel</td>
+<td>int</td>
+<td>The level the player is currently on</td>
+</tr>
+<tr>
+<td>completedLevels</td>
+<td>list of int</td>
+<td>The levels the player has completed</td>
+</tr>
+<tr>
+<td>levelHighScores</td>
+<td>map of String to int</td>
+<td>The player's best score on each level (level number to score)</td>
+</tr>
+<tr>
+<td>settings</td>
+<td>object</td>
+<td>
+
+The player's personal settings: 
+
+soundEnabled (boolean) and 
+
+musicEnabled (boolean
+</td>
+</tr>
+</table>
 
 {
 
@@ -60,11 +99,19 @@ Stores the player's difficulty and how far they have gotten in the game.
 
 "levelHighScores": { "1": 1250, "2": 1580, "3": 990}
 
+"settings": {
+
+        "soundEnabled": true, 
+
+        "musicEnabled": true
+
+   }
+
 }
 
 statistics.json
 
-Stores the player's overall typing statistics. Accuracy is the percentage of keystrokes that were correct.
+Stores the player's overall typing statistics. Accuracy is the percentage of keystrokes that were correct. Statistics for the current session are kept in memory while the game is running and are not saved.
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -76,6 +123,7 @@ Stores the player's overall typing statistics. Accuracy is the percentage of key
 | timePlayed | int | Total time played, in seconds. |
 | highestLevel | int | Highest level reached. |
 | bossesDefeated | int | Number of bosses defeated |
+| boostersUsed | int | Number of asteroid boosters used |
 
 {
 
@@ -93,7 +141,9 @@ Stores the player's overall typing statistics. Accuracy is the percentage of key
 
 "highestLevel": 4,
 
-"bossesDefeated": 1
+"bossesDefeated": 1,
+
+"boostersUsed": 6
 
 }
 
@@ -110,13 +160,13 @@ Stores the top 10 scores for each level. It also keeps the default developer sco
 
 "levels": {
 
-"1": \\\[\
+"1": \[\
 \
-    { "username": "turtle", "score": 1250 },\
+       { "username": "turtle", "score": 1250 },\
 \
-    {"username": "dev", "score": 1000 }\
+       {"username": "dev", "score": 1000 }\
 \
-  \\\]
+     \]
 
 },
 
@@ -124,11 +174,11 @@ Stores the top 10 scores for each level. It also keeps the default developer sco
 
 "1": \[
 
- {"username": "dev", "score": 1000 }
+            {"username": "dev", "score": 1000 }
 
-\]
+      \]
 
-}
+   }
 
 }
 
