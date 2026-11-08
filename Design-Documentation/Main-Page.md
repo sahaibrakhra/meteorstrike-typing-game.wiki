@@ -34,17 +34,49 @@ title: Main Page
 <tr>
 <td>File Formats</td>
 <td>Rayan</td>
-<td>Described how game data is saved using JSON and Gson, including the file layout, the fields, and an example for each file. </td>
+<td>Described how game data is saved using JSON and Gson, including the file layout, the fields, and an example for each file.</td>
 </tr>
 <tr>
 <td>Development Environment</td>
 <td>Rayan</td>
-<td>Listed the IDE, tools, and libraries the team will use, with versions and purposes. </td>
+<td>Listed the IDE, tools, and libraries the team will use, with versions and purposes.</td>
 </tr>
 <tr>
 <td>Introduction</td>
 <td>Mayar</td>
 <td>Created Introduction Page</td>
+</tr>
+<tr>
+<td>Mid-fidelity UI wireframes & design</td>
+<td>Lance</td>
+<td>
+
+Created mid-fidelity wireframes, with some annotations for some screens.
+
+Screens and popups:
+
+* Login
+* Create account popup
+* Main menu
+* Tutorial (How to play, with practice entry)
+* Level select (Locked, unlocked and cleared planets, Normal / Hardcore)
+* Gameplay: normal and boss fight
+* Pause popup
+* Level complete popup
+* game over popup
+* boss intro popup
+* Scoreboard / High scores (Filter by level, difficulty and scope)
+* Statistics (WPM and points per stage)
+* Parent / Teacher controls menu
+
+Annotations / Design decisions:
+
+* Boss screen shows the redirection of asteroids (typed word sends the asteroid into the boss)
+* Keyboard shortcut shown on every screen bottom to cover the keyboard navigation (left, right arrow / tab to move between tabs, M to mute etc.)
+* Mouse clickable interactions such as back to last window(top left) and close the game(top right)
+* Esc key reserved for back one level everywhere
+* Number keys are reserved for power-ups
+</td>
 </tr>
 </table>
 
