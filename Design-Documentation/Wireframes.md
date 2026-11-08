@@ -11,11 +11,11 @@ title: Wireframes
 
 # 3. Player screen
 
-# ![Player screen.png](uploads/7d0e6ba3a29d787b1ebefa355dbcda02/Player_screen.png){width="752" height="411"}
+# ![Player screen.png](uploads/d91410314b5b15b9e82407a6d741c07f/Player_screen.png){width=735 height=402}
 
 # 4. Main menu
 
-# ![Main menu.png](uploads/8b558cf0a28f599429b7c35d7f6ecbb7/Main_menu.png){width="604" height="421"}
+# ![Main menu.png](uploads/d810d75f0cb7fb27cb5ec92afea88d89/Main_menu.png){width=536 height=375}
 
 # 5. Level select
 
@@ -55,7 +55,7 @@ Annotation: 1 boss, 2 asteroid redirected to boss when the target word is correc
 
 # 13.Scoreboard / High scores
 
-# ![Scoreboard.png](uploads/9f0350c6cab405de292c7ccdc475f11f/Scoreboard.png){width="769" height="458"}
+# ![Scoreboard.png](uploads/16515859b6ba8ebac9b3a88939f3ffc7/Scoreboard.png){width=770 height=457}
 
 # 14. Statistics
 
@@ -67,4 +67,4 @@ Annotation: 1 boss, 2 asteroid redirected to boss when the target word is correc
 
 # 16. Parent / teacher password(PIN) gate
 
-![Parent teacher PIN gate.png](uploads/a0f0f7592abb566977f5fbbba895a77f/Parent_teacher_PIN_gate.png){width=771 height=461}
+![Parent teacher PIN gate.png](uploads/a0f0f7592abb566977f5fbbba895a77f/Parent_teacher_PIN_gate.png){width="771" height="461"}
