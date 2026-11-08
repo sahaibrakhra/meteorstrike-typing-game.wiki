@@ -93,11 +93,13 @@ Added project & team member info on main menu window
 <td>Sahaib</td>
 <td>
 
-Ideated and designed each class and interface with attributes and methods with correct UML conventions. 
+Ideated and designed each class, interface and enum with appropriate and sensible attributes and methods with correct UML conventions.
 
 Constructed and designed the logical structure of the class diagram with accurate references, dependencies, and interfaces.
 
-Validated the logic and relationships of the class diagram and accurate UML language representation.
+Validated the logic and relationships of the class diagram and accurate UML language representation, as well as readability and intuitive flow.
+
+Wrote the textual description of each class, conveying in plain English the ideas each class, interface, and enum represents, as well as the significance and logic of the relationships between them.
 </td>
 </tr>
 </table>
