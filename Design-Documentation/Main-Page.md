@@ -80,7 +80,12 @@ Annotations / Design decisions:
 </tr>
 <tr>
 <td>Wireframe changes</td>
-<td>Lance</td>
+<td>
+
+Lance
+
+Peer reviewed by Mayar.
+</td>
 <td>
 
 Fixed inconsistencies & typos between different wireframes.
@@ -90,7 +95,12 @@ Added project & team member info on main menu window
 </tr>
 <tr>
 <td>UML Class Diagrams</td>
-<td>Sahaib</td>
+<td>
+
+Sahaib
+
+Peer reviewed by Ettore.
+</td>
 <td>
 
 Ideated and designed each class, interface and enum with appropriate and sensible attributes and methods with correct UML conventions.
@@ -101,6 +111,11 @@ Validated the logic and relationships of the class diagram and accurate UML lang
 
 Wrote the textual description of each class, conveying in plain English the ideas each class, interface, and enum represents, as well as the significance and logic of the relationships between them.
 </td>
+</tr>
+<tr>
+<td>Summary</td>
+<td>Ettore</td>
+<td>Created and wrote the summary page.</td>
 </tr>
 </table>
 
