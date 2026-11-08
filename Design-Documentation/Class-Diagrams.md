@@ -7,7 +7,7 @@ The class diagram of our project conveys the logical structure of the various cl
 
 [UMLClassDiagramFinal.drawio](uploads/980c4df2e8c8ebd436b56628f6bb68cd/UMLClassDiagramFinal.drawio)
 
-![UMLClassDiagramFinal.drawio.png](uploads/c9fe813576e1176242a4dee70e5016ee/UMLClassDiagramFinal.drawio.png){width=900 height=349}
+![UMLClassDiagramFinal.drawio.png](uploads/c9fe813576e1176242a4dee70e5016ee/UMLClassDiagramFinal.drawio.png){width="900" height="349"}
 
 **Textual Description of Classes and Structure:**
 
@@ -37,4 +37,4 @@ The physical entities of the game are highly encapsulated to distribute responsi
 
 **Enumerations (`GameState`, `Difficulty`, `PowerUp`)**
 
-To enforce type safety and eliminate bugs caused by hardcoded strings, state constraints are formalized using enums. `Difficulty` restricts the `Progress` and game initialization configurations to exactly NORMAL or HARDCORE. `GameState` restricts the engine’s operational phase (e.g., MENU, PLAYING, PAUSED). Finally, `PowerUp` standardizes the discrete abilities a player can trigger (e.g., SLOW_TIME, MEGA_BLAST, GRAPESHOT). This design decision clarifies the permitted states and actions at compile time, ensuring GUI controllers can confidently query the engine's status to trigger the appropriate screen transitions or gameplay effects.
+To enforce type safety and eliminate bugs caused by hardcoded strings, state constraints are formalized using enums. `Difficulty` restricts the `Progress` and game initialization configurations to exactly NORMAL, MEDIUM or HARDCORE. `GameState` restricts the engine’s operational phase (e.g., MENU, PLAYING, PAUSED). Finally, `PowerUp` standardizes the discrete abilities a player can trigger (e.g., SLOW_TIME, MEGA_BLAST, GRAPESHOT). This design decision clarifies the permitted states and actions at compile time, ensuring GUI controllers can confidently query the engine's status to trigger the appropriate screen transitions or gameplay effects.
