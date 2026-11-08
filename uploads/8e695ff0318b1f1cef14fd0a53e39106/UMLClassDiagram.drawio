@@ -1,0 +1,259 @@
+<mxfile host="Electron">
+  <diagram name="Game Business Logic" id="41hAGwObquJ291a3mrS4">
+    <mxGraphModel dx="3535" dy="2103" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="nS-GgSDwsBBM7064n-yb-53" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#f9f9f9;" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;Credentials&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- username : String&lt;br&gt;- password : String&lt;br&gt;- parentalControls : boolean&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ Credentials(user : String, pass : String)&lt;br&gt;+ getUsername() : String&lt;br&gt;+ verifyPassword(pass : String) : boolean&lt;br&gt;+ isParentalEnabled() : boolean&lt;/p&gt;" vertex="1">
+          <mxGeometry height="160" width="340" x="240" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-54" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#f9f9f9;" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;Progress&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- difficulty : Difficulty&lt;br&gt;- currentLevel : int&lt;br&gt;- completedLevels : int [0..*]&lt;br&gt;- levelHighScores : Map&amp;lt;String, Integer&amp;gt; [0..*]&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ Progress()&lt;br&gt;+ unlockNextLevel() : void&lt;br&gt;+ addHighScore(level : int, score : int) : void&lt;br&gt;+ getDifficulty() : Difficulty&lt;/p&gt;" vertex="1">
+          <mxGeometry height="180" width="360" x="698" y="755" as="geometry" />
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-55" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#f9f9f9;" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;Statistics&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- averageWpm : double&lt;br&gt;- peakWpm : double&lt;br&gt;- accuracy : double&lt;br&gt;- errorCount : int&lt;br&gt;- wordsTyped : int&lt;br&gt;- timePlayed : int&lt;br&gt;- highestLevel : int&lt;br&gt;- bossesDefeated : int&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ Statistics()&lt;br&gt;+ recordSession(wpm : double, errors : int, words : int, time : int) : void&lt;br&gt;+ recordBossDefeated() : void&lt;br&gt;- updateAverages(newWpm : double) : void&lt;/p&gt;" vertex="1">
+          <mxGeometry height="240" width="460" x="190" y="755" as="geometry" />
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-56" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#e1d5e7;" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;Account&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- credentials : Credentials&lt;br&gt;- progress : Progress&lt;br&gt;- statistics : Statistics&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ Account(cred : Credentials, prog : Progress, stat : Statistics)&lt;br&gt;+ getCredentials() : Credentials&lt;br&gt;+ getProgress() : Progress&lt;br&gt;+ getStatistics() : Statistics&lt;/p&gt;" vertex="1">
+          <mxGeometry height="160" width="360" x="640" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-57" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#dae8fc;" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;AccountManager&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- currentAccount : Account&lt;br&gt;- dataRepo : DataRepository&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ AccountManager(repo : DataRepository)&lt;br&gt;+ login(user : String, pass : String) : boolean&lt;br&gt;+ createAccount(user : String, pass : String) : boolean&lt;br&gt;+ saveCurrentProgress() : void&lt;/p&gt;" vertex="1">
+          <mxGeometry height="160" width="360" x="640" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-107" edge="1" parent="1" source="nS-GgSDwsBBM7064n-yb-58" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;dashed=1;endArrow=open;endFill=0;" target="nS-GgSDwsBBM7064n-yb-61">
+          <mxGeometry relative="1" x="0.7219" as="geometry">
+            <mxPoint x="1465" y="592.12" as="sourcePoint" />
+            <mxPoint x="1620.8000000000002" y="345" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-58" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#d5e8d4;" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;br&gt;DataRepository&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ loadAccount(username : String) : Account&lt;br&gt;+ saveAccount(account : Account) : void&lt;br&gt;+ loadHighScores() : HighScoreBoard&lt;br&gt;+ saveHighScores(board : HighScoreBoard) : void&lt;br&gt;+ loadSettings() : GlobalSettings&lt;/p&gt;" vertex="1">
+          <mxGeometry height="170" width="380" x="1085" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-59" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#d5e8d4;" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;JsonDataRepository&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- gson : Gson&lt;br&gt;- basePath : String&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ JsonDataRepository(basePath : String)&lt;br&gt;- ensureDirectoriesExist() : void&lt;/p&gt;" vertex="1">
+          <mxGeometry height="130" width="340" x="1105" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-60" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#f9f9f9;" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;GlobalSettings&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- parentalPassword : String&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ verifyParent(pass : String) : boolean&lt;br&gt;+ updateParentalPassword(newPass : String) : void&lt;/p&gt;" vertex="1">
+          <mxGeometry height="130" width="360" x="1190" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-61" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#f9f9f9;" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;HighScoreBoard&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- levels : Map&amp;lt;String, HighScoreEntry [0..*]&amp;gt; [0..*]&lt;br&gt;- defaults : Map&amp;lt;String, HighScoreEntry [0..*]&amp;gt; [0..*]&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ addScore(level : String, entry : HighScoreEntry) : void&lt;br&gt;+ getTopTen(level : String) : HighScoreEntry [0..10]&lt;br&gt;+ resetToDefaults() : void&lt;br&gt;- sortAndTrim(levelList : HighScoreEntry [0..*]) : void&lt;/p&gt;" vertex="1">
+          <mxGeometry height="160" width="400" x="1570" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-62" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#f9f9f9;" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;HighScoreEntry&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- username : String&lt;br&gt;- score : int&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ HighScoreEntry(user : String, score : int)&lt;br&gt;+ getScore() : int&lt;/p&gt;" vertex="1">
+          <mxGeometry height="120" width="280" x="1690" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-63" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#fff2cc;" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;GameEngine&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- activeLevel : Level&lt;br&gt;- planet : Planet&lt;br&gt;- asteroids : Asteroid [0..*]&lt;br&gt;- activeBoss : Boss [0..1]&lt;br&gt;- wordBank : WordBank&lt;br&gt;- currentScore : int&lt;br&gt;- state : GameState&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ GameEngine()&lt;/p&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ startGame(level : Level, diff : Difficulty) : void&lt;br&gt;+ updatePhysics(deltaTime : double) : void&lt;br&gt;+ handleKeyPress(c : char) : boolean&lt;br&gt;+ getScore() : int&lt;br&gt;- spawnAsteroid() : void&lt;br&gt;- calculateScoreMultiplier() : int&lt;br&gt;- checkLevelCompletion() : void&lt;/p&gt;" vertex="1">
+          <mxGeometry height="270" width="380" x="2110" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-64" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#f9f9f9;" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;WordBank&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- wordsByTier : Map&amp;lt;Integer, String [0..*]&amp;gt; [0..*]&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ loadBank(filePath : String) : void&lt;br&gt;+ getRandomWord(difficultyTier : int) : String&lt;/p&gt;" vertex="1">
+          <mxGeometry height="130" width="320" x="2590" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-65" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#f8cecc;" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;Planet&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- maxShields : int&lt;br&gt;- currentShields : int&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ Planet(maxShields : int)&lt;br&gt;+ takeDamage() : void&lt;br&gt;+ healShield() : void&lt;br&gt;+ isDestroyed() : boolean&lt;br&gt;+ getShieldPercentage() : double&lt;/p&gt;" vertex="1">
+          <mxGeometry height="160" width="280" x="1920" y="715" as="geometry" />
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-66" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#f8cecc;" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;Asteroid&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- wordToType : String&lt;br&gt;- currentTypedIndex : int&lt;br&gt;- yPosition : double&lt;br&gt;- fallSpeed : double&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ Asteroid(word : String, speed : double)&lt;br&gt;+ attemptType(c : char) : boolean&lt;br&gt;+ isWordComplete() : boolean&lt;br&gt;+ updatePosition(deltaTime : double) : void&lt;br&gt;+ hasHitPlanet(planetY : double) : boolean&lt;/p&gt;" vertex="1">
+          <mxGeometry height="190" width="320" x="2830" y="715" as="geometry" />
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-67" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#f8cecc;" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;Boss&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- health : int&lt;br&gt;- maxHealth : int&lt;br&gt;- name : String&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ Boss(name : String, health : int)&lt;br&gt;+ takeDamage() : void&lt;br&gt;+ isDefeated() : boolean&lt;/p&gt;" vertex="1">
+          <mxGeometry height="140" width="280" x="2230" y="715" as="geometry" />
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-68" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#f8cecc;" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;Level&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- levelNumber : int&lt;br&gt;- baseSpeed : double&lt;br&gt;- spawnRate : double&lt;br&gt;- requiredAsteroids : int&lt;br&gt;- hasBoss : boolean&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ Level(num : int)&lt;br&gt;+ getDifficultyMultiplier() : double&lt;br&gt;+ isBossLevel() : boolean&lt;/p&gt;" vertex="1">
+          <mxGeometry height="170" width="280" x="2530" y="715" as="geometry" />
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-69" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#f5f5f5;" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;br&gt;GameState&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;MENU&lt;br&gt;PLAYING&lt;br&gt;PAUSED&lt;br&gt;GAME_OVER&lt;br&gt;LEVEL_CLEARED&lt;/p&gt;" vertex="1">
+          <mxGeometry height="140" width="220" x="2200" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-110" edge="1" parent="1" source="nS-GgSDwsBBM7064n-yb-70" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;entryX=0;entryY=0.815;entryDx=0;entryDy=0;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;" target="nS-GgSDwsBBM7064n-yb-63">
+          <mxGeometry relative="1" x="-0.2801" as="geometry">
+            <Array as="points">
+              <mxPoint x="1720" y="1025" />
+              <mxPoint x="1720" y="590.1" />
+            </Array>
+            <mxPoint x="2080" y="590" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-70" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#f5f5f5;" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;br&gt;Difficulty&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;&quot;&gt;NORMAL&lt;br&gt;HARDCORE&lt;/p&gt;" vertex="1">
+          <mxGeometry height="90" width="200" x="778" y="980" as="geometry" />
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-71" edge="1" parent="1" source="nS-GgSDwsBBM7064n-yb-57" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="nS-GgSDwsBBM7064n-yb-56">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-72" connectable="0" parent="nS-GgSDwsBBM7064n-yb-71" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.8" as="geometry">
+            <mxPoint y="5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-73" connectable="0" parent="nS-GgSDwsBBM7064n-yb-71" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.8" as="geometry">
+            <mxPoint y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-74" edge="1" parent="1" source="nS-GgSDwsBBM7064n-yb-57" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="nS-GgSDwsBBM7064n-yb-58">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-75" connectable="0" parent="nS-GgSDwsBBM7064n-yb-74" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.8" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-76" connectable="0" parent="nS-GgSDwsBBM7064n-yb-74" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.8" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-77" edge="1" parent="1" source="nS-GgSDwsBBM7064n-yb-56" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="nS-GgSDwsBBM7064n-yb-53">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-78" connectable="0" parent="nS-GgSDwsBBM7064n-yb-77" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.8" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-79" connectable="0" parent="nS-GgSDwsBBM7064n-yb-77" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.8" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-80" edge="1" parent="1" source="nS-GgSDwsBBM7064n-yb-56" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="nS-GgSDwsBBM7064n-yb-54">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="878" y="690" />
+              <mxPoint x="878" y="690" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-81" connectable="0" parent="nS-GgSDwsBBM7064n-yb-80" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.8" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-82" connectable="0" parent="nS-GgSDwsBBM7064n-yb-80" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.6533" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-83" edge="1" parent="1" source="nS-GgSDwsBBM7064n-yb-56" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="nS-GgSDwsBBM7064n-yb-55">
+          <mxGeometry relative="1" x="-0.2" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="717.5" />
+              <mxPoint x="420" y="717.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-84" connectable="0" parent="nS-GgSDwsBBM7064n-yb-83" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.8" as="geometry">
+            <mxPoint x="3" y="-27" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-85" connectable="0" parent="nS-GgSDwsBBM7064n-yb-83" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.762" as="geometry">
+            <mxPoint x="-9" y="23" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-86" edge="1" parent="1" source="nS-GgSDwsBBM7064n-yb-59" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;endFill=0;" target="nS-GgSDwsBBM7064n-yb-58">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-87" edge="1" parent="1" source="nS-GgSDwsBBM7064n-yb-61" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.65;exitY=1.002;exitDx=0;exitDy=0;exitPerimeter=0;" target="nS-GgSDwsBBM7064n-yb-62">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1830" y="350" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-88" connectable="0" parent="nS-GgSDwsBBM7064n-yb-87" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.6667" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-89" connectable="0" parent="nS-GgSDwsBBM7064n-yb-87" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.175" as="geometry">
+            <mxPoint y="40" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-90" edge="1" parent="1" source="nS-GgSDwsBBM7064n-yb-63" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;">
+          <mxGeometry relative="1" x="-0.559" as="geometry">
+            <Array as="points">
+              <mxPoint x="2190" y="677.5" />
+              <mxPoint x="2070" y="677.5" />
+            </Array>
+            <mxPoint x="2070" y="715" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-91" connectable="0" parent="nS-GgSDwsBBM7064n-yb-90" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.8" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-92" connectable="0" parent="nS-GgSDwsBBM7064n-yb-90" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.6923" as="geometry">
+            <mxPoint y="15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-93" edge="1" parent="1" source="nS-GgSDwsBBM7064n-yb-63" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="nS-GgSDwsBBM7064n-yb-66">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-94" connectable="0" parent="nS-GgSDwsBBM7064n-yb-93" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.8" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-95" connectable="0" parent="nS-GgSDwsBBM7064n-yb-93" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.8" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-96" edge="1" parent="1" source="nS-GgSDwsBBM7064n-yb-63" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="nS-GgSDwsBBM7064n-yb-67">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2370" y="650" />
+              <mxPoint x="2370" y="650" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-97" connectable="0" parent="nS-GgSDwsBBM7064n-yb-96" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.8" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-98" connectable="0" parent="nS-GgSDwsBBM7064n-yb-96" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="0.6267" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-99" edge="1" parent="1" source="nS-GgSDwsBBM7064n-yb-63" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="nS-GgSDwsBBM7064n-yb-68">
+          <mxGeometry relative="1" x="-0.5569" as="geometry">
+            <Array as="points">
+              <mxPoint x="2430" y="680" />
+              <mxPoint x="2680" y="680" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-100" connectable="0" parent="nS-GgSDwsBBM7064n-yb-99" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.8217" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-101" connectable="0" parent="nS-GgSDwsBBM7064n-yb-99" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.7231" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-102" edge="1" parent="1" source="nS-GgSDwsBBM7064n-yb-63" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="nS-GgSDwsBBM7064n-yb-64">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2540" y="430" />
+              <mxPoint x="2540" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-103" edge="1" parent="1" source="nS-GgSDwsBBM7064n-yb-54" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;endFill=0;" target="nS-GgSDwsBBM7064n-yb-70">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-105" edge="1" parent="1" source="nS-GgSDwsBBM7064n-yb-63" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.455;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;flowAnimation=0;shadow=0;dashed=1;endArrow=block;endFill=0;" target="nS-GgSDwsBBM7064n-yb-69">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nS-GgSDwsBBM7064n-yb-106" edge="1" parent="1" source="nS-GgSDwsBBM7064n-yb-58" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashed=1;endArrow=block;endFill=0;" target="nS-GgSDwsBBM7064n-yb-60">
+          <mxGeometry relative="1" x="0.2364" as="geometry">
+            <mxPoint x="1455" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
