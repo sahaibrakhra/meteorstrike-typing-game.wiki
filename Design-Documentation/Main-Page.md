@@ -78,5 +78,15 @@ Annotations / Design decisions:
 * Number keys are reserved for power-ups
 </td>
 </tr>
+<tr>
+<td>Wireframe changes</td>
+<td>Lance</td>
+<td>
+
+Fixed inconsistencies & typos between different wireframes.
+
+Added project & team member info on main menu window
+</td>
+</tr>
 </table>
 
