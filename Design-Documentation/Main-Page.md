@@ -6,6 +6,8 @@ title: Main Page
 ## Table of Contents
 
 - [Introduction](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Design-Documentation/Introduction)
+- [File Formats](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Design-Documentation/File-Formats)
+- [Development Environment](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Design-Documentation/Development-Environment)
 
 # **Game Title: Meteor Strike**
 
