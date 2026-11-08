@@ -88,5 +88,17 @@ Fixed inconsistencies & typos between different wireframes.
 Added project & team member info on main menu window
 </td>
 </tr>
+<tr>
+<td>UML Class Diagrams</td>
+<td>Sahaib</td>
+<td>
+
+Ideated and designed each class and interface with attributes and methods with correct UML conventions. 
+
+Constructed and designed the logical structure of the class diagram with accurate references, dependencies, and interfaces.
+
+Validated the logic and relationships of the class diagram and accurate UML language representation.
+</td>
+</tr>
 </table>
 
