@@ -53,7 +53,7 @@ title: Functional Requirements
 | 36 | The Main Menu shall display the team number (Group 1). | 3.1.3 |
 | 37 | The Main Menu shall display the term the game was created (Fall 2026). | 3.1.3 |
 | 38 | The Main Menu shall state that the game was created as part of CS2212 at Western University. | 3.1.3 |
-|  | The Main Menu shall have a button labeled "Help" that will redirect players to a screen for changing the difficulty, account credentials, and other settings configurations. |  |
+|  | ~~The Main Menu shall have a button labeled "Help" that will redirect players to a screen for changing the difficulty, account credentials, and other settings configurations.~~ |  |
 
 ## Instructions and/or Tutorial (3.1.4)
 
@@ -78,7 +78,7 @@ title: Functional Requirements
 | ID | Requirement | Spec Ref |
 |----|-------------|----------|
 | 52 | The game shall open with a login screen. All players must login using custom credentials. A "parental controls" option will be added upon account creation that will attach a parental interface to the account. This interface can only be accessed using a parental key, which will be generated at account creation. Accounts marked with parental controls can only have their credentials and statistics modified on the parental interface. | 3.1.5.1 |
-| 53 | The player-screen shall show the player name and some typing statistics in the top-right corner. Clicking the typing statistics will expand the menu and show a more detailed breakdown. | 3.1.5.2 |
+| 53 | The player-screen shall show the player name and some typing statistics in the ~~top-right corner~~. Clicking the typing statistics will expand the menu and show a more detailed breakdown. | 3.1.5.2 |
 | 54 | The player-screen shall show a logout button, parental interface button, and a help button in the top-left corner. | 3.1.5.3 |
 | 55 | The player-screen shall show a level selection menu in the center. It will be a rectangular box sectioned into two rows of squares with equal area. The rectangular box will have margins on each side to ensure it does not span the entire screen. Each level will have an information icon "i" that upon being toggled will display a small box conveying level details. The bottom border of the rectangular box will have a "Play" button that will play the currently selected level. | 3.1.5.4 |
 | 56 | The player-screen shall have a dynamic background that will be set to whichever level is selected. By default, it is set as the current level needed to progress the game. | 3.1.5.5 |
