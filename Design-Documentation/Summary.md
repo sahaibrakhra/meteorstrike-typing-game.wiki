@@ -3,6 +3,8 @@ title: Summary
 ---
 ## Summary
 
+Design documentation encapsulates the pillars of how we will merge visual aspects with game logic and data to achieve what Meteor Strike needs to do. Currently, as depicted in our class diagram, we will modularize the game's logic into the following classes: Account and associated classes such as (Account) Statistics, (Account) Credentials, and (Account) Progress; Account Manager, which is associated with Account, that will allow parental users to access parental controls while regular users may only login, reset credentials, save progress, and create accounts; High Score Board, which is associated with high score entry, that will handle the logic of tailoring high scores; lastly, Game Engine which will handle all the in-level specific features such as spawning bosses, asteroids, powerups, and setting up the level. Visually, we've created a series of 16 Wireframe sketches that depict the Login screen, Account creation, Player Screen, Main Menu, Level Select, Tutorial, Gameplay, Pause Menu, Level Failure/Success, Scoreboard, Account Statistics, and Parental Controls. Furthermore, we've elected to use JSON file format for storing game data related to the aforementioned classes. Naturally, Gson will be employed to bridge the inefficiency of manual file conversion to JSON with fully automated conversion. For team cohesion, we've agreed to use the same development tools which are as follows: Visual Studio Code, JDK, JavaFX, SceneBuilder, JUnit 5, Javadoc, Maven, and Western Gitlab + Git. We believe all of these aspects will maintain good design practices, making upscaling and updating much easier in the future.
+
 ## Technical Jargon
 
 <table>
@@ -20,7 +22,7 @@ title: Summary
 </tr>
 <tr>
 <td>Class Diagram / UML</td>
-<td>A drawing of the program's components (classes) and how  they connect/interact. Each "class" is a component of the program, such as an asteroid. UML is a standard set of symbols so any programmer can read the drawing--regardless of programming language.</td>
+<td>A drawing of the program's components (classes) and how they connect/interact. Each "class" is a component of the program, such as an asteroid. UML is a standard set of symbols so any programmer can read the drawing--regardless of programming language.</td>
 </tr>
 <tr>
 <td>Wireframe / mockup</td>
