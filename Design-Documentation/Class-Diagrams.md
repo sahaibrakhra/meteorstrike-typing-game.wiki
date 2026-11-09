@@ -5,9 +5,9 @@ The class diagram of our project conveys the logical structure of the various cl
 
 **UML Class Diagram:**
 
-[UMLClassDiagramFinal.drawio](uploads/980c4df2e8c8ebd436b56628f6bb68cd/UMLClassDiagramFinal.drawio)
+[UMLClassDiagramFinalOfTheFinal.drawio](uploads/efde460873b55f5c31dc3836d4dd8269/UMLClassDiagramFinalOfTheFinal.drawio)
 
-![UMLClassDiagramFinal.drawio.png](uploads/c9fe813576e1176242a4dee70e5016ee/UMLClassDiagramFinal.drawio.png){width="900" height="349"}
+![UMLClassDiagramFinalOfTheFinal.drawio.png](uploads/11c5514d362cd8deb1391b240d91befa/UMLClassDiagramFinalOfTheFinal.drawio.png){width=900 height=349}
 
 **Textual Description of Classes and Structure:**
 
