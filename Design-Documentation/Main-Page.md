@@ -1,7 +1,7 @@
 ---
 title: Main Page
 ---
-{[Team1_Design_Doc.pdf](uploads/bc3774bfbcf30f59ea50566fb07dbcd6/Team1_Design_Doc.pdf)} (Full Planning-doc pdf)
+{[Team1_Design_Doc.pdf](uploads/bc3774bfbcf30f59ea50566fb07dbcd6/Team1_Design_Doc.pdf)} (Full Design Doc pdf)
 
 ## Table of Contents
 
@@ -120,10 +120,7 @@ Wrote the textual description of each class, conveying in plain English the idea
 <tr>
 <td>Summary</td>
 <td>Ettore</td>
-<td>
-
-Created and wrote the summary page.
-</td>
+<td>Created and wrote the summary page.</td>
 </tr>
 </table>
 
