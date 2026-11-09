@@ -1,5 +1,5 @@
 ---
-title: Design Documentation/Development Environment
+title: Development Environment
 ---
 Our game is a Java program that will run on Windows. Every team member will use the same tools and versions, listed below. Javadoc will be used to document our code, and JUnit will be used to test it. Our requirements originally said we would use Java Swing for the interface, but we have switched to JavaFX because it works with Scene Builder and has built-in support for sound. 
 
