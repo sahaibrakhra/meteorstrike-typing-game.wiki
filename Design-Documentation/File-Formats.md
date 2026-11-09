@@ -1,5 +1,5 @@
 ---
-title: Design Documentation/File Formats
+title: File Formats
 ---
 ## 5.1 Overview
 
@@ -80,9 +80,9 @@ Stores the player's difficulty and how far they have gotten in the game, and the
 <td>object</td>
 <td>
 
-The player's personal settings: 
+The player's personal settings:
 
-soundEnabled (boolean) and 
+soundEnabled (boolean) and
 
 musicEnabled (boolean
 </td>
@@ -101,11 +101,13 @@ musicEnabled (boolean
 
 "settings": {
 
-        "soundEnabled": true, 
+```
+    "soundEnabled": true, 
 
-        "musicEnabled": true
+    "musicEnabled": true
+```
 
-   }
+}
 
 }
 
@@ -162,11 +164,11 @@ Stores the top 10 scores for each level. It also keeps the default developer sco
 
 "1": \[\
 \
-       { "username": "turtle", "score": 1250 },\
+{ "username": "turtle", "score": 1250 },\
 \
-       {"username": "dev", "score": 1000 }\
+{"username": "dev", "score": 1000 }\
 \
-     \]
+\]
 
 },
 
@@ -174,11 +176,13 @@ Stores the top 10 scores for each level. It also keeps the default developer sco
 
 "1": \[
 
-            {"username": "dev", "score": 1000 }
+```
+        {"username": "dev", "score": 1000 }
 
-      \]
+  \]
+```
 
-   }
+}
 
 }
 
