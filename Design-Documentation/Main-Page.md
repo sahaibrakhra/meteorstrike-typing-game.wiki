@@ -14,7 +14,7 @@ title: Main Page
 
 # **Game Title: Meteor Strike**
 
-### **Planning Documentation**
+### **Design Documentation**
 
 <table>
 <tr>
