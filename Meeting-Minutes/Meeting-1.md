@@ -1,43 +1,106 @@
 ---
-title: Meeting 7
+title: Meeting 1
 ---
-Meeting Minutes 7 
+Meeting Minutes 1 
 
-November 4<sup>th</sup>  , 2026 | Middlesex College - 202 
+September 23<sup>rd</sup>, 2026 | Middlesex College 202 
 
 Sahaib | Lance | Mayar | Rayan | Ettore 
 
-Everyone joins the meeting at 2:30pm. 
+Everyone arrived by 2:35pm. 
 
 Topics 
 
-* Executing and refining plan for Design Documentation (2:35) 
+* Greetingse and reading documentation for project (2:37) 
 
 
-* Sahaib works on UML diagram (2:40-) 
+* Discussing the specifications and our approach (2:41) 
 
 
-* Discussing class structure with Ettore (3:05-) 
+* Rayan summarizes the documentation of the specifications 
 
 
-* Discussing class logic/relationships with Ettore (3:15-) 
+* All members discuss IDEs and requirements for the beginning of the project and the first deadline 
 
 
-* Ettore works on Summary and reviews Sahaib's work (2:40-) 
+* Discussing potential GANTT chart (2:48) 
 
 
-* Rayan works on File Formats and Developments Environment (2:40-) 
+* Administrative discussions about how the project will be organized and how the planning document will be made 
 
 
-* Lance works on wireframes (2:40-) 
+* Ideating about what the game will look like (2:52, 3:02) 
 
 
-* Mayar works on Main Page, Introduction and peer reviewing Lance (2:40-)  
+* Chasing game? 
 
 
-* Reviewing the implementation and integration of documentation components (3:15-) 
+* Racing game? 
 
 
-* Reviewing and refining logical inconsistencies to clarify (3:15-)  
+* Multiplayer?  
 
-Meeting ends at 3:30 pm
+
+* **Decided that we are doing a single player** 
+
+
+* Local multiplayer potentially? 
+
+
+* Musical rhythm game? 
+
+
+* Role-playing game? (3:12) 
+
+
+* Rock-climbing game? 
+
+
+* Discussing details about game modes and audio/visual component 
+
+
+* Discussing whether the game flow satisfies  
+
+
+* Falling Asteroid game? 
+
+
+* Power ups, general game flow, boss fight, additional features? 
+
+
+* Debating rock-climbing vs asteroid game (3:39) 
+
+
+* Toss-up between which one is more actionable, satisfactory, and thematically striking 
+
+
+* **Decided asteroid tentatively** **with sound effects, boss fight, time pressure and power ups for special features** (3:47)  
+
+
+* Recalling frameworks from lecture videos and discussing which ones will be optimal for our team and worth ethic 
+
+
+* **Decided to use the WATERFALL FRAMEWORK as a team (2:53)** 
+
+
+* Future Administration 
+
+
+* **Decided to have next meeting online to work on planning document prior to deadline (3:00)** 
+
+
+* Next steps for Planning Documentation (3:51) 
+
+
+* Discussing skeleton for the document consisting of all the sections and requirements 
+
+
+* Created document and started initializing preliminary details (3:57) 
+
+ 
+
+Meeting Ends at 4:00pm.  
+
+ 
+
+ 
