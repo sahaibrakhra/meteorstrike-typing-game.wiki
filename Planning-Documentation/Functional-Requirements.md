@@ -25,7 +25,7 @@ title: Functional Requirements
 
 | ID | Requirement | Spec Ref |
 |----|-------------|----------|
-| 16 | The game shall provide a graphical user interface built with Java Swing. | 3.1.2 |
+| 16 | The game shall provide a graphical user interface built with Java ~~Swing~~ FX. | 3.1.2 |
 | 17 | The game shall include at least seven screens: Main Menu, Tutorial, Login, Player, Gameplay, High Scores, and Parent/Teacher controls. | 3.1.2.1 |
 | 18 | The game shall let the user navigate between all screens by clicking a button with the mouse. | 3.1.2.2 |
 | 19 | The game shall let the user select options and fill in forms (e.g.login, account creation) using the mouse. | 3.1.2.2 |
