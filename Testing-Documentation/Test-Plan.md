@@ -329,7 +329,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 </td>
 <td>
 
-Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+Tester: Lance. Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
 </td>
 </tr>
 </table>
@@ -439,7 +439,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 </td>
 <td>
 
-Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+Tester: Lance. Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
 </td>
 </tr>
 </table>
@@ -552,7 +552,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 </td>
 <td>
 
-Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+Tester: Lance. Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
 </td>
 </tr>
 </table>
@@ -665,7 +665,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 </td>
 <td>
 
-Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+Tester: Lance. Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
 </td>
 </tr>
 </table>
@@ -781,7 +781,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 </td>
 <td>
 
-Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+Tester: Lance. Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
 </td>
 </tr>
 </table>
@@ -894,7 +894,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 </td>
 <td>
 
-Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+Tester: Lance. Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
 </td>
 </tr>
 </table>
@@ -1004,7 +1004,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 </td>
 <td>
 
-Not yet asserted: that paused time is left out of `Score` elapsed time. `restartResetsEverything` checks the asteroid list, score, planet and state; power-up charges and titan health are reset by `restart()` but not asserted.
+Tester: Lance. Not yet asserted: that paused time is left out of `Score` elapsed time. `restartResetsEverything` checks the asteroid list, score, planet and state; power-up charges and titan health are reset by `restart()` but not asserted.
 </td>
 </tr>
 </table>
@@ -1117,7 +1117,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 </td>
 <td>
 
-Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+Tester: Lance. Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
 </td>
 </tr>
 </table>
@@ -1227,7 +1227,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 </td>
 <td>
 
-Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+Tester: Lance. Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
 </td>
 </tr>
 </table>
@@ -1337,7 +1337,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 </td>
 <td>
 
-`changeUsername` is back-end only (no UI). It is included here because it connects three components. Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+Tester: Lance. `changeUsername` is back-end only (no UI). It is included here because it connects three components. Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
 </td>
 </tr>
 </table>
@@ -1447,7 +1447,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 </td>
 <td>
 
-Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+Tester: Lance. Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
 </td>
 </tr>
 </table>
@@ -1557,7 +1557,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 </td>
 <td>
 
-Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+Tester: Lance. Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
 </td>
 </tr>
 </table>
@@ -1667,7 +1667,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 </td>
 <td>
 
-Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+Tester: Lance. Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
 </td>
 </tr>
 </table>
@@ -1782,7 +1782,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 </td>
 <td>
 
-New in this version (play hours). Checked by `PlayWindowTest` (10 tests) and the play-hours tests in `AccountManagerTest`.
+Tester: Lance. New in this version (play hours). Checked by `PlayWindowTest` (10 tests) and the play-hours tests in `AccountManagerTest`.
 </td>
 </tr>
 </table>
@@ -1892,7 +1892,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 </td>
 <td>
 
-New in this version (size by word length and difficulty multipliers). Checked by `AsteroidScoringTest`, `ScoreTest` and `GameLoopTest`.
+Tester: Lance. New in this version (size by word length and difficulty multipliers). Checked by `AsteroidScoringTest`, `ScoreTest` and `GameLoopTest`.
 </td>
 </tr>
 </table>
@@ -2004,7 +2004,7 @@ Started with no `data/` folder. Window title 'METEOR STRIKE', 1728×972 (16:9, s
 
 **Remarks:**
 </td>
-<td>Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
 </tr>
 </table>
 
@@ -2102,7 +2102,7 @@ Checks that the Login screen sends the trimmed username and the password to `Acc
 
 **Remarks:**
 </td>
-<td>Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
 </tr>
 </table>
 
@@ -2200,7 +2200,7 @@ kid1 was created without the box, kid2 with 'Enable parental controls' and paren
 
 **Remarks:**
 </td>
-<td>Step 4 (KID1 and a:b) was run before the parent password existed (see VT-03 and VT-24); both were refused with 'That username is taken or not allowed.'. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. Step 4 (KID1 and a:b) was run before the parent password existed (see VT-03 and VT-24); both were refused with 'That username is taken or not allowed.'. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
 </tr>
 </table>
 
@@ -2298,7 +2298,7 @@ Checks the connection Main key handler → `GameScreen.onKey` → `GameLoop.hand
 
 **Remarks:**
 </td>
-<td>Glow, letter colours and the input-strip shake are drawn on a canvas, so the driver could not read them; check them by eye on Windows. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. Glow, letter colours and the input-strip shake are drawn on a canvas, so the driver could not read them; check them by eye on Windows. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
 </tr>
 </table>
 
@@ -2402,7 +2402,7 @@ Level 1 cleared (titan included): 'Game successfully saved' with NEXT LEVEL and 
 
 **Remarks:**
 </td>
-<td>Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
 </tr>
 </table>
 
@@ -2505,7 +2505,7 @@ With 10 scores on level 1 (p01–p10, 100–1000), kid2's 240 went in at 9th pla
 </td>
 <td>
 
-The 2 · MARS tab was not opened in this run. Setup: `highscores.json` was filled with 10 example scores (test data). Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. The 2 · MARS tab was not opened in this run. Setup: `highscores.json` was filled with 10 example scores (test data). Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
 </td>
 </tr>
 </table>
@@ -2610,7 +2610,7 @@ Table columns: Username, Progress, Score, Time limit, Play hours; kid1, kid2 and
 
 **Remarks:**
 </td>
-<td>Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
 </tr>
 </table>
 
@@ -2714,7 +2714,7 @@ NORMAL saved `"difficulty": "MEDIUM"` in `progress.json`. HARDCORE started 'LEVE
 
 **Remarks:**
 </td>
-<td>Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
 </tr>
 </table>
 
@@ -2814,7 +2814,7 @@ Checks that starting a level asks `isOverPlayTimeLimit()` and `isOutsidePlayWind
 </td>
 <td>
 
-Setup: kid3's `playTimeUsedSeconds` was set to 60 in `credentials.json` (test data), because game time runs slower than real time on the virtual display. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. Setup: kid3's `playTimeUsedSeconds` was set to 60 in `credentials.json` (test data), because game time runs slower than real time on the virtual display. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
 </td>
 </tr>
 </table>
@@ -2939,7 +2939,7 @@ Manual (rule also checked by `AccountManagerTest.passwordRulesEnforced`)
 </td>
 <td>
 
-The valid password used was `typ!ng#1`. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. The valid password used was `typ!ng#1`. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
 </td>
 </tr>
 </table>
@@ -3041,7 +3041,7 @@ Manual (`AccountManagerTest.loginWrongPasswordFails`, `loginMissingAccountFails`
 
 **Remarks:**
 </td>
-<td>Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
 </tr>
 </table>
 
@@ -3145,7 +3145,7 @@ Manual (`AccountManagerTest.createDuplicateUsernameFails`, `JsonDataRepositoryTe
 
 **Remarks:**
 </td>
-<td>Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
 </tr>
 </table>
 
@@ -3248,7 +3248,7 @@ Manual (`GameLoopTest.firstLetterLocksTarget`, `typingWordDestroysAsteroid`, `up
 </td>
 <td>
 
-Upper-case typing and repeats within 20 words were not tried here (covered by `GameLoopTest` and `WordBankTest`). Visual effects are drawn on a canvas and were not read by the driver. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. Upper-case typing and repeats within 20 words were not tried here (covered by `GameLoopTest` and `WordBankTest`). Visual effects are drawn on a canvas and were not read by the driver. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
 </td>
 </tr>
 </table>
@@ -3349,7 +3349,7 @@ Manual (`ScoreTest.destroyingAsteroidsAwardsPoints`, `incorrectKeystrokeDeductsP
 </td>
 <td>
 
-Step 5 was not measured one asteroid at a time; level 5 on Normal reached the titan with exactly 3000 points for 30 asteroids (100 each), which fits big asteroids. Medium and big points are covered by `ScoreTest` and `AsteroidScoringTest`. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. Step 5 was not measured one asteroid at a time; level 5 on Normal reached the titan with exactly 3000 points for 30 asteroids (100 each), which fits big asteroids. Medium and big points are covered by `ScoreTest` and `AsteroidScoringTest`. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
 </td>
 </tr>
 </table>
@@ -3448,7 +3448,7 @@ Manual (`PlanetTest`, `GameLoopTest.gameOverWhenShieldGone`)
 
 **Remarks:**
 </td>
-<td>Run on level 2 because level 1 was already cleared, so the dialog said 0/15. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. Run on level 2 because level 1 was already cleared, so the dialog said 0/15. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
 </tr>
 </table>
 
@@ -3546,7 +3546,7 @@ Manual (`GameLoopTest.levelClearedAfterRequiredAsteroids`, `LevelSaverTest.clear
 
 **Remarks:**
 </td>
-<td>Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
 </tr>
 </table>
 
@@ -3641,7 +3641,7 @@ Manual (`GameLoopTest.levelClearedAfterRequiredAsteroids`, `LevelSaverTest.clear
 
 **Remarks:**
 </td>
-<td>Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
 </tr>
 </table>
 
@@ -3741,7 +3741,7 @@ Manual (`LevelTest.difficultyMultipliersAreCorrect`, `GameLoopTest.speedUsesDiff
 </td>
 <td>
 
-Asteroid counts in the first seconds and the speed-up were not measured: on the virtual display game time runs slower than real time, so timings mean little. Covered by `GameLoopTest` and `LevelTest`; check steps 1 and 3 by eye on Windows. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. Asteroid counts in the first seconds and the speed-up were not measured: on the virtual display game time runs slower than real time, so timings mean little. Covered by `GameLoopTest` and `LevelTest`; check steps 1 and 3 by eye on Windows. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
 </td>
 </tr>
 </table>
@@ -3848,7 +3848,7 @@ Typing coloured asteroids added charges (for example '\[1\] SLOW TIME x1', '\[2\
 </td>
 <td>
 
-Step 2 (the maximum of 3) was not reached because power-up asteroids are random; covered by `PowerUpInventoryTest`. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. Step 2 (the maximum of 3) was not reached because power-up asteroids are random; covered by `PowerUpInventoryTest`. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
 </td>
 </tr>
 </table>
@@ -3949,7 +3949,7 @@ Manual (`GameLoopTest.slowTimeSlowsAsteroids`, `slowTimeWearsOff`, `megaBlastCle
 </td>
 <td>
 
-When Slow Time was pressed there were no asteroids on screen, so the slow-down was not measured, and the Grapeshot blast on nearby asteroids was not observed. Both are covered by `GameLoopTest`. Repeat steps 1 and 3 on Windows. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. When Slow Time was pressed there were no asteroids on screen, so the slow-down was not measured, and the Grapeshot blast on nearby asteroids was not observed. Both are covered by `GameLoopTest`. Repeat steps 1 and 3 on Windows. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
 </td>
 </tr>
 </table>
@@ -4050,7 +4050,7 @@ Manual (`BossTest`, `GameLoopTest` boss tests)
 </td>
 <td>
 
-Step 3 could not be seen on its own: with no typing, asteroids emptied the shield (5 → 0) in under 15 s, before the titan's first attack. The 10 s attack is covered by `GameLoopTest`. A player who stops typing in a titan fight loses very fast; check if that is intended. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. Step 3 could not be seen on its own: with no typing, asteroids emptied the shield (5 → 0) in under 15 s, before the titan's first attack. The 10 s attack is covered by `GameLoopTest`. A player who stops typing in a titan fight loses very fast; check if that is intended. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
 </td>
 </tr>
 </table>
@@ -4152,7 +4152,7 @@ Manual (`GameLoopTest.pauseStopsTheLoop`, `zeroKeyTogglesPause`, `restartResetsE
 
 **Remarks:**
 </td>
-<td>Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
 </tr>
 </table>
 
@@ -4253,7 +4253,7 @@ Manual (`GameLoopTest.tutorialUsesTutorialWord`, `tutorialPlanetTakesNoDamage`, 
 
 **Remarks:**
 </td>
-<td>Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
 </tr>
 </table>
 
@@ -4354,7 +4354,7 @@ Every level end showed 'Game successfully saved'. The same `data/` folder was us
 
 **Remarks:**
 </td>
-<td>The window was closed by ending the process, not with the X button: the virtual display has no window manager. Test the X button on Windows (ST-05). Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. The window was closed by ending the process, not with the X button: the virtual display has no window manager. Test the X button on Windows (ST-05). Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
 </tr>
 </table>
 
@@ -4454,7 +4454,7 @@ Manual (`HighScoreBoardTest.keepsOnlyTopTen`, `LevelSaverTest.onlyPersonalBestsG
 </td>
 <td>
 
-Step 1 (a lower second score is not added) was not repeated in the GUI; covered by `HighScoreBoardTest` and `LevelSaverTest`. Setup: `highscores.json` was filled with 10 example scores (test data). Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. Step 1 (a lower second score is not added) was not repeated in the GUI; covered by `HighScoreBoardTest` and `LevelSaverTest`. Setup: `highscores.json` was filled with 10 example scores (test data). Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
 </td>
 </tr>
 </table>
@@ -4553,7 +4553,7 @@ Manual (`StatisticsTest`, `LevelSaverTest.statisticsAreUpdated`)
 
 **Remarks:**
 </td>
-<td>'Total points' means different things on the two tabs. SESSION adds every score of this login, tutorial included (190 + 248 = 438). LIFETIME adds only the best score of each level (248). So SESSION can be higher than LIFETIME, which looks wrong to a player. Words typed also counts tutorial words on SESSION but not on LIFETIME. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. 'Total points' means different things on the two tabs. SESSION adds every score of this login, tutorial included (190 + 248 = 438). LIFETIME adds only the best score of each level (248). So SESSION can be higher than LIFETIME, which looks wrong to a player. Words typed also counts tutorial words on SESSION but not on LIFETIME. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
 </tr>
 </table>
 
@@ -4659,7 +4659,7 @@ On a folder with no parent password: 'No parent password yet. Choose one to set 
 </td>
 <td>
 
-In this run the password was set through the create-account popup (IT-18), so the 'Use 4 or more characters.' and 'Passwords don't match.' messages of steps 1–2 were not shown on this build. By design (`AccountManager.login`) the parent password also logs into any player account; check that this is in the requirements. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. In this run the password was set through the create-account popup (IT-18), so the 'Use 4 or more characters.' and 'Passwords don't match.' messages of steps 1–2 were not shown on this build. By design (`AccountManager.login`) the parent password also logs into any player account; check that this is in the requirements. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
 </td>
 </tr>
 </table>
@@ -4764,7 +4764,7 @@ kid1, kid2 and kid3 were listed. 'STATS · KID2' showed lifetime stats, current 
 
 **Remarks:**
 </td>
-<td>Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
 </tr>
 </table>
 
@@ -4867,7 +4867,7 @@ Manual (`CredentialsTest.dailyPlayTimeStartsOverNextDay`, `weeklyPlayTimeLastsSe
 </td>
 <td>
 
-Setup: kid3's time used was set to 60 s in `credentials.json` (test data). Step 5 (changing the PC date) was not run; the daily and weekly reset is covered by `CredentialsTest`. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. Setup: kid3's time used was set to 60 s in `credentials.json` (test data). Step 5 (changing the PC date) was not run; the daily and weekly reset is covered by `CredentialsTest`. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
 </td>
 </tr>
 </table>
@@ -4966,7 +4966,7 @@ The Sound ON/OFF choice is saved and loaded again correctly (IT-17, IT-23). The 
 
 **Remarks:**
 </td>
-<td>Add sound effects, or remove the sound setting and requirement. The test machine has no audio device; this result comes from the code as well as the run. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. Add sound effects, or remove the sound setting and requirement. The test machine has no audio device; this result comes from the code as well as the run. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
 </tr>
 </table>
 
@@ -5066,7 +5066,7 @@ Without touching the mouse:<br>1. On the main menu press Enter (LOG IN is focuse
 </td>
 <td>
 
-F11 could not be confirmed: the virtual display has no window manager, and the window size did not change (`Main` does call `setFullScreen`). Planet keys 1–5 on SELECT LEVEL and the focus glow were not tried. Do these on Windows. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. F11 could not be confirmed: the virtual display has no window manager, and the window size did not change (`Main` does call `setFullScreen`). Planet keys 1–5 on SELECT LEVEL and the focus glow were not tried. Do these on Windows. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
 </td>
 </tr>
 </table>
@@ -5168,7 +5168,7 @@ Manual (`JsonDataRepositoryTest.corruptAccountFileReturnsNull`, `corruptHighScor
 
 **Remarks:**
 </td>
-<td>The player is not told that a file was damaged; their data is reset without warning. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. The player is not told that a file was damaged; their data is reset without warning. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
 </tr>
 </table>
 
@@ -5272,7 +5272,7 @@ All 10 names (`a/b`, `a\b`, `a:b`, `a*b`, `a?b`, `a"b`, `a<b`, `a>b`, `a|b`, `..
 
 **Remarks:**
 </td>
-<td>Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
 </tr>
 </table>
 
@@ -5370,7 +5370,7 @@ Partly: `CreditsTest` (6 tests) checks the credit text; the screen itself is man
 
 **Remarks:**
 </td>
-<td>The Exit dialog was closed with Esc rather than NO. The player screen footer says 'Group 1 · Fall 2026' while the main menu says 'Team 1'; the team may want one wording. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. The Exit dialog was closed with Esc rather than NO. The player screen footer says 'Group 1 · Fall 2026' while the main menu says 'Team 1'; the team may want one wording. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
 </tr>
 </table>
 
@@ -5471,7 +5471,7 @@ Partly: `PlayWindowTest` (IT-14); the screens are manual.
 
 **Remarks:**
 </td>
-<td>The test machine's clock read about 3:50 AM during the run, so 4 PM–8 PM was outside the window and 8 PM–7 AM inside it. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. The test machine's clock read about 3:50 AM during the run, so 4 PM–8 PM was outside the window and 8 PM–7 AM inside it. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
 </tr>
 </table>
 
@@ -5571,7 +5571,7 @@ Partly: `AsteroidScoringTest.sizeComesFromWordLength`, `gameLoopUsesDifficultyAn
 </td>
 <td>
 
-Medium and big sizes were checked from the score totals, not word by word, and How to Play step 3 was not read in this run. Covered by `AsteroidScoringTest`. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. Medium and big sizes were checked from the score totals, not word by word, and How to Play step 3 was not read in this run. Covered by `AsteroidScoringTest`. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
 </td>
 </tr>
 </table>
@@ -6096,7 +6096,7 @@ More than 8 separate runs of the game used the same `data/` folder. Accounts, pr
 
 **Remarks:**
 </td>
-<td>The X button was not tested (no window manager on the virtual display). Run steps 1–4 on Windows. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. The X button was not tested (no window manager on the virtual display). Run steps 1–4 on Windows. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
 </tr>
 </table>
 
@@ -6191,7 +6191,7 @@ More than 8 separate runs of the game used the same `data/` folder. Accounts, pr
 
 **Remarks:**
 </td>
-<td>EXIT WITHOUT SAVING (step 3), NO and YES on the main-menu dialog, and checking the setting after SAVE & EXIT were not run. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. EXIT WITHOUT SAVING (step 3), NO and YES on the main-menu dialog, and checking the setting after SAVE & EXIT were not run. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
 </tr>
 </table>
 
@@ -6295,7 +6295,7 @@ Ubuntu 24.04 with OpenJDK 25.0.5: `./mvnw clean test` gave 274 tests, 0 failures
 
 **Remarks:**
 </td>
-<td>macOS has not been run.</td>
+<td>Tester: Lance. macOS has not been run.</td>
 </tr>
 </table>
 
@@ -6889,7 +6889,7 @@ Parent password `teach`, with kid1, kid2 and kid3 all shown to the parent. kid3'
 
 **Remarks:**
 </td>
-<td>Run with 3 accounts across several game runs, not with s1–s3 on one Windows PC. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. Run with 3 accounts across several game runs, not with s1–s3 on one Windows PC. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
 </tr>
 </table>
 
@@ -7088,7 +7088,7 @@ Checks that a developer or marker can open the project in IntelliJ on Windows an
 
 **Remarks:**
 </td>
-<td>The assignment requires a full README (description, libraries with versions, Windows build and run steps, user guide, account details, parental controls). Write it, then run this test on a clean Windows PC.</td>
+<td>Tester: Lance. The assignment requires a full README (description, libraries with versions, Windows build and run steps, user guide, account details, parental controls). Write it, then run this test on a clean Windows PC.</td>
 </tr>
 </table>
 
