@@ -1,11 +1,17 @@
 # **Overview:**
 
-This document is for Team 1’s group project – **Meteor Strike**, a typing game aimed at kids who want to improve their typing speed. Typing practice can feel repetitive, especially for kids, so Meteor Strike solves this by turning practice into a game that rewards improvement in speed and accuracy.
+This document covers Team 1’s group project, **Meteor Strike**, a typing game aimed at kids who want to improve their typing speed. Typing practice can feel repetitive, especially for kids, so Meteor Strike turns practice into a game that rewards improvements in speed and accuracy.
 
 This document serves as the continuation and conclusion of the documentation aspect of the project focusing on the implementation and corresponding testing; the following topics are included:
 
-* Actors: This section lists the people and external systems that interact with Meteor Strike, each actor includes following attributes: description, aliases, inherits, actor type, active/passive and note(optional).
-* Functional Requirements: This section describes what the game must do in more detail, using use cases and activity diagrams.
-* Use Case Diagram: This section shows all of the actors and use cases in one overview diagram.
-* Non-Functional Requirements: This section expands on planning documentation stage’s NFRs, with a table covering each one, containing attributes of: NFR ID, quality attribute, requirement, verification method and priority.
-* Summary: This section wraps up the document and defines the terms and acronyms used.
+* **Main Page & Contributor Breakdown:** Document navigation, structure, and a summary of team member contributions for the testing milestone.
+* **Introduction & References:** Context for the testing strategy and links to foundational project specifications, planning, requirements, and design artifacts.
+* **Test Plan:** A structured strategy combining white-box (structural) and black-box (functional) testing across **Unit Testing**, **Integration Testing**, **Validation Testing**, and **System Testing** (including cross-platform checks on Windows).
+* **Summary & Glossary:** A wrap-up of testing readiness and a plain-language table of terms, notations, and acronyms for non-technical stakeholders.
+
+### References
+
+* **Project Specification:** Team 1’s initial project brief and scope definition for **Meteor Strike**, outlining target users (kids learning/improving typing), core gameplay mechanics, and speed/accuracy goals.
+* **Project Planning Documentation:** Team schedules, milestone plans, task breakdowns, and GitLab repository/wiki organization notes.
+* **Requirements Documentation:** Functional and non-functional requirements defining expected gameplay behavior, scoring/accuracy calculations, usability for kids, and reliability standards.
+* **Design & Architecture Documentation:** System design models, class/component structure, control and data flow diagrams, and UI/gameplay specifications used to guide implementation and integration testing.
