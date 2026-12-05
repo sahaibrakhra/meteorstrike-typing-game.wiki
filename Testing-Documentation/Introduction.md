@@ -11,7 +11,7 @@ This document serves as the continuation and conclusion of the documentation asp
 
 ### References
 
-* **Project Specification:** Team 1’s initial project brief and scope definition for **Meteor Strike**, outlining target users (kids learning/improving typing), core gameplay mechanics, and speed/accuracy goals.
-* **Project Planning Documentation:** Team schedules, milestone plans, task breakdowns, and GitLab repository/wiki organization notes.
+* [**Project Specification**](https://westernu.brightspace.com/d2l/le/lessons/201453/topics/3932882)**:** Team 1’s initial project brief and scope definition for **Meteor Strike**, outlining target users (kids learning/improving typing), core gameplay mechanics, and speed/accuracy goals.
+* [**Planning Documentation**](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Planning-Documentation/Main-Page?redirected_from=Planning-Documentation)**:** Team schedules, milestone plans, task breakdowns, and GitLab repository/wiki organization notes.
 * **Requirements Documentation:** Functional and non-functional requirements defining expected gameplay behavior, scoring/accuracy calculations, usability for kids, and reliability standards.
 * **Design & Architecture Documentation:** System design models, class/component structure, control and data flow diagrams, and UI/gameplay specifications used to guide implementation and integration testing.
