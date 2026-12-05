@@ -27,7 +27,7 @@
 |-------------|--------------|---------------------|
 | Main Page | Rayan | Created the title, table of contents, and contributions table. |
 | Introduction | Sahaib | Wrote the overview of the testing documentation and the list of references. |
-| Test Plan | Rayan, Lance, Sahaib | Lance wrote the test cases and ran the unit, integration, validation, and system tests on Linux. Rayan ran the tests on Windows, updated the test counts, and recorded the results. Sahaib helped write the Test Plan. |
+| Test Plan | Lance, Rayan | Lance wrote the test cases and ran the unit, integration, validation, and system tests on Linux. Rayan ran the tests on Windows, updated the test counts, and recorded the results. Sahaib helped write the Test Plan. |
 | Summary | Mayar | Wrote the summary and the table of terms and acronyms. |
 | Video Demo | Ettore, Mayar | Created the demo video showing each functional requirement. |
 | Peer Review 1 | Lance, Sahaib, Rayan | Reviewed the documentation and suggested fixes before submission. |
