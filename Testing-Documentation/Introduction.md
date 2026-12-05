@@ -6,12 +6,11 @@ This document serves as the continuation and conclusion of the documentation asp
 
 * **Main Page & Contributor Breakdown:** Document navigation, structure, and a summary of team member contributions for the testing milestone.
 * **Introduction & References:** Context for the testing strategy and links to foundational project specifications, planning, requirements, and design artifacts.
-* **Test Plan:** A structured strategy combining white-box (structural) and black-box (functional) testing across **Unit Testing**, **Integration Testing**, **Validation Testing**, and **System Testing** (including cross-platform checks on Windows).
+* **Test Plan:** A structured strategy combining white-box (structural) and black-box (functional) testing across **Unit Testing**, **Integration Testing**, **Validation Testing**, and **System Testing**.
 * **Summary & Glossary:** A wrap-up of testing readiness and a plain-language table of terms, notations, and acronyms for non-technical stakeholders.
 
 ### References
 
 * [**Project Specification**](https://westernu.brightspace.com/d2l/le/lessons/201453/topics/3932882)**:** Team 1’s initial project brief and scope definition for **Meteor Strike**, outlining target users (kids learning/improving typing), core gameplay mechanics, and speed/accuracy goals.
 * [**Planning Documentation**](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Planning-Documentation/Main-Page?redirected_from=Planning-Documentation)**:** Team schedules, milestone plans, task breakdowns, and GitLab repository/wiki organization notes.
-* **Requirements Documentation:** Functional and non-functional requirements defining expected gameplay behavior, scoring/accuracy calculations, usability for kids, and reliability standards.
-* **Design & Architecture Documentation:** System design models, class/component structure, control and data flow diagrams, and UI/gameplay specifications used to guide implementation and integration testing.
+* [**Requirements Documentation**](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Requirements-Documentation/Main-Page)**:** Functional and non-functional requirements defining expected gameplay behaviour, scoring/accuracy calculations, usability for kids, and reliability standards.
