@@ -5,8 +5,7 @@ This document covers Team 1’s group project, **Meteor Strike**, a typing game 
 This document serves as the continuation and conclusion of the documentation aspect of the project focusing on the implementation and corresponding testing; the following topics are included:
 
 * **Main Page:** Conveys the general structure of the testing documentation through a table of contents and gives the list of tasks completed by each group member
-* **Introduction & References:** Context for the testing strategy and links to foundational project specifications, planning, requirements, and design artifacts.
-* **Test Plan:** A structured strategy combining white-box (structural) and black-box (functional) testing across **Unit Testing**, **Integration Testing**, **Validation Testing**, and **System Testing**.
+* **Test Plan:** A structured strategy combining white-box (structural) and black-box (functional) testing across **Unit Testing**, **Integration Testing**, **Validation Testing**, and **System Testing** to show the quality and reliability of Meteor Strike and how it meets the requirements and objectives laid out throughout the documentation phases.
 * **Summary:** A wrap-up of testing readiness and a plain-language table of terms, notations, and acronyms for non-technical stakeholders.
 
 ### References
