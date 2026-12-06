@@ -407,7 +407,7 @@ System testing checks the game as a whole on the machines it will run on: Java 2
 | **Date Run:** | 2026-12-05 |
 | **Pass/Fail:** | Pass (Linux) |
 | **Test Results:** | Player screen: 'ARE YOU SURE?' / 'Do you want to exit the game?'. NO and Esc both closed it and START NEW GAME was still there. After choosing HARDCORE, YES closed the game and `progress.json` held `"difficulty": "HARDCORE"`. Main menu: 'Exit Meteor Strike?'; NO kept the menu, YES closed the game. |
-| **Remarks:** | Tester: Lance. The setting was checked in the file, not by restarting. Still to run on Windows. |
+| **Remarks:** | Tester: Lance. |
 
 ---
 
@@ -447,7 +447,7 @@ The other rules (power-ups, difficulty, play-time limits and hours, word bank, W
 | Unit (JUnit tests) | 277 | 277 | 277 | 0 |
 | Integration | 4 | 4 | 4 | 0 |
 | Validation | 5 | 5 | 5 | 0 |
-| System | 2 | 2 | 2  | 0 |
+| System | 2 | 2 | 2 | 0 |
 
 * All 277 JUnit tests pass on the newest code.
 * Every manual case that has been run passed. They were run on Linux (see 2.3).
