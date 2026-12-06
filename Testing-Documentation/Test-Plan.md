@@ -447,7 +447,7 @@ The other rules (power-ups, difficulty, play-time limits and hours, word bank, W
 | Unit (JUnit tests) | 277 | 277 | 277 | 0 |
 | Integration | 4 | 4 | 4 | 0 |
 | Validation | 5 | 5 | 5 | 0 |
-| System | 2 | 1 | 1 (Linux) | 1 (ST-01, needs Windows) |
+| System | 2 | 2 | 2  | 0 |
 
 * All 277 JUnit tests pass on the newest code.
 * Every manual case that has been run passed. They were run on Linux (see 2.3).
