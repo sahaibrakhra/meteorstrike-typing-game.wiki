@@ -284,7 +284,7 @@ We test the whole game on real machines. The focus is Windows.
 | **Date Run:** | 2026-12-05 |
 | **Pass/Fail:** | Pass |
 | **Test Results:** | Every step worked |
-| **Remarks:** | Passed on 2026-12-05. |
+| **Remarks:** | Tester: Lance. Passed on 2026-12-05. |
 
 ### ST-02
 
@@ -300,7 +300,7 @@ We test the whole game on real machines. The focus is Windows.
 | **Date Run:** | 2026-12-05 |
 | **Pass/Fail:** | Pass |
 | **Test Results:** | Every step worked. The setting was saved. |
-| **Remarks:** | Tester: Lance. Run on Linux. |
+| **Remarks:** | Tester: Lance. |
 
 ---
 
