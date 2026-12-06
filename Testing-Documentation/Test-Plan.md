@@ -391,7 +391,7 @@ System testing checks the game as a whole on the machines it will run on: Java 2
 | **Date Run:** | 2026-12-05 |
 | **Pass/Fail:** | Pass |
 | **Test Results:** | Tests passed successfully |
-| **Remarks:** | Tester: Rayan |
+| **Remarks:** | Tester: Lance |
 
 #### ST-02
 
