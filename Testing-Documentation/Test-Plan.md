@@ -3,7 +3,7 @@
 This page is Group 1's test plan for **Meteor Strike**, our JavaFX typing game where you protect a planet by typing the words on falling asteroids. It says what we test, how, and why we think that is enough.
 
 | Section | What it covers | Technique | How it runs |
-|---|---|---|---|
+|---------|----------------|-----------|-------------|
 | [3. Unit Testing](#3-unit-testing) | Each back-end class in `meteorstrike.logic` on its own, plus `Credits` | White box, plus black-box partitions | 277 JUnit 5 tests |
 | [4. Integration Testing](#4-integration-testing) | Units joined bottom-up, up to the JavaFX screens | Mostly white box | 3 JUnit + 1 manual |
 | [5. Validation Testing](#5-validation-testing) | The main requirements, checked in the finished game | Black box | Manual, backed by JUnit |
@@ -35,7 +35,7 @@ The final game: the JavaFX front end (`Main`, `Screens`, `GameScreen`, `GameData
 This code has unit tests only, because no screen reaches it:
 
 | Code | Why it has no GUI test |
-|---|---|
+|------|------------------------|
 | `AccountManager.changeUsername(...)` | Players can change their password (VT-04), but not their username. |
 | `Progress.Settings.musicEnabled` | Saved, but there is no music. |
 | `Progress.Settings.soundEnabled` | The Sound toggle is saved, but the game has no sound effects (sound is not one of our requirements). |
@@ -71,7 +71,7 @@ Each case's **Test Category** says which one it uses.
 ### 2.3 Environment and test data
 
 | Item | Value |
-|---|---|
+|------|-------|
 | Build | Java 25, Maven wrapper (`mvnw` / `mvnw.cmd`) |
 | Libraries | JavaFX 25, Gson 2.13.2 |
 | Tests | JUnit Jupiter 5.13.4, Surefire 3.5.2 |
@@ -130,7 +130,7 @@ To run with coverage in IntelliJ, right-click `src/test/java` and choose **Run '
 ### Test classes
 
 | Test class | Class under test | Tests | What is covered (main white-box / boundary cases) |
-|---|---|---|---|
+|------------|------------------|-------|---------------------------------------------------|
 | `AsteroidTest` | `Asteroid` | 4 | Falling, typing progress, redirect reaching its target, empty word rejected |
 | `AsteroidScoringTest` | `AsteroidSize`, `Difficulty`, `Score`, `GameLoop` | 4 | Size from word length (5/6 and 8/9 boundaries), point multipliers 0.75/1.0/1.5, rounding, the loop uses both |
 | `PlanetTest` | `Planet` | 15 | Full shield at start, damage, shield 1 → 0 boundary, clamping at 0, setters, invalid max/shield/damage |
@@ -152,12 +152,12 @@ To run with coverage in IntelliJ, right-click `src/test/java` and choose **Run '
 | `AccountManagerTest` | `AccountManager` | 34 | Create and login, password rules, duplicates, parental password override and rules, parent-only actions, parent manages every account, statistics reset clears best scores, play-time limits, changing your own password (with the parent password when needed), change username (back-end only) |
 | `LevelSaverTest` | `LevelSaver` | 11 | Unlock on clear, no unlock on loss, replay, max level, statistics, high-score rule (best on the table), score shows after a reset, tutorial, preconditions |
 | `CreditsTest` | `Credits` (UI package, no JavaFX) | 6 | Team line, term, course line, all five developers by full name, "A, B and C" joining |
-| **Total** | | **277** | |
+| **Total** |  | **277** |  |
 
 ### Latest run
 
 | Date run | Environment | Result |
-|---|---|---|
+|----------|-------------|--------|
 | 2026-12-04 | `mvnw clean test`, Linux, OpenJDK 25.0.5 | 274 of 274 passed |
 | 2026-12-05 | Newest code (adds Change Password): `mvnw clean test`, Linux, OpenJDK 25.0.5 | **277 of 277 passed**, BUILD SUCCESS, no `data/` folder left behind |
 
@@ -203,9 +203,9 @@ Because everything below has already passed, a bug found in a manual UI test is 
 #### IT-01
 
 | **Test Case Name:** | **IT-01: Typing input → GameLoop → Asteroid → Score** |
-|---|---|
+|---------------------|-------------------------------------------------------|
 | **Test Case Description:** | Checks that a key passed to `GameLoop.handleKey` locks onto the right `Asteroid`, advances its typed count and destroys it when the word is finished, and that `Score` records the points and keystrokes. |
-| **Test Steps:** | 1. Driver builds `GameLoop(Level 1, NORMAL, WordBank(test_words), Planet, 800, 500, Random(42))`.<br>2. `tick()` until an asteroid spawns.<br>3. Type its first letter and check that `getTarget()` is that asteroid.<br>4. Type the rest of the word.<br>5. Type the same word in upper case on a new asteroid. |
+| **Test Steps:** | 1\. Driver builds `GameLoop(Level 1, NORMAL, WordBank(test_words), Planet, 800, 500, Random(42))`.<br>2. `tick()` until an asteroid spawns.<br>3. Type its first letter and check that `getTarget()` is that asteroid.<br>4. Type the rest of the word.<br>5. Type the same word in upper case on a new asteroid. |
 | **Pre-Requisites:** | Unit tests for `Asteroid`, `Score`, `Level` and `WordBank` pass. |
 | **Expected Results:** | The target is locked on the first letter. The asteroid is removed when the word is finished, `Score.getAsteroidsDestroyed()` = 1 and the score goes up by that asteroid's points. Upper-case letters count as correct. |
 | **Test Category:** | Integration test (white box) |
@@ -218,12 +218,12 @@ Because everything below has already passed, a bug found in a manual UI test is 
 
 #### IT-02
 
-| **Test Case Name:** | **IT-02: GameLoop ↔ Boss (a titan on every level)** |
-|---|---|
+| **Test Case Name:** | **IT-02: GameLoop :left_right_arrow: Boss (a titan on every level)** |
+|---------------------|----------------------------------------------------------------------|
 | **Test Case Description:** | Checks the titan fight that ends every level from 1 to 5. Reaching the level's asteroid goal starts the fight instead of clearing the level. Typed asteroids fly at the `Boss` and take 1 HP per letter. The titan attacks the `Planet` every 10 s for 1 bar. Slow Time and Mega Blast leave asteroids that are already flying at the titan alone. Defeating the titan clears the level. |
-| **Test Steps:** | 1. Build each level 0–5 and check whether it has a titan.<br>2. Build level-5 loops on NORMAL, MEDIUM and HARDCORE and read the titan's health.<br>3. Destroy the goal number of asteroids and tick.<br>4. Type an asteroid and tick until it reaches the titan.<br>5. Tick 10 s without typing.<br>6. In the fight, use Slow Time, Grapeshot and Mega Blast.<br>7. Bring the titan to 0 HP. Also play a whole level 1 to the end. |
+| **Test Steps:** | 1\. Build each level 0–5 and check whether it has a titan.<br>2. Build level-5 loops on NORMAL, MEDIUM and HARDCORE and read the titan's health.<br>3. Destroy the goal number of asteroids and tick.<br>4. Type an asteroid and tick until it reaches the titan.<br>5. Tick 10 s without typing.<br>6. In the fight, use Slow Time, Grapeshot and Mega Blast.<br>7. Bring the titan to 0 HP. Also play a whole level 1 to the end. |
 | **Pre-Requisites:** | `BossTest` and IT-01 pass. |
-| **Expected Results:** | 1: levels 1–5 have a titan, the tutorial does not. 2: health = `Boss.getStartingHealthFor(5, difficulty)` and Hardcore > Easy. 3: `isBossFightActive()` is true and the state is still `PLAYING`; at least 3 asteroids are kept on screen. 4: titan HP drops by the word's length. 5: the shield drops by 1 just after 10 s. 6: thrown asteroids keep full speed and are not destroyed by Mega Blast; Grapeshot sends nearby asteroids at the titan. 7: `LEVEL_CLEARED`, `isBossDefeated()` is true; on level 1 the fight starts at exactly 10 destroyed asteroids. |
+| **Expected Results:** | 1: levels 1–5 have a titan, the tutorial does not. 2: health = `Boss.getStartingHealthFor(5, difficulty)` and Hardcore \> Easy. 3: `isBossFightActive()` is true and the state is still `PLAYING`; at least 3 asteroids are kept on screen. 4: titan HP drops by the word's length. 5: the shield drops by 1 just after 10 s. 6: thrown asteroids keep full speed and are not destroyed by Mega Blast; Grapeshot sends nearby asteroids at the titan. 7: `LEVEL_CLEARED`, `isBossDefeated()` is true; on level 1 the fight starts at exactly 10 destroyed asteroids. |
 | **Test Category:** | Integration test (white box) |
 | **Requirement:** | FR 14, FR 119 (titan after the goal), FR 120, FR 123 (titan attacks), FR 124 (defeat clears the level) |
 | **Automation:** | Automated: `GameLoopTest.everyLevelHasATitanExceptTutorial`, `bossHealthByDifficulty`, `thresholdStartsBossFight`, `typedAsteroidDamagesBoss`, `bossAttacksPlanet`, `bossFightKeepsAsteroidsOnScreen`, `slowTimeWorksOnBossLevelBeforeFight`, `slowTimeWorksDuringBossFight`, `slowTimeSparesAsteroidsFlyingAtBoss`, `megaBlastSparesAsteroidsFlyingAtBoss`, `grapeshotRedirectsNearbyAsteroidsInBossFight`, `beatingBossClearsLevel`, `levelClearedAfterRequiredAsteroidsAndTitan`; `BossTest` (18 tests: titan names, WPM targets, health, attack timer) |
@@ -235,9 +235,9 @@ Because everything below has already passed, a bug found in a manual UI test is 
 #### IT-03
 
 | **Test Case Name:** | **IT-03: LevelSaver → Progress, Statistics, HighScoreBoard, AccountManager** |
-|---|---|
+|---------------------|------------------------------------------------------------------------------|
 | **Test Case Description:** | Checks that one call to `LevelSaver.saveLevelResult(...)` updates all the parts it connects: lifetime `Statistics`, `Progress` (best score, unlock), the global `HighScoreBoard` and play time, each saved through `AccountManager` and `JsonDataRepository`. A score goes on the board only if it beats that player's best **on the board**, so a player whose scores were reset can get back on. |
-| **Test Steps:** | 1. Log in "pilot". Save a cleared level 1 with score 500.<br>2. Save a lost level 1 with score 300.<br>3. Save a cleared level 1 while `currentLevel` = 3.<br>4. Save a cleared level 5.<br>5. Save two scores and read the board.<br>6. A parent resets the high scores; save a score lower than the player's old best.<br>7. Reload everything from disk and compare. |
+| **Test Steps:** | 1\. Log in "pilot". Save a cleared level 1 with score 500.<br>2. Save a lost level 1 with score 300.<br>3. Save a cleared level 1 while `currentLevel` = 3.<br>4. Save a cleared level 5.<br>5. Save two scores and read the board.<br>6. A parent resets the high scores; save a score lower than the player's old best.<br>7. Reload everything from disk and compare. |
 | **Pre-Requisites:** | `AccountManagerTest` and `HighScoreBoardTest` pass. |
 | **Expected Results:** | 1: `currentLevel` = 2, level 1 completed, best 500. 2: no unlock, best stays 500. 3: current level not moved back. 4: current level stays 5. 5: only a new best for that player is added. 6: the score appears on the reset board. 7: statistics show WPM, accuracy, errors, words and time. |
 | **Test Category:** | Integration test (white box) |
@@ -254,10 +254,10 @@ Start the game with `mvnw.cmd javafx:run` (or `./mvnw javafx:run`) from the proj
 
 #### IT-04
 
-| **Test Case Name:** | **IT-04: Parent / Teacher screens ↔ AccountManager parent actions** |
-|---|---|
+| **Test Case Name:** | **IT-04: Parent / Teacher screens :left_right_arrow: AccountManager parent actions** |
+|---------------------|--------------------------------------------------------------------------------------|
 | **Test Case Description:** | Checks that the Parent / Teacher login calls `loginParent`, that the table is filled from `getAllAccounts()` (every account once a parent password exists), and that each button calls the matching back-end method and shows its result or error. Also checks that leaving the screen calls `logoutParent`. |
-| **Test Steps:** | 1. From the main menu click PARENT / TEACHER and enter `teach`.<br>2. Check the table columns and rows.<br>3. Click RESET PASSWORD with no row selected.<br>4. Select kid2 → RESET PASSWORD → `n3w!pa$s`.<br>5. Select kid2 → VIEW STATS & PROGRESS, then CLOSE.<br>6. RESET TYPING STATS → YES.<br>7. Select kid1 → SET PLAY TIME LIMIT → 30, WEEKLY; then 0.<br>8. Select kid2 → SET PLAY HOURS → 4 PM to 8 PM.<br>9. RESET HIGH SCORES → YES.<br>10. Press < BACK, then open PARENT / TEACHER again. |
+| **Test Steps:** | 1\. From the main menu click PARENT / TEACHER and enter `teach`.<br>2. Check the table columns and rows.<br>3. Click RESET PASSWORD with no row selected.<br>4. Select kid2 → RESET PASSWORD → `n3w!pa$s`.<br>5. Select kid2 → VIEW STATS & PROGRESS, then CLOSE.<br>6. RESET TYPING STATS → YES.<br>7. Select kid1 → SET PLAY TIME LIMIT → 30, WEEKLY; then 0.<br>8. Select kid2 → SET PLAY HOURS → 4 PM to 8 PM.<br>9. RESET HIGH SCORES → YES.<br>10. Press \< BACK, then open PARENT / TEACHER again. |
 | **Pre-Requisites:** | Parent password `teach`; kid1 without parental controls, kid2 and kid3 with them. |
 | **Expected Results:** | Step 2: columns Username, Progress, Score, Time limit, Play hours; kid1, kid2 and kid3 are all listed. Step 3: "Select a player in the table first." Steps 4–9: the matching confirmation is shown ("Password reset (kid2).", "STATS · KID2" popup, "Statistics reset (kid2).", "30 min weekly", "Time limit removed (kid1).", "Play hours set to 4:00 PM to 8:00 PM (kid2).", "High scores reset."), the table updates and the JSON files change. Step 10: the password is asked for again. |
 | **Test Category:** | Integration test (black box) |
@@ -265,7 +265,7 @@ Start the game with `mvnw.cmd javafx:run` (or `./mvnw javafx:run`) from the proj
 | **Automation:** | Manual |
 | **Date Run:** | 2026-12-04 |
 | **Pass/Fail:** | Pass |
-| **Test Results:** | Table columns: Username, Progress, Score, Time limit, Play hours; kid1, kid2 and kid3 all listed. No row: 'Select a player in the table first.'. Then 'Password reset (kid2).', the 'STATS · KID2' popup (lifetime stats, current level, levels cleared, difficulty, best scores) closed with CLOSE, 'Statistics reset (kid2).', '30 min weekly' then 'Time limit removed (kid1).', 'Play hours set to 4:00 PM to 8:00 PM (kid2).' and 'High scores reset.'. After < BACK the password was asked for again. All 40 checks passed. |
+| **Test Results:** | Table columns: Username, Progress, Score, Time limit, Play hours; kid1, kid2 and kid3 all listed. No row: 'Select a player in the table first.'. Then 'Password reset (kid2).', the 'STATS · KID2' popup (lifetime stats, current level, levels cleared, difficulty, best scores) closed with CLOSE, 'Statistics reset (kid2).', '30 min weekly' then 'Time limit removed (kid1).', 'Play hours set to 4:00 PM to 8:00 PM (kid2).' and 'High scores reset.'. After \< BACK the password was asked for again. All 40 checks passed. |
 | **Remarks:** | Tester: Lance. |
 
 ---
@@ -283,7 +283,7 @@ Validation testing asks: does the finished game do what our requirements say? Ea
 #### VT-01
 
 | **Test Case Name:** | **VT-01: Create an account (password rules)** |
-|---|---|
+|---------------------|-----------------------------------------------|
 | **Test Case Description:** | A new player can create an account. The password must have at least 6 characters, at least 1 number and at least 2 symbols. Invalid input is refused with a clear message. |
 | **Test Steps:** | On the main menu click LOG IN, then CREATE ACCOUNT, and try, one at a time:<br>1. Username blank → CREATE<br>2. `kid1` / `ab1!@` (5 chars)<br>3. `kid1` / `abcd!@` (no number)<br>4. `kid1` / `abcd1!` (1 symbol)<br>5. `kid1` / `ab 1!x` (a space is not a symbol)<br>6. `kid1` / `abc1!@` with confirm `abc1!#`<br>7. `kid1` / `typ!ng#1` with confirm `typ!ng#1` |
 | **Pre-Requisites:** | Empty `data/` folder (so no parental password exists yet). |
@@ -299,9 +299,9 @@ Validation testing asks: does the finished game do what our requirements say? Ea
 #### VT-02
 
 | **Test Case Name:** | **VT-02: Clear a level and unlock the next one** |
-|---|---|
+|---------------------|--------------------------------------------------|
 | **Test Case Description:** | A level is cleared by destroying its goal number of asteroids (10, 15, 20, 25, 30 for levels 1–5) and then beating that planet's titan. Clearing a level unlocks the next one. |
-| **Test Steps:** | 1. Start level 1 and destroy asteroids. Watch "ASTEROIDS n/10".<br>2. At 10/10 check that the titan fight starts instead of the level ending.<br>3. Beat the titan.<br>4. Click NEXT LEVEL. |
+| **Test Steps:** | 1\. Start level 1 and destroy asteroids. Watch "ASTEROIDS n/10".<br>2. At 10/10 check that the titan fight starts instead of the level ending.<br>3. Beat the titan.<br>4. Click NEXT LEVEL. |
 | **Pre-Requisites:** | A new player. |
 | **Expected Results:** | 2: "MOON TITAN ATTACKS!" and the HUD changes to "BOSS HP". 3: the "LEVEL COMPLETE" dialog appears with a summary, NEXT LEVEL, REPLAY and LEVEL SELECT. 4: "LEVEL 2 · MARS" starts with "ASTEROIDS 0/15". |
 | **Test Category:** | Validation test (black box: boundary 9 / 10) |
@@ -315,9 +315,9 @@ Validation testing asks: does the finished game do what our requirements say? Ea
 #### VT-03
 
 | **Test Case Name:** | **VT-03: Parent manages players (view stats, reset password, statistics, high scores)** |
-|---|---|
+|---------------------|-----------------------------------------------------------------------------------------|
 | **Test Case Description:** | In parent mode the parent sees every account on the computer and can view a player's statistics and progress, reset their password (password rules still apply), reset their typing statistics (this also clears their best scores, but keeps level progress), and reset the global high scores. |
-| **Test Steps:** | 1. Open PARENT / TEACHER and check the table.<br>2. Select kid2 → VIEW STATS & PROGRESS → CLOSE.<br>3. Select kid2 → RESET PASSWORD → `weak`, then `n3w!pa$s`.<br>4. RESET TYPING STATS → YES.<br>5. RESET HIGH SCORES → YES.<br>6. Log in as kid2 with the old password, then with the new one. |
+| **Test Steps:** | 1\. Open PARENT / TEACHER and check the table.<br>2. Select kid2 → VIEW STATS & PROGRESS → CLOSE.<br>3. Select kid2 → RESET PASSWORD → `weak`, then `n3w!pa$s`.<br>4. RESET TYPING STATS → YES.<br>5. RESET HIGH SCORES → YES.<br>6. Log in as kid2 with the old password, then with the new one. |
 | **Pre-Requisites:** | Parental password `teach` set. kid1 (no parental box), kid2 and kid3 (parental box) exist. |
 | **Expected Results:** | 1: kid1, kid2 and kid3 are listed. 2: "STATS · KID2" with Lifetime typing stats, Current level, Levels cleared, Difficulty and Best scores; CLOSE returns to the table. 3: "That password doesn't follow the rule.", then "Password reset (kid2)." 4: "Statistics reset (kid2)." 5: "High scores reset." 6: the old password fails, the new one works, and kid2's LIFETIME statistics are zero. |
 | **Test Category:** | Validation test (black box) |
@@ -331,9 +331,9 @@ Validation testing asks: does the finished game do what our requirements say? Ea
 #### VT-04
 
 | **Test Case Name:** | **VT-04: Change your own password** |
-|---|---|
+|---------------------|-------------------------------------|
 | **Test Case Description:** | A logged-in player can change their password from STATS & SETTINGS. They need their current password, and the new one must follow the password rule. A player with parental controls also needs the parent password, and typing it does not unlock parent mode. |
-| **Test Steps:** | 1. Log in as `kid2` (no parental controls). STATS & SETTINGS → CHANGE PASSWORD.<br>2. Wrong current password → SAVE.<br>3. Right current password, new password `weak` → SAVE.<br>4. New `n3w!pa$s`, confirm `n3w!pa$t` → SAVE.<br>5. Confirm `n3w!pa$s` → SAVE.<br>6. Log out. Log in with the old password, then the new one.<br>7. Log in as `kid1` (parental controls) and open CHANGE PASSWORD. Enter a valid new password with parent password `nope`, then `teach`.<br>8. Open PARENT / TEACHER MENU. |
+| **Test Steps:** | 1\. Log in as `kid2` (no parental controls). STATS & SETTINGS → CHANGE PASSWORD.<br>2. Wrong current password → SAVE.<br>3. Right current password, new password `weak` → SAVE.<br>4. New `n3w!pa$s`, confirm `n3w!pa$t` → SAVE.<br>5. Confirm `n3w!pa$s` → SAVE.<br>6. Log out. Log in with the old password, then the new one.<br>7. Log in as `kid1` (parental controls) and open CHANGE PASSWORD. Enter a valid new password with parent password `nope`, then `teach`.<br>8. Open PARENT / TEACHER MENU. |
 | **Pre-Requisites:** | Example `data/` folder (kid1, kid2, parent password `teach`). |
 | **Expected Results:** | 1: no parent password field for kid2. 2: "Your current password is wrong." 3: the password rule. 4: "New passwords don't match." 5: "PASSWORD CHANGED". 6: the old password fails, the new one works. 7: "Parent password (required)" is shown; `nope` gives "Wrong parent password. Your account has parental controls, so a parent must agree.", `teach` changes it. 8: the parent password is still asked for. |
 | **Test Category:** | Validation test (black box: equivalence classes) |
@@ -347,9 +347,9 @@ Validation testing asks: does the finished game do what our requirements say? Ea
 #### VT-05
 
 | **Test Case Name:** | **VT-05: Example save data loads** |
-|---|---|
+|---------------------|------------------------------------|
 | **Test Case Description:** | The submission includes an example `data/` folder: a parent password and two players with saved progress, statistics and high scores. The game should load all of it without any setup. |
-| **Test Steps:** | 1. Start the game with the example `data/` folder in the project folder.<br>2. Open HIGH SCORES.<br>3. Open PARENT / TEACHER with `teach`.<br>4. Log in as `kid1` / `typ!ng#1`. Check the player screen, STATS & SETTINGS → LIFETIME and SELECT LEVEL, then start a level.<br>5. Log in as `kid2` / `typ!ng#2` and check the same screens. |
+| **Test Steps:** | 1\. Start the game with the example `data/` folder in the project folder.<br>2. Open HIGH SCORES.<br>3. Open PARENT / TEACHER with `teach`.<br>4. Log in as `kid1` / `typ!ng#1`. Check the player screen, STATS & SETTINGS → LIFETIME and SELECT LEVEL, then start a level.<br>5. Log in as `kid2` / `typ!ng#2` and check the same screens. |
 | **Pre-Requisites:** | A clean copy of the example `data/` folder. |
 | **Expected Results:** | 2: level 1 lists kid2 330 and kid1 248. 3: kid1 "Level 4 of 5", 2,393, "60 min daily"; kid2 "Level 2 of 5", 330, "none". 4: kid1 has 2,393 points, levels 1–3 CLEARED and Neptune UNLOCKED, and LIFETIME shows Best WPM 31, Accuracy 94%, Errors 38, Words typed 152, Time played 0h 21m, Bosses defeated 3. 5: kid2 has 330 points, Moon CLEARED and Mars UNLOCKED. |
 | **Test Category:** | Validation test (black box) |
@@ -371,7 +371,7 @@ System testing checks the game as a whole on the machines it will run on: Java 2
 **Platforms:**
 
 | ID | Machine | OS | Java | Used in |
-|---|---|---|---|---|
+|----|---------|----|------|---------|
 | P1 | Team laptop | Windows 10 or 11 (64-bit) | JDK 25 | ST-01, ST-02 |
 | P2 | Test PC | Ubuntu 24.04 | OpenJDK 25.0.5 | ST-02 (run so far) |
 
@@ -380,25 +380,25 @@ System testing checks the game as a whole on the machines it will run on: Java 2
 #### ST-01
 
 | **Test Case Name:** | **ST-01: Build and run the JUnit suite on Windows** |
-|---|---|
+|---------------------|-----------------------------------------------------|
 | **Test Case Description:** | Checks that the project builds and that every automated test passes on Windows using only the Maven wrapper included in the repository (no separate Maven install). |
-| **Test Steps:** | 1. On P1, clone the repository from GitLab.<br>2. Open Command Prompt in the project folder.<br>3. Run `mvnw.cmd clean test`.<br>4. Repeat on P2. |
+| **Test Steps:** | 1\. On P1, clone the repository from GitLab.<br>2. Open Command Prompt in the project folder.<br>3. Run `mvnw.cmd clean test`.<br>4. Repeat on P2. |
 | **Pre-Requisites:** | JDK 25 installed and `JAVA_HOME` set. Internet access for the first Maven download. |
 | **Expected Results:** | `BUILD SUCCESS`, with "Tests run: 277, Failures: 0, Errors: 0, Skipped: 0". No test leaves files in the project's `data/` folder. |
 | **Test Category:** | System test (black box, platform) |
 | **Requirement:** | Runs on Windows; build from the repository |
 | **Automation:** | Automated suite, started by hand |
-| **Date Run:** | Not run yet |
-| **Pass/Fail:** | Not run |
-| **Test Results:** | Scheduled on the team's Windows laptop (P1) before the final submission. |
-| **Remarks:** | The same command (`./mvnw clean test`) passed on Linux with OpenJDK 25.0.5 on 2026-12-05: 277 tests, 0 failures, BUILD SUCCESS, and no files left in the project's `data/` folder. |
+| **Date Run:** | 2026-12-05 |
+| **Pass/Fail:** | Pass |
+| **Test Results:** | Tests passed successfully |
+| **Remarks:** | Tester: Rayan |
 
 #### ST-02
 
 | **Test Case Name:** | **ST-02: Exit dialogs** |
-|---|---|
+|---------------------|-------------------------|
 | **Test Case Description:** | Both EXIT buttons ask "ARE YOU SURE?" before closing. On the player screen the question is "Do you want to exit the game?" and YES saves once more, then closes. On the main menu it is "Exit Meteor Strike?". NO or Esc keeps the game open. |
-| **Test Steps:** | 1. Player screen: EXIT → NO, then EXIT → Esc.<br>2. Change a setting, then EXIT → YES. Restart and check the setting.<br>3. Main menu (nobody logged in): EXIT → NO, then EXIT → YES. |
+| **Test Steps:** | 1\. Player screen: EXIT → NO, then EXIT → Esc.<br>2. Change a setting, then EXIT → YES. Restart and check the setting.<br>3. Main menu (nobody logged in): EXIT → NO, then EXIT → YES. |
 | **Pre-Requisites:** | Logged in as `kid2` (example data). |
 | **Expected Results:** | 1: the dialog closes and the player screen stays. 2: the game closes and the setting is kept. 3: "Exit Meteor Strike?"; NO keeps the menu, YES closes the game. |
 | **Test Category:** | System test (black box) |
@@ -414,17 +414,17 @@ System testing checks the game as a whole on the machines it will run on: Java 2
 ## 7. Traceability (requirement → test cases)
 
 | Requirement area | Unit (JUnit class) | Integration | Validation | System |
-|---|---|---|---|---|
+|------------------|--------------------|-------------|------------|--------|
 | Account creation and password rules | AccountManagerTest, CredentialsTest | IT-04 | VT-01 | ST-01 |
-| Change your own password | AccountManagerTest | | VT-04 | ST-01 |
+| Change your own password | AccountManagerTest |  | VT-04 | ST-01 |
 | Typing, targeting and scoring (FR 3, FR 12, FR 80–82) | GameLoopTest, ScoreTest, AsteroidScoringTest | IT-01 | VT-02 | ST-01 |
 | Level clear, unlocking, autosave (FR 8, FR 76–78) | LevelTest, ProgressTest, LevelSaverTest | IT-03 | VT-02 | ST-02 |
 | Titan fights (FR 14, FR 119–125) | BossTest, GameLoopTest | IT-02 | VT-02 | ST-01 |
 | High scores and statistics (FR 83–84, FR 102–108) | HighScoreBoardTest, StatisticsTest, LevelSaverTest | IT-03 | VT-03 | ST-01 |
 | Parent / teacher mode (3.1.12) | GlobalSettingsTest, AccountManagerTest, PlayWindowTest | IT-04 | VT-03 | ST-01 |
 | Saving and exiting | JsonDataRepositoryTest, LevelSaverTest | IT-03 | VT-05 | ST-02 |
-| Example save data (1.2 Data) | none | | VT-05 | ST-02 |
-| Runs on Windows | none | | | ST-01 |
+| Example save data (1.2 Data) | none |  | VT-05 | ST-02 |
+| Runs on Windows | none |  |  | ST-01 |
 
 The other rules (power-ups, difficulty, play-time limits and hours, word bank, Windows-safe usernames, damaged files) are covered by the unit tests in section 3; the test classes table says which class checks what.
 
@@ -443,7 +443,7 @@ The other rules (power-ups, difficulty, play-time limits and hours, word bank, W
 ## 9. Where we are (2026-12-05)
 
 | Level | Cases | Run | Passed | Not run |
-|---|---|---|---|---|
+|-------|-------|-----|--------|---------|
 | Unit (JUnit tests) | 277 | 277 | 277 | 0 |
 | Integration | 4 | 4 | 4 | 0 |
 | Validation | 5 | 5 | 5 | 0 |
@@ -451,4 +451,3 @@ The other rules (power-ups, difficulty, play-time limits and hours, word bank, W
 
 * All 277 JUnit tests pass on the newest code.
 * Every manual case that has been run passed. They were run on Linux (see 2.3).
-* **Next:** ST-01 on Windows (P1) before the final submission, and ST-02 repeated there.
