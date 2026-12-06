@@ -1,13 +1,13 @@
 # **Overview:**
 
-This document covers Team 1’s group project, **Meteor Strike**, a typing game aimed at kids who want to improve their typing speed. Typing practice can feel repetitive, especially for kids, so Meteor Strike turns practice into a game that rewards improvements in speed and accuracy.
+This document covers Team 1’s group project, **Meteor Strike**, a typing game intended for kids who want to improve their typing speed. Typing practice can feel repetitive, especially for kids, so Meteor Strike turns practice into a game that rewards improvements in speed and accuracy.
 
 This document serves as the continuation and conclusion of the documentation aspect of the project focusing on the implementation and corresponding testing; the following topics are included:
 
 * **Main Page & Contributor Breakdown:** Document navigation, structure, and a summary of team member contributions for the testing milestone.
 * **Introduction & References:** Context for the testing strategy and links to foundational project specifications, planning, requirements, and design artifacts.
 * **Test Plan:** A structured strategy combining white-box (structural) and black-box (functional) testing across **Unit Testing**, **Integration Testing**, **Validation Testing**, and **System Testing**.
-* **Summary & Glossary:** A wrap-up of testing readiness and a plain-language table of terms, notations, and acronyms for non-technical stakeholders.
+* **Summary:** A wrap-up of testing readiness and a plain-language table of terms, notations, and acronyms for non-technical stakeholders.
 
 ### References
 
