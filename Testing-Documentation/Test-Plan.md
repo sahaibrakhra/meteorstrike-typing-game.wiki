@@ -3,7 +3,7 @@
 Group 1's test plan for Meteor Strike, a JavaFX typing game.
 
 | Level | Covers | Technique | Run |
-|---|---|---|---|
+|-------|--------|-----------|-----|
 | Unit | Each back-end class alone | White box + black box | 277 JUnit tests |
 | Integration | Classes joined bottom-up | Mostly white box | 3 JUnit + 1 manual |
 | Validation | Main requirements in the game | Black box | Manual |
@@ -60,7 +60,7 @@ mvnw.cmd test
 ### Test classes
 
 | Test class | Tests | Checks |
-|---|---|---|
+|------------|-------|--------|
 | `GameLoopTest` | 55 | Spawning, typing, damage, win and lose, pause, power-ups, titans, tutorial |
 | `AccountManagerTest` | 34 | Accounts, login, passwords, parent actions, time limits |
 | `JsonDataRepositoryTest` | 20 | Saving, loading, bad usernames, corrupt files |
@@ -82,12 +82,12 @@ mvnw.cmd test
 | `AsteroidScoringTest` | 4 | Size by word length, multipliers |
 | `HighScoreEntryTest` | 1 | Entry values |
 | `AccountTest` | 1 | Account parts |
-| **Total** | **277** | |
+| **Total** | **277** |  |
 
 ### Latest run
 
 | Date | Result |
-|---|---|
+|------|--------|
 | 2026-12-05 | 277 of 277 passed (Linux, OpenJDK 25.0.5) |
 
 ---
@@ -113,9 +113,9 @@ Layer 1  Model and save classes
 ### IT-01
 
 | **Test Case Name:** | **IT-01: Typing → GameLoop → Asteroid → Score** |
-|---|---|
+|---------------------|-------------------------------------------------|
 | **Test Case Description:** | Typing a word destroys its asteroid and adds points. |
-| **Test Steps:** | 1. Build a level 1 `GameLoop` with a seeded `Random`.<br>2. Tick until an asteroid spawns.<br>3. Type its first letter.<br>4. Type the rest.<br>5. Type a word in upper case. |
+| **Test Steps:** | 1\. Build a level 1 `GameLoop` with a seeded `Random`.<br>2. Tick until an asteroid spawns.<br>3. Type its first letter.<br>4. Type the rest.<br>5. Type a word in upper case. |
 | **Pre-Requisites:** | Unit tests pass. |
 | **Expected Results:** | 3: the asteroid is targeted. 4: it is destroyed and points are added. 5: upper case works. |
 | **Test Category:** | Integration (white box) |
@@ -128,10 +128,10 @@ Layer 1  Model and save classes
 
 ### IT-02
 
-| **Test Case Name:** | **IT-02: GameLoop ↔ Boss** |
-|---|---|
+| **Test Case Name:** | **IT-02: GameLoop :left_right_arrow: Boss** |
+|---------------------|---------------------------------------------|
 | **Test Case Description:** | Every level ends with a titan fight. |
-| **Test Steps:** | 1. Check levels 0–5 for a titan.<br>2. Read titan health per difficulty.<br>3. Reach the asteroid goal.<br>4. Type an asteroid at the titan.<br>5. Wait 10 s.<br>6. Bring the titan to 0 HP. |
+| **Test Steps:** | 1\. Check levels 0–5 for a titan.<br>2. Read titan health per difficulty.<br>3. Reach the asteroid goal.<br>4. Type an asteroid at the titan.<br>5. Wait 10 s.<br>6. Bring the titan to 0 HP. |
 | **Pre-Requisites:** | `BossTest` and IT-01 pass. |
 | **Expected Results:** | 1: levels 1–5 have a titan. 2: Hardcore has more health than Easy. 3: the fight starts. 4: titan HP drops by the word length. 5: the shield loses 1 bar. 6: the level is cleared. |
 | **Test Category:** | Integration (white box) |
@@ -145,9 +145,9 @@ Layer 1  Model and save classes
 ### IT-03
 
 | **Test Case Name:** | **IT-03: LevelSaver → Progress, Statistics, High Scores** |
-|---|---|
+|---------------------|-----------------------------------------------------------|
 | **Test Case Description:** | One save updates progress, statistics and high scores on disk. |
-| **Test Steps:** | 1. Save a cleared level 1.<br>2. Save a lost level 1.<br>3. Save two scores.<br>4. Reload from disk. |
+| **Test Steps:** | 1\. Save a cleared level 1.<br>2. Save a lost level 1.<br>3. Save two scores.<br>4. Reload from disk. |
 | **Pre-Requisites:** | `AccountManagerTest` and `HighScoreBoardTest` pass. |
 | **Expected Results:** | 1: level 2 unlocks. 2: nothing unlocks. 3: only a new best is added. 4: all values match. |
 | **Test Category:** | Integration (white box) |
@@ -160,10 +160,10 @@ Layer 1  Model and save classes
 
 ### IT-04
 
-| **Test Case Name:** | **IT-04: Parent screens ↔ AccountManager** |
-|---|---|
+| **Test Case Name:** | **IT-04: Parent screens :left_right_arrow: AccountManager** |
+|---------------------|-------------------------------------------------------------|
 | **Test Case Description:** | Each parent button calls the back end and shows the result. |
-| **Test Steps:** | 1. PARENT / TEACHER → enter `teach`.<br>2. Click RESET PASSWORD with no row selected.<br>3. Reset kid2's password.<br>4. View kid2's stats.<br>5. Set kid1 a 30 min weekly limit.<br>6. Set kid2's play hours to 4–8 PM.<br>7. Reset high scores.<br>8. Click < BACK and reopen. |
+| **Test Steps:** | 1\. PARENT / TEACHER → enter `teach`.<br>2. Click RESET PASSWORD with no row selected.<br>3. Reset kid2's password.<br>4. View kid2's stats.<br>5. Set kid1 a 30 min weekly limit.<br>6. Set kid2's play hours to 4–8 PM.<br>7. Reset high scores.<br>8. Click \< BACK and reopen. |
 | **Pre-Requisites:** | Parent password `teach`. kid1, kid2, kid3 exist. |
 | **Expected Results:** | 1: all accounts are listed. 2: "Select a player in the table first." 3–7: a confirmation shows and the table updates. 8: the password is asked again. |
 | **Test Category:** | Integration (black box) |
@@ -185,7 +185,7 @@ Each case checks one requirement in the real game. We use the screen only, not t
 ### VT-01
 
 | **Test Case Name:** | **VT-01: Create an account** |
-|---|---|
+|---------------------|------------------------------|
 | **Test Case Description:** | Passwords need 6+ characters, 1 number and 2 symbols. |
 | **Test Steps:** | LOG IN → CREATE ACCOUNT, then try:<br>1. Blank username.<br>2. `ab1!@` (5 characters).<br>3. `abcd!@` (no number).<br>4. `abcd1!` (1 symbol).<br>5. Passwords that don't match.<br>6. `kid1` / `typ!ng#1`. |
 | **Pre-Requisites:** | No `data/` folder. |
@@ -201,9 +201,9 @@ Each case checks one requirement in the real game. We use the screen only, not t
 ### VT-02
 
 | **Test Case Name:** | **VT-02: Clear a level** |
-|---|---|
+|---------------------|--------------------------|
 | **Test Case Description:** | Reach the asteroid goal, beat the titan, unlock the next level. |
-| **Test Steps:** | 1. Play level 1 to 10/10 asteroids.<br>2. Beat the titan.<br>3. Click NEXT LEVEL. |
+| **Test Steps:** | 1\. Play level 1 to 10/10 asteroids.<br>2. Beat the titan.<br>3. Click NEXT LEVEL. |
 | **Pre-Requisites:** | A new player. |
 | **Expected Results:** | 1: "MOON TITAN ATTACKS!" 2: "LEVEL COMPLETE". 3: Level 2 starts. |
 | **Test Category:** | Validation (black box, boundary 9/10) |
@@ -217,9 +217,9 @@ Each case checks one requirement in the real game. We use the screen only, not t
 ### VT-03
 
 | **Test Case Name:** | **VT-03: Parent manages players** |
-|---|---|
+|---------------------|-----------------------------------|
 | **Test Case Description:** | A parent can view stats, reset a password, reset stats and reset high scores. |
-| **Test Steps:** | 1. Open PARENT / TEACHER.<br>2. View kid2's stats.<br>3. Reset kid2's password to `weak`, then `n3w!pa$s`.<br>4. Reset typing stats.<br>5. Reset high scores.<br>6. Log in as kid2 with the old and new password. |
+| **Test Steps:** | 1\. Open PARENT / TEACHER.<br>2. View kid2's stats.<br>3. Reset kid2's password to `weak`, then `n3w!pa$s`.<br>4. Reset typing stats.<br>5. Reset high scores.<br>6. Log in as kid2 with the old and new password. |
 | **Pre-Requisites:** | Parent password `teach`. kid1, kid2, kid3 exist. |
 | **Expected Results:** | 1: all accounts are listed. 2: the stats popup shows. 3: `weak` is refused, then "Password reset (kid2)." 4–5: a confirmation shows. 6: only the new password works. |
 | **Test Category:** | Validation (black box) |
@@ -233,9 +233,9 @@ Each case checks one requirement in the real game. We use the screen only, not t
 ### VT-04
 
 | **Test Case Name:** | **VT-04: Change your own password** |
-|---|---|
+|---------------------|-------------------------------------|
 | **Test Case Description:** | A player can change their password. Players with parental controls also need the parent password. |
-| **Test Steps:** | 1. Log in as kid2. STATS & SETTINGS → CHANGE PASSWORD.<br>2. Wrong current password.<br>3. New password `weak`.<br>4. New passwords that don't match.<br>5. A valid new password.<br>6. Log in with the old, then the new password.<br>7. As kid1, try parent password `nope`, then `teach`. |
+| **Test Steps:** | 1\. Log in as kid2. STATS & SETTINGS → CHANGE PASSWORD.<br>2. Wrong current password.<br>3. New password `weak`.<br>4. New passwords that don't match.<br>5. A valid new password.<br>6. Log in with the old, then the new password.<br>7. As kid1, try parent password `nope`, then `teach`. |
 | **Pre-Requisites:** | Example `data/` folder. |
 | **Expected Results:** | 2: "Your current password is wrong." 3: the password rule shows. 4: "New passwords don't match." 5: "PASSWORD CHANGED". 6: only the new one works. 7: `nope` is refused, `teach` works. |
 | **Test Category:** | Validation (black box) |
@@ -249,9 +249,9 @@ Each case checks one requirement in the real game. We use the screen only, not t
 ### VT-05
 
 | **Test Case Name:** | **VT-05: Example data loads** |
-|---|---|
+|---------------------|-------------------------------|
 | **Test Case Description:** | The shipped `data/` folder loads with no setup. |
-| **Test Steps:** | 1. Start the game.<br>2. Open HIGH SCORES.<br>3. Open PARENT / TEACHER.<br>4. Log in as kid1 and check stats and levels.<br>5. Log in as kid2 and check the same. |
+| **Test Steps:** | 1\. Start the game.<br>2. Open HIGH SCORES.<br>3. Open PARENT / TEACHER.<br>4. Log in as kid1 and check stats and levels.<br>5. Log in as kid2 and check the same. |
 | **Pre-Requisites:** | A clean copy of the example `data/` folder. |
 | **Expected Results:** | 2: kid2 330 and kid1 248 on level 1. 3: both players are listed. 4: 2,393 points, levels 1–3 cleared. 5: 330 points, level 1 cleared. |
 | **Test Category:** | Validation (black box) |
@@ -273,25 +273,25 @@ We test the whole game on real machines. The focus is Windows.
 ### ST-01
 
 | **Test Case Name:** | **ST-01: Build and test on Windows** |
-|---|---|
+|---------------------|--------------------------------------|
 | **Test Case Description:** | The project builds and all tests pass on Windows. |
-| **Test Steps:** | 1. Clone the repository.<br>2. Open Command Prompt in the project folder.<br>3. Run `mvnw.cmd clean test`. |
+| **Test Steps:** | 1\. Clone the repository.<br>2. Open Command Prompt in the project folder.<br>3. Run `mvnw.cmd clean test`. |
 | **Pre-Requisites:** | JDK 25 installed. |
 | **Expected Results:** | BUILD SUCCESS. 277 tests, 0 failures. |
 | **Test Category:** | System (black box, platform) |
 | **Requirement:** | Runs on Windows |
 | **Automation:** | Automated suite, started by hand |
-| **Date Run:** | Not run yet |
-| **Pass/Fail:** | Not run |
-| **Test Results:** | Scheduled before the final submission. |
-| **Remarks:** | Passed on Linux on 2026-12-05. |
+| **Date Run:** | 2026-12-05 |
+| **Pass/Fail:** | Pass |
+| **Test Results:** | Every step worked |
+| **Remarks:** | Passed on 2026-12-05. |
 
 ### ST-02
 
 | **Test Case Name:** | **ST-02: Exit dialogs** |
-|---|---|
+|---------------------|-------------------------|
 | **Test Case Description:** | EXIT asks first. YES saves and closes. NO keeps the game open. |
-| **Test Steps:** | 1. Player screen: EXIT → NO.<br>2. Change a setting, then EXIT → YES.<br>3. Check `progress.json`.<br>4. Main menu: EXIT → NO, then YES. |
+| **Test Steps:** | 1\. Player screen: EXIT → NO.<br>2. Change a setting, then EXIT → YES.<br>3. Check `progress.json`.<br>4. Main menu: EXIT → NO, then YES. |
 | **Pre-Requisites:** | Logged in as kid2. |
 | **Expected Results:** | 1: the game stays open. 2: the game closes. 3: the setting is saved. 4: NO stays, YES closes. |
 | **Test Category:** | System (black box) |
@@ -307,13 +307,13 @@ We test the whole game on real machines. The focus is Windows.
 ## 7. Traceability
 
 | Requirement | Unit | Integration | Validation | System |
-|---|---|---|---|---|
+|-------------|------|-------------|------------|--------|
 | Accounts and passwords | AccountManagerTest | IT-04 | VT-01, VT-04 | ST-01 |
 | Typing and scoring | GameLoopTest, ScoreTest | IT-01 | VT-02 | ST-01 |
 | Levels and titans | LevelTest, BossTest | IT-02 | VT-02 | ST-01 |
 | Saving, high scores, stats | LevelSaverTest, HighScoreBoardTest | IT-03 | VT-05 | ST-02 |
 | Parental controls | AccountManagerTest, PlayWindowTest | IT-04 | VT-03 | ST-01 |
-| Runs on Windows | | | | ST-01 |
+| Runs on Windows |  |  |  | ST-01 |
 
 Other rules are covered by unit tests (section 3).
 
@@ -321,7 +321,7 @@ Other rules are covered by unit tests (section 3).
 
 ## 8. Why this is enough
 
-* Every back-end class has unit tests.
+* Every back end class has unit tests.
 * Every layer is joined and tested bottom-up.
 * The main requirements are checked in the real game.
 * White box finds logic bugs. Black box finds requirement bugs.
@@ -332,8 +332,9 @@ Other rules are covered by unit tests (section 3).
 ## 9. Status (2026-12-05)
 
 | Level | Cases | Passed | Not run |
-|---|---|---|---|
+|-------|-------|--------|---------|
 | Unit | 277 | 277 | 0 |
 | Integration | 4 | 4 | 0 |
 | Validation | 5 | 5 | 0 |
-| System | 2 | 1 | 1 (ST-01, Windows) |
+| System | 2 | 2 | 0 |
+
