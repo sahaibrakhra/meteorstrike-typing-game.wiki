@@ -1,51 +1,52 @@
 # 1.3 Test Plan — Meteor Strike
 
-This page describes how Group 1 tests **Meteor Strike**, the JavaFX typing game in which the player defends a planet by typing the words on falling asteroids. It covers what we test, how we test it, and why we think the plan is sufficient and complete. Each testing level has its own section on this page:
+This page is Group 1's test plan for **Meteor Strike**, our JavaFX typing game where you protect a planet by typing the words on falling asteroids. It says what we test, how, and why we think that is enough.
 
-| Section | What it covers | Main technique | How it is run |
-|---------|----------------|----------------|---------------|
-| [3. Unit Testing](#3-unit-testing) | Each back-end class in `meteorstrike.logic` on its own, plus the `Credits` text | White box (branches, boundaries, exceptions), plus black-box partitions | Automated: 274 JUnit 5 tests |
-| [4. Integration Testing](#4-integration-testing) | Units connected bottom-up: model → engine/persistence → `GameData` bridge → JavaFX screens | Mostly white box on the connections | 15 automated (JUnit) + 9 manual |
-| [5. Validation Testing](#5-validation-testing) | Each requirement from requirements modelling checked against the built game | Black box (equivalence classes, boundary values, use-case scenarios) | Manual through the GUI, backed by JUnit where possible |
-| [6. System Testing](#6-system-testing) | The whole packaged game on real machines (Windows first), with the JDK, file system, display and keyboard | Black box, non-functional | Manual |
+| Section | What it covers | Technique | How it runs |
+|---------|----------------|-----------|-------------|
+| [3. Unit Testing](#3-unit-testing) | Each back-end class in `meteorstrike.logic` on its own, plus `Credits` | White box, plus black-box partitions | 277 JUnit 5 tests |
+| [4. Integration Testing](#4-integration-testing) | Units joined bottom-up, up to the JavaFX screens | Mostly white box | 15 JUnit + 9 manual |
+| [5. Validation Testing](#5-validation-testing) | Each requirement, checked in the finished game | Black box | Manual, backed by JUnit |
+| [6. System Testing](#6-system-testing) | The whole game on real machines, Windows first | Black box, non-functional | Manual |
 
 ---
 
 ## 1. Scope
 
-### 1.1 What is tested (the integrated final game)
+### 1.1 What we test
 
-The final game is the JavaFX front end (`meteorstrike` package: `Main`, `Screens`, `GameScreen`, `GameData`, `Ui`, `Sprites`, `AsteroidSprite`, `TutorialAnims`, `Credits`, `Launcher`) connected to the back end (`meteorstrike.logic`). Every feature a player, parent or teacher can reach from the GUI is in scope:
+The final game: the JavaFX front end (`Main`, `Screens`, `GameScreen`, `GameData`, `Ui`, `Sprites`, `AsteroidSprite`, `TutorialAnims`, `Credits`, `Launcher`) on top of the back end (`meteorstrike.logic`). Everything a player, parent or teacher can reach from the screen is in scope:
 
-* **Main menu (first screen):** LOG IN, HIGH SCORES, HOW TO PLAY, PARENT / TEACHER and EXIT, with a credits card (developers, team number, term, course).
-* **Accounts:** create account (password rules), log in or out, show or hide the password.
-* **Gameplay:** typing to lock onto and destroy asteroids, scoring (small/medium/big asteroids by word length: 10/50/100 points × 0.75 Easy, 1 Normal, 1.5 Hardcore; −5 per wrong key), planet shield and status bar, game over, level clear, speed-up as the level goes on, pause (Esc, `0` or the PAUSE button), restart and quit.
-* **Levels:** tutorial (level 0, infinite shield, needs a login), levels 1–5 (Moon, Mars, Saturn, Neptune, Titan), unlocking levels, level select, three difficulties (Easy, Normal, Hardcore) that change how crowded the screen is, how often power-ups appear, the points and the titan's health.
-* **Power-ups:** Slow Time (`1`), Grapeshot (`2`, area blast around the next word typed) and Mega Blast (`3`), at most 3 of each, usable on every level. A free Mega Blast when the screen is nearly full (not on Hardcore), and at least one power-up on every level.
-* **Titan fights:** every level ends with its own titan (Moon Titan, Mars Titan, Saturn Titan, Neptune Titan, Titan King). Its health depends on the level and difficulty, it attacks every 10 s for 1 shield bar, and typed asteroids are thrown at it.
-* **Saving:** autosave after each level ("saving..." then "Game successfully saved"), save from the Exit dialog.
-* **High scores:** top ten per level, stored in `data/highscores.json`, viewable without logging in.
-* **Statistics and settings:** session and lifetime statistics, the sound on/off setting, and the default difficulty.
-* **Parent / teacher mode:** setting up the parental password, a table of every account, viewing a player's statistics and progress, creating accounts, resetting a password, resetting typing statistics, resetting high scores, daily or weekly play-time limits, and allowed play hours.
-* **How to Play:** six animated steps and a **TRY IT!** button.
+* **Main menu:** LOG IN, HIGH SCORES, HOW TO PLAY, PARENT / TEACHER, EXIT, and the credits.
+* **Accounts:** create an account, log in and out, show or hide the password, change your own password.
+* **Gameplay:** typing to destroy asteroids; points by word length (small 10, medium 50, big 100, × 0.75 / 1 / 1.5 for Easy / Normal / Hardcore; −5 per wrong key); the shield; losing and clearing a level; speed-up; pause, restart and quit.
+* **Levels:** the tutorial (needs a login, shield can't break), levels 1–5 (Moon to Titan), unlocking, level select and the three difficulties.
+* **Power-ups:** Slow Time (`1`), Grapeshot (`2`) and Mega Blast (`3`), up to 3 of each, plus the free Mega Blast and the guaranteed power-up.
+* **Titan fights** at the end of every level.
+* **Saving:** autosave after each level, and a save when you exit.
+* **High scores:** top ten per level, viewable without logging in.
+* **Statistics and settings:** session and lifetime stats, Sound ON/OFF, default difficulty.
+* **Parent / teacher mode:** the parent password, the table of all accounts, viewing stats, creating accounts, resetting passwords, stats and high scores, play-time limits and play hours.
+* **How to Play:** six animated steps and TRY IT!.
+* **Example data:** the `data/` folder we ship with two players and a parent password (VT-29).
 
-### 1.2 Back-end features that are not in the final game
+### 1.2 Back-end code the game does not use
 
-Some back-end code is **not reachable from the GUI**. It is covered by **unit tests only**. It has no validation or system tests, because a user cannot use it in the delivered game:
+This code has unit tests only, because no screen reaches it:
 
-| Code | Status in the final game |
-|------|--------------------------|
-| `AccountManager.changePassword(...)`, `AccountManager.changeUsername(...)` | No screen calls them. A parent can reset a password, but players cannot change their own password or username. |
-| `Progress.Settings.musicEnabled` | Saved, but there is no music toggle and no music. |
-| `Progress.Settings.soundEnabled` / the Sound ON/OFF toggle | The setting is shown and saved, but the game **plays no sound**. VT-21 records this. |
-| `Statistics.highestLevel`, `Statistics.levelPeakWpm` | Recorded and saved, but no screen shows them. |
-| `GameState.MENU`, `Boss.setPosition(...)`, `Planet.setMaxPlanetShield(...)`, `PowerUpInventory.cancelSlowTime()` | Never used by the UI (Slow Time is no longer cancelled when a titan fight starts). |
+| Code | Why it has no GUI test |
+|------|------------------------|
+| `AccountManager.changeUsername(...)` | Players can change their password (VT-28), but not their username. |
+| `Progress.Settings.musicEnabled` | Saved, but there is no music. |
+| `Progress.Settings.soundEnabled` | The Sound toggle is saved, but the game **plays no sound** (VT-21). |
+| `Statistics.highestLevel`, `Statistics.levelPeakWpm` | Saved, but not shown anywhere. |
+| `GameState.MENU`, `Boss.setPosition(...)`, `Planet.setMaxPlanetShield(...)`, `PowerUpInventory.cancelSlowTime()` | Never called by the UI. |
 
 ### 1.3 Out of scope
 
-* Pixel-level checks of artwork and animations (`Sprites`, `TutorialAnims`). They are inspected by eye during the system tests.
-* Automated GUI testing (for example TestFX). The course does not require it, and every GUI path is covered by manual tests.
-* Security against someone with direct access to the `data/` folder. Passwords are stored in plain JSON by design, for a classroom game.
+* Pixel-perfect checks of the artwork and animations. We look at them during the system tests.
+* Automated GUI testing (such as TestFX). The course doesn't require it, and every screen has manual tests.
+* Protecting the `data/` folder from someone who can open it. Passwords are plain JSON on purpose; this is a classroom game.
 
 ---
 
@@ -53,47 +54,41 @@ Some back-end code is **not reachable from the GUI**. It is covered by **unit te
 
 ### 2.1 White box and black box
 
-We use both approaches because they find different kinds of faults:
+We use both, because they catch different bugs.
 
-* **White box (structural)** testing is used mainly in unit and integration tests. Test cases come from the source: every `if`/`else` branch, guard clause and thrown exception, and every loop edge. Examples are the spawn loop in `GameLoop.updateSpawning`, the no-repeat loop in `WordBank.getRandomWord`, and the "lose is checked before win" order in `GameLoop.checkWinOrLose`. Boundary values come from the constants (shield 0 and 1, `MAX_CHARGES` = 3, top-ten trimming at 10 and 11 entries, password length 5 and 6, and day or week roll-over for play-time limits).
-* **Black box (functional)** testing is used mainly in validation and system tests. Test cases come from the requirements and use cases, without looking at the code. We use equivalence classes (valid or invalid passwords, unlocked or locked levels, normal or boss level), boundary values (exactly 10 asteroids to clear level 1, a 1-minute play limit), and end-to-end scenarios (new player → tutorial → level 5 boss). Non-functional requirements (Windows support, keyboard-only use, no crash on bad data, scaling) are tested here too.
+* **White box** (unit and integration tests): cases come from the code. We cover every branch, guard clause and exception, and the boundaries in the constants: shield 1 → 0, 3 power-up charges, 10 vs 11 high scores, 5 vs 6 password characters, and the day or week roll-over of play-time limits.
+* **Black box** (validation and system tests): cases come from the requirements and use cases, not the code. We use equivalence classes (valid or invalid passwords, locked or unlocked levels), boundary values (exactly 10 asteroids, a 1-minute limit) and end-to-end scenarios. Non-functional requirements (Windows, keyboard-only use, bad save files, scaling) are tested here too.
 
-Each test case's **Test Category** field says which technique it uses.
+Each case's **Test Category** says which one it uses.
 
-### 2.2 Test levels and order
+### 2.2 Order
 
-1. **Unit:** every public method of every back-end class, automated with JUnit 5 and run on every build with `mvnw test`.
-2. **Integration:** **bottom-up**. Already-tested units are combined into larger subsystems, using JUnit test classes as drivers. Then the `GameData` bridge and the JavaFX screens are added on top and checked by hand. Details are in [section 4](#4-integration-testing).
-3. **Validation:** each requirement is checked against the integrated game, through the GUI, as a user would use it.
-4. **System:** the whole game is tested on the target platform (Windows 10/11 with JDK 25), and also on macOS and Linux.
+1. **Unit:** every public back-end method, with JUnit 5.
+2. **Integration:** bottom-up, with JUnit classes as drivers, then the screens by hand ([section 4](#4-integration-testing)).
+3. **Validation:** each requirement through the GUI, the way a user would.
+4. **System:** the whole game on Windows 10/11 with JDK 25, then macOS and Linux.
 
-### 2.3 Test environment
+### 2.3 Environment and test data
 
 | Item | Value |
 |------|-------|
-| Language / build | Java 25 (`maven.compiler.release` 25), Maven wrapper (`mvnw` / `mvnw.cmd`) |
-| Libraries | JavaFX 25 (controls, fxml, media), Gson 2.13.2 |
-| Test framework | JUnit Jupiter 5.13.4 through `maven-surefire-plugin` 3.5.2 |
-| IDE | IntelliJ IDEA (run with `Launcher`, coverage with _Run with Coverage_) |
-| Primary OS | Windows 10 and Windows 11 (64-bit) |
-| Secondary OS | macOS 14+, Ubuntu 22.04+ |
-| Test runs so far | JUnit with `mvnw clean test` on OpenJDK 25.0.5 (Linux). Manual cases on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display, driven by an external script (xdotool) that pressed keys, clicked and read the screen and the game state. Windows runs still to do. |
-| Test data | JUnit tests use `@TempDir` folders and small word files in `src/test/resources/words/`. Manual tests start from a fresh `data/` folder unless a test says otherwise. |
+| Build | Java 25, Maven wrapper (`mvnw` / `mvnw.cmd`) |
+| Libraries | JavaFX 25, Gson 2.13.2 |
+| Tests | JUnit Jupiter 5.13.4, Surefire 3.5.2 |
+| IDE | IntelliJ IDEA (run `Launcher`) |
+| Target OS | Windows 10 and 11 (64-bit); also macOS 14+ and Ubuntu 22.04+ |
+| Test data | JUnit uses `@TempDir` folders and the word files in `src/test/resources/words/`. Manual tests use the example `data/` folder from the repository (kid1, kid2, parent password `teach`) or start with no `data/` folder when the case says so. Keep a clean copy of the example folder, because playing changes it. |
+
+**How the manual results so far were produced.** Lance ran them on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual screen. A script sent the key presses and clicks and read the text on screen; for the asteroids it read the game's own objects. No game code was changed for testing. Most manual cases were run on 2026-12-04. The 2026-12-05 code only changed the Exit dialog and added Change Password, so those parts (ST-06, VT-28) and the example data (VT-29) were run again on 2026-12-05. **None of the manual cases has been run on Windows yet.**
 
 ### 2.4 Entry and exit criteria
 
-* **Entry:** the code compiles, `mvnw test` runs, and the game starts with `mvnw javafx:run`.
-* **Exit (release):**
-  * 100% of JUnit tests pass.
-  * Every integration, validation and system test case has been run at least once on the final build.
-  * No _Fail_ remains on a must-have requirement. A known failure on a minor requirement is acceptable only if the Remarks field explains it.
-  * At least one Windows system test passes.
+* **Entry:** the code compiles, `mvnw test` runs and the game starts.
+* **Exit:** all JUnit tests pass; every case has been run on the final build; no must-have requirement fails (a known minor failure needs a remark); at least one Windows system test passes.
 
-### 2.5 How results are recorded
+### 2.5 Recording results
 
-Each test case follows the course template. The fields are Test Case Name, Description, Steps, Pre-Requisites, Expected Results, Category, Requirement, Automation, Date Run, Pass/Fail, Test Results and Remarks. Whoever runs a manual test fills in **Date Run**, **Pass/Fail**, **Test Results** and **Remarks**. For a failure, Remarks gives the issue number.
-
-**Requirement references:** where the code's Javadoc already names a requirement number (for example FR 8, FR 13, FR 23, NFR 14, NFR 26), the test case uses it. Other requirements are named by feature, to match the Requirements page.
+Every case uses the course template. Whoever runs a case fills in Date Run, Pass/Fail, Test Results and Remarks, and puts their name in Remarks. A failure gets an issue number. Requirement numbers (FR 8, NFR 26, …) come from the code's Javadoc where it names them; otherwise the requirement is named by feature.
 
 ---
 
@@ -101,37 +96,24 @@ Each test case follows the course template. The fields are Test Case Name, Descr
 
 ### Approach
 
-Unit testing checks each back-end class in `meteorstrike.logic` on its own, before it is connected to anything else. We chose this package because it holds all the game's **business logic**: the rules of play (`GameLoop`, `Asteroid`, `AsteroidSize`, `Planet`, `Score`, `Level`, `Difficulty`, `Boss`, `PowerUpInventory`, `WordBank`), accounts and parental controls (`AccountManager`, `Credentials`, `PlayWindow`, `GlobalSettings`), player data (`Progress`, `Statistics`, `HighScoreBoard`, `HighScoreEntry`, `Account`), and persistence (`JsonDataRepository`, `LevelSaver`). These classes were designed to have **no JavaFX dependencies**. For example, the UI's `AnimationTimer` only passes the elapsed time to `GameLoop.tick(double)`, and key presses go to `GameLoop.handleKey(char)`. So every rule can be tested quickly and deterministically without opening a window. The one UI-package class with a unit test is `Credits`, which was written without JavaFX on purpose so the main-menu credit text can be checked by `CreditsTest`. To choose what to test, we went through every class and wrote tests for **every important public method**: constructors (including invalid arguments), state-changing methods, and anything whose result the UI depends on. Simple getters are tested as part of these tests. Small value types (`PowerUp`, `GameState`, `LevelSummary`) are exercised through the classes that use them. The other JavaFX classes (`Main`, `Screens`, `GameScreen`, `Ui`, `Sprites`, `AsteroidSprite`, `TutorialAnims`, `Launcher`, `GameData`) need a running JavaFX toolkit and a person to look at the screen, so as the course allows they are tested by hand in the integration, validation and system tests.
+Unit tests check each class in `meteorstrike.logic` on its own. That package holds all of the game's rules: gameplay (`GameLoop`, `Asteroid`, `AsteroidSize`, `Planet`, `Score`, `Level`, `Difficulty`, `Boss`, `PowerUpInventory`, `WordBank`), accounts and parental controls (`AccountManager`, `Credentials`, `PlayWindow`, `GlobalSettings`), player data (`Progress`, `Statistics`, `HighScoreBoard`, `HighScoreEntry`, `Account`) and saving (`JsonDataRepository`, `LevelSaver`). We kept JavaFX out of these classes on purpose. The screen only passes the frame time to `GameLoop.tick(double)` and each key to `GameLoop.handleKey(char)`, so every rule can be tested quickly without opening a window. `Credits` is the one UI class with a unit test; it has no JavaFX either, so `CreditsTest` can check the credit text.
 
-We use **JUnit 5 (Jupiter 5.13.4)**, declared in `pom.xml` and run by the **Maven Surefire plugin**. `mvnw test` (or `mvnw.cmd test` on Windows) runs the full suite. In IntelliJ, _Run with Coverage_ shows line and branch coverage. We use these JUnit features:
+We tested every important public method: constructors (including bad arguments), anything that changes state, and anything the screens rely on. Getters are checked along the way, and the small types (`PowerUp`, `GameState`, `LevelSummary`) through the classes that use them. The other JavaFX classes need a running window and someone looking at it, so they are tested by hand in sections 4–6.
 
-* `@BeforeEach` gives each test a fresh object.
-* `@TempDir` gives each persistence test a new temporary folder, so `JsonDataRepository`, `AccountManager`, `LevelSaver` and `PlayWindow` tests write real JSON files without touching a player's `data/` folder.
-* `assertThrows` checks that guard clauses throw the right exceptions.
-* `assertEquals(expected, actual, delta)` compares speeds, WPM, accuracy and multipliers.
+The tests use JUnit 5 (Jupiter 5.13.4), run by Maven Surefire. `@BeforeEach` gives each test a fresh object, `@TempDir` gives the saving tests a throwaway folder so they write real JSON without touching anyone's `data/`, `assertThrows` checks the guard clauses, and `assertEquals` with a delta compares speeds, WPM and multipliers. To make results repeatable, `GameLoop` takes a seeded `Random` (and one test uses a `Random` that never rolls a power-up, to prove the guaranteed one), `WordBank` loads small word files from `src/test/resources/words/` (including deliberately broken ones), and the date and time rules take a fixed `LocalDate` or `LocalTime` instead of reading the clock.
 
-Randomness and time are controlled so that results can be repeated. `GameLoop` has a constructor that takes a seeded `java.util.Random`, and `GameLoopTest` also uses a `Random` that never rolls a power-up, to prove the guaranteed power-up. `WordBank` loads small fixture files in `src/test/resources/words/`: `test_words.txt` and the malformed files `bad_format.txt`, `bad_tier.txt`, `bad_number.txt`, `bad_words.txt`, `dup_words.txt` and `repeat_words.txt`. Date and time rules are tested by passing a fixed value instead of using the system clock: a `LocalDate` for the daily and weekly play-time limits (`addPlayTime(int, LocalDate)`, `isOverPlayTimeLimit(LocalDate)`), and a `LocalTime` for play hours (`isOutsidePlayWindow(LocalTime)`, `PlayWindow.allows`). So the result does not depend on when the test is run.
+**White box.** At least one test per branch. For example:
 
-Our strategy combines **white-box** and **black-box** test design. On the white-box side, we read each method and write at least one test per branch. Examples:
+* `GameLoop.checkWinOrLose`: losing is checked before winning, and the goal → titan → cleared path;
+* `GameLoop.typeLetter`: no target, wrong letter, word finished, Grapeshot armed, titan fight;
+* `GameLoop.updatePityMegaBlast`: every condition for the free Mega Blast;
+* `WordBank.getRandomWord`: the no-repeat loop still ends when every word is recent.
 
-* the "lose is checked before win" order and the "goal reached → titan fight → titan defeated" path in `GameLoop.checkWinOrLose`;
-* the "no target / wrong letter / word finished / Grapeshot armed / titan fight" paths in `GameLoop.typeLetter`;
-* the free Mega Blast conditions in `GameLoop.updatePityMegaBlast` (difficulty, tutorial, cooldown, already holding one, screen count);
-* the loop in `WordBank.getRandomWord` that must still end when every word is recent (`duplicateWordsDoNotHang`, `smallTierAllowsRepeat`).
+**Boundaries.** Shield 1 → 0 and below 0; word length 5/6 and 8/9; the 3-charge and on-screen caps; 10 high scores; levels −1 and 6; the first and last minute of play hours and windows past midnight; WPM before 1 s; the score floor at 0; day 1 and day 7 of a play-time period; the titan's attack just before and after 10 s.
 
-We also test every **boundary**:
+**Black box.** One value from each equivalence class: valid and invalid passwords, safe and Windows-invalid usernames, existing and missing accounts, tutorial and titan levels, the three difficulties, good and bad typed times, parent and player callers. Some tests load the example JSON from our design document and check the saved field names. Corrupt files are written on purpose to check that the game falls back to defaults instead of crashing (NFR 26).
 
-* shield 1 → 0 (`exactDamageDestroysPlanet`, `notDestroyedWithOneBarLeft`) and damage below zero (`shieldDoesNotGoBelowZero`);
-* word length 5/6 and 8/9 for asteroid size (`sizeComesFromWordLength`);
-* the 3-charge power-up cap (`collectStopsAtMax`) and the on-screen cap (`spawningStopsAtOnScreenCap`);
-* the 10-entry high-score cap (`keepsOnlyTopTen`);
-* level numbers −1 and 6 (`negativeLevelThrows`, `levelAboveMaxThrows`);
-* the start and end minute of a play window, and windows over midnight (`daytimeWindowBoundaries`, `overnightWindowCrossesMidnight`);
-* the first second of WPM (`wpmIsZeroBeforeOneSecond`) and the score floor at 0 (`scoreDoesNotGoNegative`);
-* the next day and the seventh day of a play-time period (`dailyPlayTimeStartsOverNextDay`, `weeklyPlayTimeLastsSevenDays`);
-* the titan's attack just before and just after 10 s (`bossAttacksPlanet`).
-
-On the black-box side, we split inputs into **equivalence classes**: valid and invalid passwords, safe and Windows-invalid usernames, existing and missing accounts, tutorial and titan levels, the three difficulties, valid and invalid typed times, and parent and non-parent callers. We test one value from each class. Some tests also check the documented **file format**: `loadsExampleJsonFromDesignDoc` loads the example JSON from our design document, and `jsonFieldNamesMatchFileFormat` checks the saved field names. Corrupt files are tested by writing invalid JSON and checking that the game falls back to defaults instead of crashing (NFR 26). Every bug found during development gets a regression test before it is fixed. The rule for the team is that **all tests must pass before a merge request goes into `main`**.
+Every bug we fix gets a regression test first, and all tests must pass before a merge into `main`.
 
 ### How to run
 
@@ -167,27 +149,26 @@ To run with coverage in IntelliJ, right-click `src/test/java` and choose **Run '
 | `HighScoreBoardTest` | `HighScoreBoard` | 10 | Sorted highest first, top-ten trimming, separate levels, reset to defaults, defensive copy, rename, a player's best on the table |
 | `AccountTest` | `Account` | 1 | Getters return the same parts |
 | `JsonDataRepositoryTest` | `JsonDataRepository` | 20 | Save and load round trips, three files per account, case-insensitive names, unsafe or Windows-invalid names, rename, corrupt files |
-| `AccountManagerTest` | `AccountManager` | 31 | Create and login, password rules, duplicates, parental password override and rules, parent-only actions, parent manages every account, statistics reset clears best scores, play-time limits, change password/username (back-end only) |
+| `AccountManagerTest` | `AccountManager` | 34 | Create and login, password rules, duplicates, parental password override and rules, parent-only actions, parent manages every account, statistics reset clears best scores, play-time limits, changing your own password (with the parent password when needed), change username (back-end only) |
 | `LevelSaverTest` | `LevelSaver` | 11 | Unlock on clear, no unlock on loss, replay, max level, statistics, high-score rule (best on the table), score shows after a reset, tutorial, preconditions |
 | `CreditsTest` | `Credits` (UI package, no JavaFX) | 6 | Team line, term, course line, all five developers by full name, "A, B and C" joining |
-| **Total** |  | **274** |  |
+| **Total** |  | **277** |  |
 
 ### Latest run
 
 | Date run | Environment | Result |
 |----------|-------------|--------|
-| 2026-12-04 | Newest code: `mvnw clean test` on Linux, OpenJDK 25.0.5, Maven 3.9.9 (wrapper), Surefire 3.5.2 | **274 of 274 passed**, 0 failures, 0 errors, 0 skipped. BUILD SUCCESS. No `data/` folder left behind |
+| 2026-12-04 | `mvnw clean test`, Linux, OpenJDK 25.0.5 | 274 of 274 passed |
+| 2026-12-05 | Newest code (adds Change Password): `mvnw clean test`, Linux, OpenJDK 25.0.5 | **277 of 277 passed**, BUILD SUCCESS, no `data/` folder left behind |
 
-> Re-run with `mvnw.cmd test` on Windows before the final submission and add a row here.
+> Add a row after running `mvnw.cmd test` on Windows.
 
 ### Methods tested only indirectly
 
-These public methods have no test of their own, but other tests exercise them:
-
-* **`Asteroid`:** `hasReachedPlanet`, `setSpeedMultiplier`, `getSpeedMultiplier`, `distanceTo` and `resetTyping` run in every `GameLoopTest` that moves asteroids, uses Slow Time or fires Grapeshot (for example `asteroidHitDamagesPlanet`, `slowTimeSparesAsteroidsFlyingAtBoss`, `grapeshotRedirectsNearbyAsteroidsInBossFight`).
-* **`PowerUp`:** `canSpawnOn`, `isTimed` and `getSpeedFactor` are used by `PowerUpInventoryTest` and `GameLoopTest.canUsePowerUpRules`.
-* **`Planet`:** `reset` is checked by `GameLoopTest.restartResetsEverything`.
-* **`GameData`** (UI bridge): part of the UI layer, so it is covered by the manual integration tests IT-16 to IT-24 instead of JUnit.
+* **`Asteroid`:** `hasReachedPlanet`, `setSpeedMultiplier`, `getSpeedMultiplier`, `distanceTo` and `resetTyping` run in every `GameLoopTest` that moves asteroids or uses a power-up.
+* **`PowerUp`:** `canSpawnOn`, `isTimed` and `getSpeedFactor` run in `PowerUpInventoryTest` and `GameLoopTest.canUsePowerUpRules`.
+* **`Planet`:** `reset` runs in `GameLoopTest.restartResetsEverything`.
+* **`GameData`:** part of the UI, so it is covered by the manual tests IT-16 to IT-24.
 
 ---
 
@@ -195,7 +176,7 @@ These public methods have no test of their own, but other tests exercise them:
 
 ### Strategy: bottom-up integration
 
-We use **bottom-up integration**. The architecture has clear layers, and the lowest layer (the model classes in `meteorstrike.logic`) was built and unit tested first, while the JavaFX screens were still being designed. Building upward from tested parts meant every layer was combined with layers that were already known to work.
+We built and unit tested the model classes first, while the screens were still being designed, so bottom-up was the natural order: each new layer was joined to layers that already worked.
 
 ```
 Layer 4  JavaFX screens        Main, Screens, GameScreen, Ui, Sprites, AsteroidSprite, TutorialAnims
@@ -209,13 +190,13 @@ Layer 1  Model / persistence    Asteroid, AsteroidSize, Planet, Credentials, Pla
                                 PowerUpInventory, WordBank     GlobalSettings, JsonDataRepository
 ```
 
-**Process:**
+**How each step was done:**
 
-1. **Layer 1 → Layer 2, game engine (IT-01 to IT-07, IT-15).** The tested model classes are combined into `GameLoop`. The JUnit classes `GameLoopTest` and `AsteroidScoringTest` act as the **drivers**: they build the real `Level`, `Planet` and `WordBank` objects, call `tick()` and `handleKey()` the way the UI's `AnimationTimer` and key handler will, and check the combined state. **No stubs are needed**, because everything below `GameLoop` is real and already tested. We control two things so the results can be repeated: a seeded `Random` and the `test_words.txt` fixture.
-2. **Layer 1 → Layer 2, persistence (IT-08 to IT-14).** `Credentials`, `PlayWindow`, `Progress`, `Statistics`, `HighScoreBoard` and `GlobalSettings` are combined with `JsonDataRepository`. Then `AccountManager` is added, then `LevelSaver`, and then `LevelSaver` is connected to a real `GameLoop`. The drivers are `AccountManagerTest`, `PlayWindowTest`, `LevelSaverTest` and `JsonDataRepositoryTest`. Each works in a JUnit `@TempDir`, so real files are written and read back without touching the player's data.
-3. **Layer 2 → Layer 3 → Layer 4, UI (IT-16 to IT-24).** `GameData` and the screens are added last. Here the **tester acts as the driver**: they run the game and use one connection at a time, then check both the screen and the JSON files in `data/`. No stubs are needed, because the real back end is underneath.
+1. **Model → game engine (IT-01 to IT-07, IT-15).** `GameLoopTest` and `AsteroidScoringTest` are the drivers. They build real `Level`, `Planet` and `WordBank` objects and call `tick()` and `handleKey()` the way the screen does. No stubs are needed because everything underneath is real and already tested. A seeded `Random` and a fixed word file keep the results repeatable.
+2. **Model → saving (IT-08 to IT-14).** The data classes are joined to `JsonDataRepository`, then `AccountManager`, then `LevelSaver`, and finally `LevelSaver` to a real `GameLoop`. The drivers (`AccountManagerTest`, `PlayWindowTest`, `LevelSaverTest`, `JsonDataRepositoryTest`) work in a `@TempDir`, so real files are written and read back.
+3. **Back end → `GameData` → screens (IT-16 to IT-24).** Added last, with the tester as the driver: use one connection at a time, then check the screen and the JSON files in `data/`.
 
-Because the order is bottom-up, any fault found in a manual UI test can be narrowed down quickly. The layers below it have already passed their automated tests, so the fault is most likely in `GameData` or in the screen being tested.
+Because everything below has already passed, a bug found in a manual UI test is almost always in `GameData` or the screen itself.
 
 ---
 
@@ -303,7 +284,7 @@ Automated: `GameLoopTest.firstLetterLocksTarget`, `typingWordDestroysAsteroid`, 
 
 **Date Run:**
 </td>
-<td>2026-12-04</td>
+<td>2026-12-05</td>
 </tr>
 <tr>
 <td>
@@ -319,7 +300,7 @@ Automated: `GameLoopTest.firstLetterLocksTarget`, `typingWordDestroysAsteroid`, 
 </td>
 <td>
 
-Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+`mvnw clean test` on the newest code: 277 of 277 tests passed.
 </td>
 </tr>
 <tr>
@@ -327,10 +308,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 
 **Remarks:**
 </td>
-<td>
-
-Tester: Lance. Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
-</td>
+<td>Tester: Lance.</td>
 </tr>
 </table>
 
@@ -413,7 +391,7 @@ Automated: `GameLoopTest.spawnsAsteroidsOverTime`, `stopsSpawningAtRequiredCount
 
 **Date Run:**
 </td>
-<td>2026-12-04</td>
+<td>2026-12-05</td>
 </tr>
 <tr>
 <td>
@@ -429,7 +407,7 @@ Automated: `GameLoopTest.spawnsAsteroidsOverTime`, `stopsSpawningAtRequiredCount
 </td>
 <td>
 
-Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+`mvnw clean test` on the newest code: 277 of 277 tests passed.
 </td>
 </tr>
 <tr>
@@ -437,10 +415,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 
 **Remarks:**
 </td>
-<td>
-
-Tester: Lance. Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
-</td>
+<td>Tester: Lance.</td>
 </tr>
 </table>
 
@@ -526,7 +501,7 @@ Automated: `GameLoopTest.asteroidHitDamagesPlanet`, `gameOverWhenShieldGone`, `t
 
 **Date Run:**
 </td>
-<td>2026-12-04</td>
+<td>2026-12-05</td>
 </tr>
 <tr>
 <td>
@@ -542,7 +517,7 @@ Automated: `GameLoopTest.asteroidHitDamagesPlanet`, `gameOverWhenShieldGone`, `t
 </td>
 <td>
 
-Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+`mvnw clean test` on the newest code: 277 of 277 tests passed.
 </td>
 </tr>
 <tr>
@@ -550,10 +525,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 
 **Remarks:**
 </td>
-<td>
-
-Tester: Lance. Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
-</td>
+<td>Tester: Lance.</td>
 </tr>
 </table>
 
@@ -639,7 +611,7 @@ Automated: `GameLoopTest.speedUsesDifficulty`, `levelSpeedsUpAsAsteroidsAreDestr
 
 **Date Run:**
 </td>
-<td>2026-12-04</td>
+<td>2026-12-05</td>
 </tr>
 <tr>
 <td>
@@ -655,7 +627,7 @@ Automated: `GameLoopTest.speedUsesDifficulty`, `levelSpeedsUpAsAsteroidsAreDestr
 </td>
 <td>
 
-Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+`mvnw clean test` on the newest code: 277 of 277 tests passed.
 </td>
 </tr>
 <tr>
@@ -663,10 +635,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 
 **Remarks:**
 </td>
-<td>
-
-Tester: Lance. Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
-</td>
+<td>Tester: Lance.</td>
 </tr>
 </table>
 
@@ -755,7 +724,7 @@ Automated: `GameLoopTest.powerUpKeyWithoutChargeDoesNothing`, `megaBlastClearsSc
 
 **Date Run:**
 </td>
-<td>2026-12-04</td>
+<td>2026-12-05</td>
 </tr>
 <tr>
 <td>
@@ -771,7 +740,7 @@ Automated: `GameLoopTest.powerUpKeyWithoutChargeDoesNothing`, `megaBlastClearsSc
 </td>
 <td>
 
-Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+`mvnw clean test` on the newest code: 277 of 277 tests passed.
 </td>
 </tr>
 <tr>
@@ -779,10 +748,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 
 **Remarks:**
 </td>
-<td>
-
-Tester: Lance. Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
-</td>
+<td>Tester: Lance.</td>
 </tr>
 </table>
 
@@ -868,7 +834,7 @@ Automated: `GameLoopTest.everyLevelHasATitanExceptTutorial`, `bossHealthByDiffic
 
 **Date Run:**
 </td>
-<td>2026-12-04</td>
+<td>2026-12-05</td>
 </tr>
 <tr>
 <td>
@@ -884,7 +850,7 @@ Automated: `GameLoopTest.everyLevelHasATitanExceptTutorial`, `bossHealthByDiffic
 </td>
 <td>
 
-Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+`mvnw clean test` on the newest code: 277 of 277 tests passed.
 </td>
 </tr>
 <tr>
@@ -892,10 +858,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 
 **Remarks:**
 </td>
-<td>
-
-Tester: Lance. Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
-</td>
+<td>Tester: Lance.</td>
 </tr>
 </table>
 
@@ -978,7 +941,7 @@ Automated: `GameLoopTest.pauseStopsTheLoop`, `zeroKeyTogglesPause`, `restartRese
 
 **Date Run:**
 </td>
-<td>2026-12-04</td>
+<td>2026-12-05</td>
 </tr>
 <tr>
 <td>
@@ -994,7 +957,7 @@ Automated: `GameLoopTest.pauseStopsTheLoop`, `zeroKeyTogglesPause`, `restartRese
 </td>
 <td>
 
-Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+`mvnw clean test` on the newest code: 277 of 277 tests passed.
 </td>
 </tr>
 <tr>
@@ -1081,17 +1044,14 @@ Checks that an account created through `AccountManager` is written as three JSON
 
 **Automation:**
 </td>
-<td>
-
-Automated: `AccountManagerTest.createAccountThenLogin`, `saveCurrentProgressPersists`, `playTimeIsSavedBetweenLogins`, `createDuplicateUsernameFails`, `createInvalidUsernameFails`, `passwordRulesEnforced`, `logoutClearsEverything`
-</td>
+<td>Automated: AccountManagerTest.createAccountThenLogin, saveCurrentProgressPersists, playTimeIsSavedBetweenLogins, createDuplicateUsernameFails, createInvalidUsernameFails, passwordRulesEnforced, logoutClearsEverything, changeOwnPasswordReportsEachProblem</td>
 </tr>
 <tr>
 <td>
 
 **Date Run:**
 </td>
-<td>2026-12-04</td>
+<td>2026-12-05</td>
 </tr>
 <tr>
 <td>
@@ -1107,7 +1067,7 @@ Automated: `AccountManagerTest.createAccountThenLogin`, `saveCurrentProgressPers
 </td>
 <td>
 
-Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+`mvnw clean test` on the newest code: 277 of 277 tests passed.
 </td>
 </tr>
 <tr>
@@ -1115,10 +1075,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 
 **Remarks:**
 </td>
-<td>
-
-Tester: Lance. Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
-</td>
+<td>Tester: Lance.</td>
 </tr>
 </table>
 
@@ -1142,7 +1099,7 @@ Tester: Lance. Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 
 </td>
 <td>
 
-Checks the parental-password flow from start to finish. It is set once and saved in `settings.json`. After that, creating an account needs a parent, parent-only actions throw for players, and a parent can manage **every** account (including ones created without the parental box). Editing the logged-in child keeps their unsaved progress, and resetting statistics also clears the child's best scores.
+Checks the parental-password flow from start to finish. It is set once and saved in `settings.json`. After that, creating an account needs a parent, parent-only actions throw for players, and a parent can manage **every** account (including ones created without the parental box). Editing the logged-in child keeps their unsaved progress, and resetting statistics also clears the child's best scores. A player with parental controls needs the parent password to change their own password, and typing it does not unlock parent mode.
 </td>
 </tr>
 <tr>
@@ -1193,7 +1150,7 @@ Checks the parental-password flow from start to finish. It is set once and saved
 </td>
 <td>
 
-Automated: `AccountManagerTest.createNeedsParentOnceParentalPasswordSet`, `parentalControlsNeedParentalPassword`, `parentalPasswordOnlyChangedByParent`, `parentalPasswordNeededToCreateButNotForUntickedPlayer`, `parentOnlyActionsBlockedForPlayers`, `parentCanResetPassword`, `parentCanEditAccountWithoutOwnParentalControls`, `parentEditKeepsUnsavedProgress`, `resetStatisticsClearsLevelBestScores`, `parentSeesEveryAccount`, `parentalPasswordLogsIntoAnyAccount`, `logoutParentKeepsPlayerLoggedIn`, `dailyPlayTimeLimit`, `weeklyPlayTimeLimit`, `playTimeLimitCanBeTurnedOff`
+Automated: `AccountManagerTest.createNeedsParentOnceParentalPasswordSet`, `parentalControlsNeedParentalPassword`, `parentalPasswordOnlyChangedByParent`, `parentalPasswordNeededToCreateButNotForUntickedPlayer`, `parentOnlyActionsBlockedForPlayers`, `parentCanResetPassword`, `parentCanEditAccountWithoutOwnParentalControls`, `parentEditKeepsUnsavedProgress`, `resetStatisticsClearsLevelBestScores`, `parentSeesEveryAccount`, `parentalPasswordLogsIntoAnyAccount`, `logoutParentKeepsPlayerLoggedIn`, `dailyPlayTimeLimit`, `weeklyPlayTimeLimit`, `playTimeLimitCanBeTurnedOff`, controlledPlayerChangesOwnPasswordWithParentPassword, uncontrolledPlayerChangesOwnPasswordWithoutParent
 </td>
 </tr>
 <tr>
@@ -1201,7 +1158,7 @@ Automated: `AccountManagerTest.createNeedsParentOnceParentalPasswordSet`, `paren
 
 **Date Run:**
 </td>
-<td>2026-12-04</td>
+<td>2026-12-05</td>
 </tr>
 <tr>
 <td>
@@ -1217,7 +1174,7 @@ Automated: `AccountManagerTest.createNeedsParentOnceParentalPasswordSet`, `paren
 </td>
 <td>
 
-Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+`mvnw clean test` on the newest code: 277 of 277 tests passed.
 </td>
 </tr>
 <tr>
@@ -1225,10 +1182,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 
 **Remarks:**
 </td>
-<td>
-
-Tester: Lance. Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
-</td>
+<td>Tester: Lance.</td>
 </tr>
 </table>
 
@@ -1311,7 +1265,7 @@ Automated: `AccountManagerTest.parentCanResetGlobalHighScores`, `changeUsernameU
 
 **Date Run:**
 </td>
-<td>2026-12-04</td>
+<td>2026-12-05</td>
 </tr>
 <tr>
 <td>
@@ -1327,7 +1281,7 @@ Automated: `AccountManagerTest.parentCanResetGlobalHighScores`, `changeUsernameU
 </td>
 <td>
 
-Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+`mvnw clean test` on the newest code: 277 of 277 tests passed.
 </td>
 </tr>
 <tr>
@@ -1337,7 +1291,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 </td>
 <td>
 
-Tester: Lance. `changeUsername` is back-end only (no UI). It is included here because it connects three components. Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+Tester: Lance. `changeUsername` is back-end only (no UI). It is included here because it connects three components.
 </td>
 </tr>
 </table>
@@ -1421,7 +1375,7 @@ Automated: `LevelSaverTest.clearingLevelUnlocksNextAndSaves`, `losingLevelDoesNo
 
 **Date Run:**
 </td>
-<td>2026-12-04</td>
+<td>2026-12-05</td>
 </tr>
 <tr>
 <td>
@@ -1437,7 +1391,7 @@ Automated: `LevelSaverTest.clearingLevelUnlocksNextAndSaves`, `losingLevelDoesNo
 </td>
 <td>
 
-Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+`mvnw clean test` on the newest code: 277 of 277 tests passed.
 </td>
 </tr>
 <tr>
@@ -1445,10 +1399,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 
 **Remarks:**
 </td>
-<td>
-
-Tester: Lance. Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
-</td>
+<td>Tester: Lance.</td>
 </tr>
 </table>
 
@@ -1531,7 +1482,7 @@ Automated: `LevelSaverTest.savesFromGameLoop`, `runningLevelCannotBeSaved`, `tut
 
 **Date Run:**
 </td>
-<td>2026-12-04</td>
+<td>2026-12-05</td>
 </tr>
 <tr>
 <td>
@@ -1547,7 +1498,7 @@ Automated: `LevelSaverTest.savesFromGameLoop`, `runningLevelCannotBeSaved`, `tut
 </td>
 <td>
 
-Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+`mvnw clean test` on the newest code: 277 of 277 tests passed.
 </td>
 </tr>
 <tr>
@@ -1555,10 +1506,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 
 **Remarks:**
 </td>
-<td>
-
-Tester: Lance. Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
-</td>
+<td>Tester: Lance.</td>
 </tr>
 </table>
 
@@ -1641,7 +1589,7 @@ Automated: `ProgressTest.loadsExampleJsonFromDesignDoc`, `HighScoreBoardTest.loa
 
 **Date Run:**
 </td>
-<td>2026-12-04</td>
+<td>2026-12-05</td>
 </tr>
 <tr>
 <td>
@@ -1657,7 +1605,7 @@ Automated: `ProgressTest.loadsExampleJsonFromDesignDoc`, `HighScoreBoardTest.loa
 </td>
 <td>
 
-Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+`mvnw clean test` on the newest code: 277 of 277 tests passed.
 </td>
 </tr>
 <tr>
@@ -1665,10 +1613,7 @@ Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, B
 
 **Remarks:**
 </td>
-<td>
-
-Tester: Lance. Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
-</td>
+<td>Tester: Lance.</td>
 </tr>
 </table>
 
@@ -1756,7 +1701,7 @@ Automated: `PlayWindowTest` (all 10 tests: `daytimeWindowBoundaries`, `overnight
 
 **Date Run:**
 </td>
-<td>2026-12-04</td>
+<td>2026-12-05</td>
 </tr>
 <tr>
 <td>
@@ -1772,7 +1717,7 @@ Automated: `PlayWindowTest` (all 10 tests: `daytimeWindowBoundaries`, `overnight
 </td>
 <td>
 
-Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+`mvnw clean test` on the newest code: 277 of 277 tests passed.
 </td>
 </tr>
 <tr>
@@ -1866,7 +1811,7 @@ Automated: `AsteroidScoringTest.sizeComesFromWordLength`, `difficultyPointMultip
 
 **Date Run:**
 </td>
-<td>2026-12-04</td>
+<td>2026-12-05</td>
 </tr>
 <tr>
 <td>
@@ -1882,7 +1827,7 @@ Automated: `AsteroidScoringTest.sizeComesFromWordLength`, `difficultyPointMultip
 </td>
 <td>
 
-Run with `mvnw clean test` on OpenJDK 25.0.5 (Linux): 274 of 274 tests passed, BUILD SUCCESS.
+`mvnw clean test` on the newest code: 277 of 277 tests passed.
 </td>
 </tr>
 <tr>
@@ -1899,7 +1844,7 @@ Tester: Lance. New in this version (size by word length and difficulty multiplie
 
 ### Manual integration tests (UI layer)
 
-For each test below, start the game with `mvnw.cmd javafx:run` (or `mvnw javafx:run`) from the project folder. After each test, check both the screen and the files in `data/`.
+Start the game with `mvnw.cmd javafx:run` (or `./mvnw javafx:run`) from the project folder. After each test, check the screen and the files in `data/`.
 
 #### IT-16
 
@@ -1931,7 +1876,7 @@ Checks that when the window opens, `GameData.init()` creates the `JsonDataReposi
 </td>
 <td>
 
-1\. Delete the `data/` folder.<br>2. Start the game.<br>3. Look at the window and the project folder.
+1\. Move the example `data/` folder out of the project folder (put it back afterwards).<br>2. Start the game.<br>3. Look at the window and the project folder.
 </td>
 </tr>
 <tr>
@@ -1941,7 +1886,7 @@ Checks that when the window opens, `GameData.init()` creates the `JsonDataReposi
 </td>
 <td>
 
-The project builds. There is no `data/` folder.
+The project builds. No `data/` folder in the project folder.
 </td>
 </tr>
 <tr>
@@ -2004,7 +1949,7 @@ Started with no `data/` folder. Window title 'METEOR STRIKE', 1728×972 (16:9, s
 
 **Remarks:**
 </td>
-<td>Tester: Lance. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance.</td>
 </tr>
 </table>
 
@@ -2102,7 +2047,7 @@ Checks that the Login screen sends the trimmed username and the password to `Acc
 
 **Remarks:**
 </td>
-<td>Tester: Lance. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance.</td>
 </tr>
 </table>
 
@@ -2200,7 +2145,7 @@ kid1 was created without the box, kid2 with 'Enable parental controls' and paren
 
 **Remarks:**
 </td>
-<td>Tester: Lance. Step 4 (KID1 and a:b) was run before the parent password existed (see VT-03 and VT-24); both were refused with 'That username is taken or not allowed.'. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. Step 4 (KID1 and a:b) was run before the parent password existed (see VT-03 and VT-24); both were refused with 'That username is taken or not allowed.'.</td>
 </tr>
 </table>
 
@@ -2298,7 +2243,7 @@ Checks the connection Main key handler → `GameScreen.onKey` → `GameLoop.hand
 
 **Remarks:**
 </td>
-<td>Tester: Lance. Glow, letter colours and the input-strip shake are drawn on a canvas, so the driver could not read them; check them by eye on Windows. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. Glow, letter colours and the input-strip shake are drawn on a canvas, so the driver could not read them; check them by eye on Windows.</td>
 </tr>
 </table>
 
@@ -2402,7 +2347,7 @@ Level 1 cleared (titan included): 'Game successfully saved' with NEXT LEVEL and 
 
 **Remarks:**
 </td>
-<td>Tester: Lance. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance.</td>
 </tr>
 </table>
 
@@ -2505,7 +2450,7 @@ With 10 scores on level 1 (p01–p10, 100–1000), kid2's 240 went in at 9th pla
 </td>
 <td>
 
-Tester: Lance. The 2 · MARS tab was not opened in this run. Setup: `highscores.json` was filled with 10 example scores (test data). Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. The 2 · MARS tab was not opened in this run. Setup: `highscores.json` was filled with 10 example scores (test data).
 </td>
 </tr>
 </table>
@@ -2610,7 +2555,7 @@ Table columns: Username, Progress, Score, Time limit, Play hours; kid1, kid2 and
 
 **Remarks:**
 </td>
-<td>Tester: Lance. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance.</td>
 </tr>
 </table>
 
@@ -2714,7 +2659,7 @@ NORMAL saved `"difficulty": "MEDIUM"` in `progress.json`. HARDCORE started 'LEVE
 
 **Remarks:**
 </td>
-<td>Tester: Lance. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance.</td>
 </tr>
 </table>
 
@@ -2814,7 +2759,7 @@ Checks that starting a level asks `isOverPlayTimeLimit()` and `isOutsidePlayWind
 </td>
 <td>
 
-Tester: Lance. Setup: kid3's `playTimeUsedSeconds` was set to 60 in `credentials.json` (test data), because game time runs slower than real time on the virtual display. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. Setup: kid3's `playTimeUsedSeconds` was set to 60 in `credentials.json` (test data), because game time runs slower than real time on the virtual display.
 </td>
 </tr>
 </table>
@@ -2825,15 +2770,9 @@ Tester: Lance. Setup: kid3's `playTimeUsedSeconds` was set to 60 in `credentials
 
 ### Approach
 
-Validation testing checks that the game we built does what the requirements from requirements modelling say. Each test case below takes one requirement (or a small group of related ones) and checks it **from the user's point of view, through the GUI**, without relying on knowledge of the code. This is **black-box** testing. Test inputs are chosen by:
+Validation testing asks: does the finished game do what our requirements say? Each case takes one requirement (or a few related ones) and checks it the way a user would, through the screen and without looking at the code. Inputs come from equivalence classes (valid or invalid passwords, locked or unlocked levels, parent or player), boundary values (5 vs 6 password characters, exactly 10 asteroids, 3 charges, a 1-minute limit) and our use cases. When JUnit already checks the rule underneath, the test is listed under Automation, but the manual case still has to pass: only that shows the requirement works in the real game.
 
-* **equivalence partitioning:** for example valid or invalid passwords, locked or unlocked levels, normal or boss levels, parent or player users;
-* **boundary-value analysis:** for example a 5- or 6-character password, exactly 10 asteroids to clear level 1, 3 power-up charges, a 1-minute limit;
-* **use-case scenarios** taken from our use-case descriptions.
-
-Where a JUnit test already checks the underlying rule, it is listed under **Automation**. The manual test still has to be run, because only the manual test shows that the requirement is met in the delivered game.
-
-**General pre-requisites for every case:** the final build is started with `mvnw.cmd javafx:run` (or `mvnw javafx:run`). Unless the case says otherwise, start from an empty `data/` folder and create a player `kid1` with password `typ!ng#1`. Words on screen are random, so the tester types whatever word is shown.
+**Before every case:** start the game with `mvnw.cmd javafx:run`. Use a clean copy of the example `data/` folder, or move it aside when the case asks for an empty one (the cases that create `kid1` themselves). Words are random, so type whatever is on screen.
 
 ---
 
@@ -2939,7 +2878,7 @@ Manual (rule also checked by `AccountManagerTest.passwordRulesEnforced`)
 </td>
 <td>
 
-Tester: Lance. The valid password used was `typ!ng#1`. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. The valid password used was `typ!ng#1`.
 </td>
 </tr>
 </table>
@@ -3041,7 +2980,7 @@ Manual (`AccountManagerTest.loginWrongPasswordFails`, `loginMissingAccountFails`
 
 **Remarks:**
 </td>
-<td>Tester: Lance. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance.</td>
 </tr>
 </table>
 
@@ -3145,7 +3084,7 @@ Manual (`AccountManagerTest.createDuplicateUsernameFails`, `JsonDataRepositoryTe
 
 **Remarks:**
 </td>
-<td>Tester: Lance. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance.</td>
 </tr>
 </table>
 
@@ -3248,7 +3187,7 @@ Manual (`GameLoopTest.firstLetterLocksTarget`, `typingWordDestroysAsteroid`, `up
 </td>
 <td>
 
-Tester: Lance. Upper-case typing and repeats within 20 words were not tried here (covered by `GameLoopTest` and `WordBankTest`). Visual effects are drawn on a canvas and were not read by the driver. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. Upper-case typing and repeats within 20 words were not tried here (covered by `GameLoopTest` and `WordBankTest`). Visual effects are drawn on a canvas and were not read by the driver.
 </td>
 </tr>
 </table>
@@ -3349,7 +3288,7 @@ Manual (`ScoreTest.destroyingAsteroidsAwardsPoints`, `incorrectKeystrokeDeductsP
 </td>
 <td>
 
-Tester: Lance. Step 5 was not measured one asteroid at a time; level 5 on Normal reached the titan with exactly 3000 points for 30 asteroids (100 each), which fits big asteroids. Medium and big points are covered by `ScoreTest` and `AsteroidScoringTest`. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. Step 5 was not measured one asteroid at a time; level 5 on Normal reached the titan with exactly 3000 points for 30 asteroids (100 each), which fits big asteroids. Medium and big points are covered by `ScoreTest` and `AsteroidScoringTest`.
 </td>
 </tr>
 </table>
@@ -3448,7 +3387,7 @@ Manual (`PlanetTest`, `GameLoopTest.gameOverWhenShieldGone`)
 
 **Remarks:**
 </td>
-<td>Tester: Lance. Run on level 2 because level 1 was already cleared, so the dialog said 0/15. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. Run on level 2 because level 1 was already cleared, so the dialog said 0/15.</td>
 </tr>
 </table>
 
@@ -3546,7 +3485,7 @@ Manual (`GameLoopTest.levelClearedAfterRequiredAsteroids`, `LevelSaverTest.clear
 
 **Remarks:**
 </td>
-<td>Tester: Lance. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance.</td>
 </tr>
 </table>
 
@@ -3641,7 +3580,7 @@ Manual (`GameLoopTest.levelClearedAfterRequiredAsteroids`, `LevelSaverTest.clear
 
 **Remarks:**
 </td>
-<td>Tester: Lance. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance.</td>
 </tr>
 </table>
 
@@ -3741,7 +3680,7 @@ Manual (`LevelTest.difficultyMultipliersAreCorrect`, `GameLoopTest.speedUsesDiff
 </td>
 <td>
 
-Tester: Lance. Asteroid counts in the first seconds and the speed-up were not measured: on the virtual display game time runs slower than real time, so timings mean little. Covered by `GameLoopTest` and `LevelTest`; check steps 1 and 3 by eye on Windows. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. Asteroid counts in the first seconds and the speed-up were not measured: on the virtual display game time runs slower than real time, so timings mean little. Covered by `GameLoopTest` and `LevelTest`; check steps 1 and 3 by eye on Windows.
 </td>
 </tr>
 </table>
@@ -3848,7 +3787,7 @@ Typing coloured asteroids added charges (for example '\[1\] SLOW TIME x1', '\[2\
 </td>
 <td>
 
-Tester: Lance. Step 2 (the maximum of 3) was not reached because power-up asteroids are random; covered by `PowerUpInventoryTest`. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. Step 2 (the maximum of 3) was not reached because power-up asteroids are random; covered by `PowerUpInventoryTest`.
 </td>
 </tr>
 </table>
@@ -3949,7 +3888,7 @@ Manual (`GameLoopTest.slowTimeSlowsAsteroids`, `slowTimeWearsOff`, `megaBlastCle
 </td>
 <td>
 
-Tester: Lance. When Slow Time was pressed there were no asteroids on screen, so the slow-down was not measured, and the Grapeshot blast on nearby asteroids was not observed. Both are covered by `GameLoopTest`. Repeat steps 1 and 3 on Windows. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. When Slow Time was pressed there were no asteroids on screen, so the slow-down was not measured, and the Grapeshot blast on nearby asteroids was not observed. Both are covered by `GameLoopTest`. Repeat steps 1 and 3 on Windows.
 </td>
 </tr>
 </table>
@@ -4050,7 +3989,7 @@ Manual (`BossTest`, `GameLoopTest` boss tests)
 </td>
 <td>
 
-Tester: Lance. Step 3 could not be seen on its own: with no typing, asteroids emptied the shield (5 → 0) in under 15 s, before the titan's first attack. The 10 s attack is covered by `GameLoopTest`. A player who stops typing in a titan fight loses very fast; check if that is intended. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. Step 3 could not be seen on its own: with no typing, asteroids emptied the shield (5 → 0) in under 15 s, before the titan's first attack. The 10 s attack is covered by `GameLoopTest`. A player who stops typing in a titan fight loses very fast; check if that is intended.
 </td>
 </tr>
 </table>
@@ -4152,7 +4091,7 @@ Manual (`GameLoopTest.pauseStopsTheLoop`, `zeroKeyTogglesPause`, `restartResetsE
 
 **Remarks:**
 </td>
-<td>Tester: Lance. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance.</td>
 </tr>
 </table>
 
@@ -4253,7 +4192,7 @@ Manual (`GameLoopTest.tutorialUsesTutorialWord`, `tutorialPlanetTakesNoDamage`, 
 
 **Remarks:**
 </td>
-<td>Tester: Lance. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance.</td>
 </tr>
 </table>
 
@@ -4354,7 +4293,7 @@ Every level end showed 'Game successfully saved'. The same `data/` folder was us
 
 **Remarks:**
 </td>
-<td>Tester: Lance. The window was closed by ending the process, not with the X button: the virtual display has no window manager. Test the X button on Windows (ST-05). Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. The window was closed by ending the process, not with the X button: the virtual display has no window manager. Test the X button on Windows (ST-05).</td>
 </tr>
 </table>
 
@@ -4454,7 +4393,7 @@ Manual (`HighScoreBoardTest.keepsOnlyTopTen`, `LevelSaverTest.onlyPersonalBestsG
 </td>
 <td>
 
-Tester: Lance. Step 1 (a lower second score is not added) was not repeated in the GUI; covered by `HighScoreBoardTest` and `LevelSaverTest`. Setup: `highscores.json` was filled with 10 example scores (test data). Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. Step 1 (a lower second score is not added) was not repeated in the GUI; covered by `HighScoreBoardTest` and `LevelSaverTest`. Setup: `highscores.json` was filled with 10 example scores (test data).
 </td>
 </tr>
 </table>
@@ -4553,7 +4492,7 @@ Manual (`StatisticsTest`, `LevelSaverTest.statisticsAreUpdated`)
 
 **Remarks:**
 </td>
-<td>Tester: Lance. 'Total points' means different things on the two tabs. SESSION adds every score of this login, tutorial included (190 + 248 = 438). LIFETIME adds only the best score of each level (248). So SESSION can be higher than LIFETIME, which looks wrong to a player. Words typed also counts tutorial words on SESSION but not on LIFETIME. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. 'Total points' means different things on the two tabs. SESSION adds every score of this login, tutorial included (190 + 248 = 438). LIFETIME adds only the best score of each level (248). So SESSION can be higher than LIFETIME, which looks wrong to a player. Words typed also counts tutorial words on SESSION but not on LIFETIME.</td>
 </tr>
 </table>
 
@@ -4659,7 +4598,7 @@ On a folder with no parent password: 'No parent password yet. Choose one to set 
 </td>
 <td>
 
-Tester: Lance. In this run the password was set through the create-account popup (IT-18), so the 'Use 4 or more characters.' and 'Passwords don't match.' messages of steps 1–2 were not shown on this build. By design (`AccountManager.login`) the parent password also logs into any player account; check that this is in the requirements. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. In this run the password was set through the create-account popup (IT-18), so the 'Use 4 or more characters.' and 'Passwords don't match.' messages of steps 1–2 were not shown on this build. By design (`AccountManager.login`) the parent password also logs into any player account; check that this is in the requirements.
 </td>
 </tr>
 </table>
@@ -4764,7 +4703,7 @@ kid1, kid2 and kid3 were listed. 'STATS · KID2' showed lifetime stats, current 
 
 **Remarks:**
 </td>
-<td>Tester: Lance. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance.</td>
 </tr>
 </table>
 
@@ -4867,7 +4806,7 @@ Manual (`CredentialsTest.dailyPlayTimeStartsOverNextDay`, `weeklyPlayTimeLastsSe
 </td>
 <td>
 
-Tester: Lance. Setup: kid3's time used was set to 60 s in `credentials.json` (test data). Step 5 (changing the PC date) was not run; the daily and weekly reset is covered by `CredentialsTest`. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. Setup: kid3's time used was set to 60 s in `credentials.json` (test data). Step 5 (changing the PC date) was not run; the daily and weekly reset is covered by `CredentialsTest`.
 </td>
 </tr>
 </table>
@@ -4966,7 +4905,7 @@ The Sound ON/OFF choice is saved and loaded again correctly (IT-17, IT-23). The 
 
 **Remarks:**
 </td>
-<td>Tester: Lance. Add sound effects, or remove the sound setting and requirement. The test machine has no audio device; this result comes from the code as well as the run. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. Add sound effects, or remove the sound setting and requirement. The test machine has no audio device; this result comes from the code as well as the run.</td>
 </tr>
 </table>
 
@@ -5066,7 +5005,7 @@ Without touching the mouse:<br>1. On the main menu press Enter (LOG IN is focuse
 </td>
 <td>
 
-Tester: Lance. F11 could not be confirmed: the virtual display has no window manager, and the window size did not change (`Main` does call `setFullScreen`). Planet keys 1–5 on SELECT LEVEL and the focus glow were not tried. Do these on Windows. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. F11 could not be confirmed: the virtual display has no window manager, and the window size did not change (`Main` does call `setFullScreen`). Planet keys 1–5 on SELECT LEVEL and the focus glow were not tried. Do these on Windows.
 </td>
 </tr>
 </table>
@@ -5168,7 +5107,7 @@ Manual (`JsonDataRepositoryTest.corruptAccountFileReturnsNull`, `corruptHighScor
 
 **Remarks:**
 </td>
-<td>Tester: Lance. The player is not told that a file was damaged; their data is reset without warning. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. The player is not told that a file was damaged; their data is reset without warning.</td>
 </tr>
 </table>
 
@@ -5272,7 +5211,7 @@ All 10 names (`a/b`, `a\b`, `a:b`, `a*b`, `a?b`, `a"b`, `a<b`, `a>b`, `a|b`, `..
 
 **Remarks:**
 </td>
-<td>Tester: Lance. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance.</td>
 </tr>
 </table>
 
@@ -5370,7 +5309,7 @@ Partly: `CreditsTest` (6 tests) checks the credit text; the screen itself is man
 
 **Remarks:**
 </td>
-<td>Tester: Lance. The Exit dialog was closed with Esc rather than NO. The player screen footer says 'Group 1 · Fall 2026' while the main menu says 'Team 1'; the team may want one wording. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. The Exit dialog was closed with Esc rather than NO. The player screen footer says 'Group 1 · Fall 2026' while the main menu says 'Team 1'; the team may want one wording.</td>
 </tr>
 </table>
 
@@ -5471,7 +5410,7 @@ Partly: `PlayWindowTest` (IT-14); the screens are manual.
 
 **Remarks:**
 </td>
-<td>Tester: Lance. The test machine's clock read about 3:50 AM during the run, so 4 PM–8 PM was outside the window and 8 PM–7 AM inside it. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. The test machine's clock read about 3:50 AM during the run, so 4 PM–8 PM was outside the window and 8 PM–7 AM inside it.</td>
 </tr>
 </table>
 
@@ -5571,8 +5510,213 @@ Partly: `AsteroidScoringTest.sizeComesFromWordLength`, `gameLoopUsesDifficultyAn
 </td>
 <td>
 
-Tester: Lance. Medium and big sizes were checked from the score totals, not word by word, and How to Play step 3 was not read in this run. Covered by `AsteroidScoringTest`. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.
+Tester: Lance. Medium and big sizes were checked from the score totals, not word by word, and How to Play step 3 was not read in this run. Covered by `AsteroidScoringTest`.
 </td>
+</tr>
+</table>
+
+#### VT-28
+
+<table>
+<tr>
+<td>
+
+**Test Case Name:**
+</td>
+<td>
+
+**VT-28: Change your own password**
+</td>
+</tr>
+<tr>
+<td>
+
+**Test Case Description:**
+</td>
+<td>A logged-in player can change their password from STATS & SETTINGS. They need their current password, and the new one must follow the password rule. A player with parental controls also needs the parent password, and typing it does not unlock parent mode.</td>
+</tr>
+<tr>
+<td>
+
+**Test Steps:**
+</td>
+<td>
+
+1\. Log in as `kid2` (no parental controls). STATS & SETTINGS → CHANGE PASSWORD.<br>2. Wrong current password → SAVE.<br>3. Right current password, new password `weak` → SAVE.<br>4. New `n3w!pa$s`, confirm `n3w!pa$t` → SAVE.<br>5. Confirm `n3w!pa$s` → SAVE.<br>6. Log out. Log in with the old password, then the new one.<br>7. Log in as `kid1` (parental controls) and open CHANGE PASSWORD. Enter a valid new password with parent password `nope`, then `teach`.<br>8. Open PARENT / TEACHER MENU.
+</td>
+</tr>
+<tr>
+<td>
+
+**Pre-Requisites:**
+</td>
+<td>
+
+Example `data/` folder (kid1, kid2, parent password `teach`).
+</td>
+</tr>
+<tr>
+<td>
+
+**Expected Results:**
+</td>
+<td>
+
+1: no parent password field for kid2. 2: "Your current password is wrong." 3: the password rule. 4: "New passwords don't match." 5: "PASSWORD CHANGED". 6: the old password fails, the new one works. 7: "Parent password (required)" is shown; `nope` gives "Wrong parent password. Your account has parental controls, so a parent must agree.", `teach` changes it. 8: the parent password is still asked for.
+</td>
+</tr>
+<tr>
+<td>
+
+**Test Category:**
+</td>
+<td>Validation test (black box: equivalence classes)</td>
+</tr>
+<tr>
+<td>
+
+**Requirement:**
+</td>
+<td>Account management; parental controls</td>
+</tr>
+<tr>
+<td>
+
+**Automation:**
+</td>
+<td>Manual (AccountManagerTest.changeOwnPasswordReportsEachProblem, controlledPlayerChangesOwnPasswordWithParentPassword, uncontrolledPlayerChangesOwnPasswordWithoutParent)</td>
+</tr>
+<tr>
+<td>
+
+**Date Run:**
+</td>
+<td>2026-12-05</td>
+</tr>
+<tr>
+<td>
+
+**Pass/Fail:**
+</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>
+
+**Test Results:**
+</td>
+<td>
+
+Every step gave the expected message. kid2's old password was refused and `n3w!pa$s` logged in. kid1 needed the parent password: `nope` was refused, `teach` worked, and PARENT / TEACHER MENU still asked for the password afterwards. Both `credentials.json` files held the new passwords. 15 of 15 checks passed.
+</td>
+</tr>
+<tr>
+<td>
+
+**Remarks:**
+</td>
+<td>Tester: Lance. New in the 2026-12-05 code.</td>
+</tr>
+</table>
+
+#### VT-29
+
+<table>
+<tr>
+<td>
+
+**Test Case Name:**
+</td>
+<td>
+
+**VT-29: Example save data loads**
+</td>
+</tr>
+<tr>
+<td>
+
+**Test Case Description:**
+</td>
+<td>
+
+The submission includes an example `data/` folder: a parent password and two players with saved progress, statistics and high scores. The game should load all of it without any setup.
+</td>
+</tr>
+<tr>
+<td>
+
+**Test Steps:**
+</td>
+<td>
+
+1\. Start the game with the example `data/` folder in the project folder.<br>2. Open HIGH SCORES.<br>3. Open PARENT / TEACHER with `teach`.<br>4. Log in as `kid1` / `typ!ng#1`. Check the player screen, STATS & SETTINGS → LIFETIME and SELECT LEVEL, then start a level.<br>5. Log in as `kid2` / `typ!ng#2` and check the same screens.
+</td>
+</tr>
+<tr>
+<td>
+
+**Pre-Requisites:**
+</td>
+<td>
+
+A clean copy of the example `data/` folder.
+</td>
+</tr>
+<tr>
+<td>
+
+**Expected Results:**
+</td>
+<td>2: level 1 lists kid2 330 and kid1 248. 3: kid1 "Level 4 of 5", 2,393, "60 min daily"; kid2 "Level 2 of 5", 330, "none". 4: kid1 has 2,393 points, levels 1–3 CLEARED and Neptune UNLOCKED, and LIFETIME shows Best WPM 31, Accuracy 94%, Errors 38, Words typed 152, Time played 0h 21m, Bosses defeated 3. 5: kid2 has 330 points, Moon CLEARED and Mars UNLOCKED.</td>
+</tr>
+<tr>
+<td>
+
+**Test Category:**
+</td>
+<td>Validation test (black box)</td>
+</tr>
+<tr>
+<td>
+
+**Requirement:**
+</td>
+<td>Data: example save state and statistics (1.2 Data)</td>
+</tr>
+<tr>
+<td>
+
+**Automation:**
+</td>
+<td>Manual</td>
+</tr>
+<tr>
+<td>
+
+**Date Run:**
+</td>
+<td>2026-12-05</td>
+</tr>
+<tr>
+<td>
+
+**Pass/Fail:**
+</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>
+
+**Test Results:**
+</td>
+<td>Every value above matched. Level 1 started normally for kid1.</td>
+</tr>
+<tr>
+<td>
+
+**Remarks:**
+</td>
+<td>Tester: Lance.</td>
 </tr>
 </table>
 
@@ -5582,7 +5726,7 @@ Tester: Lance. Medium and big sizes were checked from the score totals, not word
 
 ### Approach
 
-System testing checks Meteor Strike **as a whole, together with the other parts of the system it runs on**: the Java 25 runtime and JavaFX 25, the Maven wrapper, the operating system's file system (where `data/` is written), the display and its scaling, and the keyboard. These tests are **black box**: the tester uses only the built game and its documentation. They focus on end-to-end scenarios and non-functional requirements: platform support (Windows first), installation, persistence across restarts, display, performance, stability, and recovery from errors.
+System testing checks the game as a whole on the machines it will run on: Java 25 and JavaFX 25, the Maven wrapper, the file system where `data/` lives, the display and its scaling, and the keyboard. The tester only uses the built game and the README. The focus is end-to-end scenarios and non-functional requirements: Windows support, installing, saving across restarts, display, speed, stability and recovering from errors.
 
 **Target platforms:**
 
@@ -5642,7 +5786,7 @@ JDK 25 installed and `JAVA_HOME` set. Internet access for the first Maven downlo
 </td>
 <td>
 
-`BUILD SUCCESS`, with "Tests run: 274, Failures: 0, Errors: 0, Skipped: 0". No test leaves files in the project's `data/` folder.
+`BUILD SUCCESS`, with "Tests run: 277, Failures: 0, Errors: 0, Skipped: 0". No test leaves files in the project's `data/` folder.
 </td>
 </tr>
 <tr>
@@ -5685,7 +5829,7 @@ JDK 25 installed and `JAVA_HOME` set. Internet access for the first Maven downlo
 
 **Test Results:**
 </td>
-<td>Not run yet: must be run on Windows by the team</td>
+<td>Not run yet. Needs a Windows PC.</td>
 </tr>
 <tr>
 <td>
@@ -5694,7 +5838,7 @@ JDK 25 installed and `JAVA_HOME` set. Internet access for the first Maven downlo
 </td>
 <td>
 
-The same command (`./mvnw clean test`) passed on Linux with OpenJDK 25.0.5 on 2026-12-04: 274 tests, 0 failures, BUILD SUCCESS, and no files left in the project's `data/` folder.
+The same command (`./mvnw clean test`) passed on Linux with OpenJDK 25.0.5 on 2026-12-05: 277 tests, 0 failures, BUILD SUCCESS, and no files left in the project's `data/` folder.
 </td>
 </tr>
 </table>
@@ -5726,7 +5870,7 @@ The same command (`./mvnw clean test`) passed on Linux with OpenJDK 25.0.5 on 20
 </td>
 <td>
 
-1\. On P1, run `mvnw.cmd javafx:run`.<br>2. Check the window title, size and position, and the main menu with its credits.<br>3. Create an account, log in, and play level 1 until it ends.<br>4. Open every screen once.<br>5. Close with EXIT → SAVE &amp; EXIT.<br>6. Repeat on P2.
+1\. On P1, run `mvnw.cmd javafx:run`.<br>2. Check the window title, size and position, and the main menu with its credits.<br>3. Log in as `kid1` (example data) and play a level until it ends.<br>4. Open every screen once.<br>5. Close with EXIT → YES.<br>6. Repeat on P2.
 </td>
 </tr>
 <tr>
@@ -5783,7 +5927,7 @@ The same command (`./mvnw clean test`) passed on Linux with OpenJDK 25.0.5 on 20
 
 **Test Results:**
 </td>
-<td>Not run yet: must be run on Windows by the team</td>
+<td>Not run yet. Needs a Windows PC.</td>
 </tr>
 <tr>
 <td>
@@ -5887,7 +6031,7 @@ ST-02 passes. Back up any existing `data\`.
 
 **Test Results:**
 </td>
-<td>To be filled in by the tester on Windows</td>
+<td>Not run yet. Needs a Windows PC.</td>
 </tr>
 <tr>
 <td>
@@ -5985,7 +6129,7 @@ Risk found in code review: `JsonDataRepository.playerFolder` blocks `/ \ : * ? "
 
 **Test Results:**
 </td>
-<td>Not run yet: must be run on Windows by the team</td>
+<td>Not run yet. Needs a Windows PC.</td>
 </tr>
 <tr>
 <td>
@@ -6096,7 +6240,7 @@ More than 8 separate runs of the game used the same `data/` folder. Accounts, pr
 
 **Remarks:**
 </td>
-<td>Tester: Lance. The X button was not tested (no window manager on the virtual display). Run steps 1–4 on Windows. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. The X button was not tested (no window manager on the virtual display). Run steps 1–4 on Windows.</td>
 </tr>
 </table>
 
@@ -6110,7 +6254,7 @@ More than 8 separate runs of the game used the same `data/` folder. Accounts, pr
 </td>
 <td>
 
-**ST-06: Exit dialog choices**
+**ST-06: Exit dialogs**
 </td>
 </tr>
 <tr>
@@ -6118,7 +6262,7 @@ More than 8 separate runs of the game used the same `data/` folder. Accounts, pr
 
 **Test Case Description:**
 </td>
-<td>Checks the three choices in the "LEAVE THE GAME?" dialog: SAVE & EXIT, EXIT WITHOUT SAVING and CANCEL.</td>
+<td>Both EXIT buttons ask "ARE YOU SURE?" before closing. On the player screen the question is "Do you want to exit the game?" and YES saves once more, then closes. On the main menu it is "Exit Meteor Strike?". NO or Esc keeps the game open.</td>
 </tr>
 <tr>
 <td>
@@ -6127,7 +6271,7 @@ More than 8 separate runs of the game used the same `data/` folder. Accounts, pr
 </td>
 <td>
 
-1\. From the player screen click EXIT → CANCEL (and also try Esc).<br>2. Change a setting, then EXIT → SAVE &amp; EXIT. Restart and check the setting.<br>3. Clear a level, return to the menu, then EXIT → EXIT WITHOUT SAVING. Restart and check.<br>4. From the main menu (nobody logged in) click EXIT → NO, then EXIT → YES.
+1\. Player screen: EXIT → NO, then EXIT → Esc.<br>2. Change a setting, then EXIT → YES. Restart and check the setting.<br>3. Main menu (nobody logged in): EXIT → NO, then EXIT → YES.
 </td>
 </tr>
 <tr>
@@ -6135,14 +6279,17 @@ More than 8 separate runs of the game used the same `data/` folder. Accounts, pr
 
 **Pre-Requisites:**
 </td>
-<td>Logged in.</td>
+<td>
+
+Logged in as `kid2` (example data).
+</td>
 </tr>
 <tr>
 <td>
 
 **Expected Results:**
 </td>
-<td>1: the dialog closes and the menu stays. 2: the game closes and the setting is kept. 3: the level clear is still saved, because the autosave already happened at the end of the level. 4: "Exit Meteor Strike?"; NO keeps the menu, YES closes the game.</td>
+<td>1: the dialog closes and the player screen stays. 2: the game closes and the setting is kept. 3: "Exit Meteor Strike?"; NO keeps the menu, YES closes the game.</td>
 </tr>
 <tr>
 <td>
@@ -6170,28 +6317,31 @@ More than 8 separate runs of the game used the same `data/` folder. Accounts, pr
 
 **Date Run:**
 </td>
-<td>2026-12-04</td>
+<td>2026-12-05</td>
 </tr>
 <tr>
 <td>
 
 **Pass/Fail:**
 </td>
-<td>Pass (partial, Linux)</td>
+<td>Pass (Linux)</td>
 </tr>
 <tr>
 <td>
 
 **Test Results:**
 </td>
-<td>Player screen: EXIT → CANCEL and EXIT → Esc closed 'LEAVE THE GAME?' and stayed on the menu; SAVE & EXIT closed the game. Main menu: EXIT showed 'Exit Meteor Strike?' with YES and NO, and Esc closed it.</td>
+<td>
+
+Player screen: 'ARE YOU SURE?' / 'Do you want to exit the game?'. NO and Esc both closed it and START NEW GAME was still there. After choosing HARDCORE, YES closed the game and `progress.json` held `"difficulty": "HARDCORE"`. Main menu: 'Exit Meteor Strike?'; NO kept the menu, YES closed the game.
+</td>
 </tr>
 <tr>
 <td>
 
 **Remarks:**
 </td>
-<td>Tester: Lance. EXIT WITHOUT SAVING (step 3), NO and YES on the main-menu dialog, and checking the setting after SAVE & EXIT were not run. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. The setting was checked in the file, not by restarting. Still to run on Windows.</td>
 </tr>
 </table>
 
@@ -6271,7 +6421,7 @@ The tests pass. The game runs the same as on Windows, with saves in `data/`.
 
 **Date Run:**
 </td>
-<td>2026-12-04</td>
+<td>2026-12-05</td>
 </tr>
 <tr>
 <td>
@@ -6287,7 +6437,7 @@ The tests pass. The game runs the same as on Windows, with saves in `data/`.
 </td>
 <td>
 
-Ubuntu 24.04 with OpenJDK 25.0.5: `./mvnw clean test` gave 274 tests, 0 failures, BUILD SUCCESS. The game ran on a 1920×1080 virtual display and saved to `data/players/`.
+Ubuntu 24.04 with OpenJDK 25.0.5: `./mvnw clean test` gave 277 tests, 0 failures, BUILD SUCCESS. On 2026-12-05 the newest code also started with `./mvnw javafx:run`. The game ran on a 1920×1080 virtual display and saved to `data/players/`.
 </td>
 </tr>
 <tr>
@@ -6383,7 +6533,7 @@ On P1:<br>1. At 1920×1080 and 100% scaling, start the game.<br>2. Set Windows d
 
 **Test Results:**
 </td>
-<td>Not run yet: must be run on Windows by the team</td>
+<td>Not run yet. Needs a Windows PC.</td>
 </tr>
 <tr>
 <td>
@@ -6478,7 +6628,7 @@ On P1:<br>1. At 1920×1080 and 100% scaling, start the game.<br>2. Set Windows d
 
 **Test Results:**
 </td>
-<td>To be filled in by the tester on Windows</td>
+<td>Not run yet. Needs a Windows PC.</td>
 </tr>
 <tr>
 <td>
@@ -6576,7 +6726,7 @@ On P1:<br>1. At 1920×1080 and 100% scaling, start the game.<br>2. Set Windows d
 
 **Test Results:**
 </td>
-<td>Not run yet: must be run on Windows by the team</td>
+<td>Not run yet. Needs a Windows PC.</td>
 </tr>
 <tr>
 <td>
@@ -6614,7 +6764,7 @@ On P1:<br>1. At 1920×1080 and 100% scaling, start the game.<br>2. Set Windows d
 </td>
 <td>
 
-1\. On P1, log in and start level 1.<br>2. While playing, in File Explorer deny write permission on `data\players\<user>` (Properties → Security → Deny Write).<br>3. Finish the level.<br>4. Change a setting and use EXIT → SAVE & EXIT.<br>5. Restore the permission. As a separate run, make the whole `data\` folder read-only before starting the game.
+1\. On P1, log in and start level 1.<br>2. While playing, in File Explorer deny write permission on `data\players\<user>` (Properties → Security → Deny Write).<br>3. Finish the level.<br>4. Change a setting and use EXIT → YES.<br>5. Restore the permission. As a separate run, make the whole `data\` folder read-only before starting the game.
 </td>
 </tr>
 <tr>
@@ -6674,7 +6824,7 @@ A backup of `data\`.
 
 **Test Results:**
 </td>
-<td>To be filled in by the tester on Windows</td>
+<td>Not run yet. Needs a Windows PC.</td>
 </tr>
 <tr>
 <td>
@@ -6778,7 +6928,7 @@ The save path `data` is relative to the working directory. Checks that a player'
 
 **Test Results:**
 </td>
-<td>Not run yet: must be run on Windows by the team</td>
+<td>Not run yet. Needs a Windows PC.</td>
 </tr>
 <tr>
 <td>
@@ -6889,7 +7039,7 @@ Parent password `teach`, with kid1, kid2 and kid3 all shown to the parent. kid3'
 
 **Remarks:**
 </td>
-<td>Tester: Lance. Run with 3 accounts across several game runs, not with s1–s3 on one Windows PC. Run on Linux (Ubuntu 24.04, OpenJDK 25.0.5, JavaFX 25) on a 1920×1080 virtual display. Keyboard and mouse input was sent by a script through an external test driver (xdotool); the driver read on-screen text and, for the asteroids, the game's own objects. The game code was not changed. Not yet run on Windows.</td>
+<td>Tester: Lance. Run with 3 accounts across several game runs, not with s1–s3 on one Windows PC.</td>
 </tr>
 </table>
 
@@ -6983,7 +7133,7 @@ Checks that a developer or marker can open the project in IntelliJ on Windows an
 
 **Test Results:**
 </td>
-<td>Not run yet: must be run on Windows by the team</td>
+<td>Not run yet. Needs a Windows PC.</td>
 </tr>
 <tr>
 <td>
@@ -7064,31 +7214,31 @@ Checks that a developer or marker can open the project in IntelliJ on Windows an
 
 **Date Run:**
 </td>
-<td>2026-12-04</td>
+<td>Not run yet</td>
 </tr>
 <tr>
 <td>
 
 **Pass/Fail:**
 </td>
-<td>Fail</td>
+<td>Not run</td>
 </tr>
 <tr>
 <td>
 
 **Test Results:**
 </td>
-<td>
-
-`README.md` in the newest code is still empty (one blank line), so a new user has no instructions to follow. Steps 1–3 cannot be done.
-</td>
+<td>Not run yet. Needs a clean Windows PC.</td>
 </tr>
 <tr>
 <td>
 
 **Remarks:**
 </td>
-<td>Tester: Lance. The assignment requires a full README (description, libraries with versions, Windows build and run steps, user guide, account details, parental controls). Write it, then run this test on a clean Windows PC.</td>
+<td>
+
+The README was written on 2026-12-05. Its commands were checked on Linux: `mvnw clean compile`, `mvnw clean test` (277 passed), `mvnw javafx:run`, running `Launcher` and `mvnw javadoc:javadoc`. The Windows install steps (JDK 25, JAVA_HOME) have not been tried yet.
+</td>
 </tr>
 </table>
 
@@ -7179,7 +7329,7 @@ During level 1 on P1:<br>1. Turn Caps Lock on and type a word.<br>2. Use the num
 
 **Test Results:**
 </td>
-<td>To be filled in by the tester on Windows</td>
+<td>Not run yet. Needs a Windows PC.</td>
 </tr>
 <tr>
 <td>
@@ -7199,6 +7349,7 @@ During level 1 on P1:<br>1. Turn Caps Lock on and type a word.<br>2. Use the num
 | Main menu and credits (3.1.3) | CreditsTest | IT-16 | VT-25 | ST-02 |
 | Account creation and password rules | AccountManagerTest, JsonDataRepositoryTest, CredentialsTest | IT-08, IT-18 | VT-01, VT-03 | ST-03, ST-04 |
 | Login / logout | AccountManagerTest | IT-08, IT-17 | VT-02 | ST-04, ST-05 |
+| Change your own password | AccountManagerTest | IT-08, IT-09 | VT-28 | ST-04 |
 | Typing and targeting asteroids (FR 3) | AsteroidTest, GameLoopTest | IT-01, IT-19 | VT-04 | ST-04, ST-09 |
 | Scoring, size by word length, penalty (FR 12, FR 80–82) | ScoreTest, AsteroidScoringTest | IT-01, IT-15 | VT-05, VT-27 | ST-04 |
 | Shield, status bar, game over (FR 13) | PlanetTest, GameLoopTest | IT-03, IT-19 | VT-06 | ST-04 |
@@ -7220,34 +7371,37 @@ During level 1 on P1:<br>1. Turn Caps Lock on and type a word.<br>2. Use the num
 | Windows-safe usernames (NFR 14) | JsonDataRepositoryTest | IT-13 | VT-24 | ST-03 |
 | Runs on Windows | none | none | none | ST-01, ST-02, ST-03, ST-14 |
 | Word bank (word tiers, no repeats) | WordBankTest | IT-02 | VT-04, VT-27 | ST-10 |
+| Example save data (1.2 Data) | none | IT-13 | VT-29 | ST-02, ST-15 |
 
 ---
 
-## 8. Why this plan is sufficient and complete
+## 8. Why this plan is enough
 
-* **Every class is covered at the right level.** All 20 back-end classes with behaviour have JUnit tests, and `Credits` from the UI package has its own (274 tests in 21 classes). The remaining types (`PowerUp`, `GameState`, `LevelSummary`, `DataRepository`) are enums, a record and an interface, exercised through the classes that use them. The other JavaFX classes cannot sensibly be unit tested, so they are covered by manual integration, validation and system tests.
-* **Every connection is covered.** The integration cases follow the architecture's dependency graph bottom-up. Every edge between components is exercised at least once: model → `GameLoop`, model → `JsonDataRepository` → `AccountManager` → `LevelSaver`, back end → `GameData` → each screen.
-* **Every user-visible requirement is traced.** The matrix in section 7 maps every requirement area to at least one validation test and one system test. Every validation test has a specific pass or fail criterion.
-* **Both kinds of fault are targeted.** White-box tests target logic faults (wrong branch, off-by-one, missing guard). Black-box tests target missing or misunderstood requirements, usability problems, and platform problems that code-based tests cannot see.
-* **Platform risk is covered.** Windows has its own system tests: build, launch, save-folder behaviour, reserved and case-insensitive file names, display scaling, and running from the IDE.
-* **The plan says what it does not cover.** Back-end-only features (section 1.2) and visual details (section 1.3) are listed openly instead of being left out without comment.
+* **Every class is tested at the right level.** All 20 back-end classes with behaviour, plus `Credits`, have JUnit tests (277 tests in 21 classes). The enums, record and interface are covered through the classes that use them. The JavaFX classes are covered by the manual tests.
+* **Every connection is tested.** The integration cases follow the dependency graph bottom-up, so every link is used at least once: model → `GameLoop`, model → `JsonDataRepository` → `AccountManager` → `LevelSaver`, and back end → `GameData` → each screen.
+* **Every requirement is traced.** Section 7 maps each requirement area to at least one validation and one system test, and each validation test has a clear pass/fail check.
+* **Both kinds of bug are targeted.** White-box tests find logic mistakes (wrong branch, off-by-one, missing check). Black-box tests find missing or misunderstood requirements, usability problems and platform problems the code can't show.
+* **Windows gets its own tests:** building, launching, the save folder, Windows file names, scaling and running from IntelliJ.
+* **We say what we don't cover** (sections 1.2 and 1.3) instead of leaving it out silently.
 
 ---
 
-## 9. Execution status (last update 2026-12-04)
+## 9. Where we are (2026-12-05)
 
 | Level | Cases | Run | Passed | Failed | Not run |
 |-------|-------|-----|--------|--------|---------|
-| Unit (JUnit methods) | 274 | 274 | 274 | 0 | 0 |
+| Unit (JUnit tests) | 277 | 277 | 277 | 0 | 0 |
 | Integration | 24 | 24 | 24 (1 partial) | 0 | 0 |
-| Validation | 27 | 27 | 25 (10 partial) | 2 (VT-17, VT-21) | 0 |
-| System | 16 | 5 | 4 (all partial or Linux only) | 1 (ST-15) | 11 (Windows / real hardware) |
+| Validation | 29 | 29 | 27 (10 partial) | 2 (VT-17, VT-21) | 0 |
+| System | 16 | 4 | 4 (partial or Linux only) | 0 | 12 (need Windows or real hardware) |
 
-* **Unit and automated integration tests (IT-01 to IT-15):** run with `mvnw clean test` on OpenJDK 25.0.5: 274 of 274 passed.
-* **Manual integration, validation and system tests:** run on Linux with a script that drove the real game. The game code was not changed. They still need a run on Windows, and the system tests marked "Not run" can only be done on Windows or on real hardware.
-* **"Partial":** some steps were not done in this run. The Remarks field says which, and which JUnit tests cover them.
-* **Open failures:**
-  * **VT-17:** SESSION and LIFETIME count "Total points" in different ways.
-  * **VT-21:** the game has no sound.
-  * **ST-15:** the README is empty.
-* **Other findings for the team** (not failures): corrupt save files are reset without telling the player (VT-23); the parent password also logs into any player account (VT-18); with no typing in a titan fight the shield can empty in under 15 s (VT-12); the credits say "Team 1" on the main menu and "Group 1" on the player screen (VT-25).
+* All 277 JUnit tests pass on the newest code, which covers IT-01 to IT-15.
+* Every manual case so far was run on Linux (see 2.3). **They all still need a Windows run**, and 12 system tests can only be done on Windows or real hardware.
+* "Partial" means some steps couldn't be done in that run; the Remarks say which, and which JUnit tests cover them.
+
+**Still failing:**
+
+* **VT-17:** "Total points" means different things on SESSION and LIFETIME.
+* **VT-21:** the game has no sound, even though there is a Sound setting.
+
+**Worth a look (not failures):** damaged save files are reset without telling the player (VT-23); the parent password also logs into any player account (VT-18); if you stop typing in a titan fight the shield can run out in under 15 s (VT-12); the credits say "Team 1" on the main menu but "Group 1" on the player screen (VT-25).
