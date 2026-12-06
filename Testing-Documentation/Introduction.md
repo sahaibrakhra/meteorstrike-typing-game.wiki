@@ -6,11 +6,11 @@ This document serves as the continuation and conclusion of the documentation asp
 
 * **Main Page:** Conveys the general structure of the testing documentation through a table of contents and gives the list of tasks completed by each group member
 * **Test Plan:** A structured strategy combining white-box (structural) and black-box (functional) testing across **Unit Testing**, **Integration Testing**, **Validation Testing**, and **System Testing** to show the quality and reliability of Meteor Strike and how it meets the requirements and objectives laid out throughout the documentation phases.
-* **Summary:** A wrap-up of testing readiness and a plain-language table of terms, notations, and acronyms for non-technical stakeholders.
+* **Summary:** A wrap-up of the documentation contents in a legible form for technical and non-technical stakeholders, with a glossary of technical terms for reference.
 
 ### References
 
-* [**Project Specification**](https://westernu.brightspace.com/d2l/le/lessons/201453/topics/3932882)**:** Team 1’s initial project brief and scope definition for **Meteor Strike**, outlining target users (kids learning/improving typing), core gameplay mechanics, and speed/accuracy goals.
+* [**Project Specification**](https://westernu.brightspace.com/d2l/le/lessons/201453/topics/3932882)**:** Team 1’s initial project brief definition for **Meteor Strike**, outlining target users (kids learning/improving typing), core gameplay mechanics, and speed/accuracy goals.
 * [**Planning Documentation**](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Planning-Documentation/Main-Page?redirected_from=Planning-Documentation)**:** Team schedules, milestone plans, task breakdowns, and GitLab repository/wiki organization notes.
-* [Design Documentation](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Design-Documentation/Main-Page): System design models, class/component structure, control and data flow diagrams, and UI/gameplay specifications used to guide implementation and integration testing.
-* [**Requirements Documentation**](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Requirements-Documentation/Main-Page)**:** Functional and non-functional requirements defining expected gameplay behaviour, scoring/accuracy calculations, usability for kids, and reliability standards.
+* [Design Documentation](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Design-Documentation/Main-Page): System design models, class/component structure, control and data flow diagrams, and UI/UX specifications used to guide implementation and execution.
+* [**Requirements Documentation**](https://gitlab.sci.uwo.ca/courses/2026/09/COMPSCI2212/group01/-/wikis/Requirements-Documentation/Main-Page)**:** Functional and non-functional requirements defining expected gameplay behaviour and properties for a successful product achieving overarching goals.
