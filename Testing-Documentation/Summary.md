@@ -27,10 +27,9 @@ The [Video Demo](https://youtu.be/t7OpIqLttmI) is also included in this document
 | UI | User Interface: everything the user sees and controls in the game, this includes the menus, forms, and keyboard shortcuts. |
 | VM | Virtual Machine: a simulated computer running inside another computer, used to help test different operating systems without actually having them. |
 | WPM | Words Per Minute: a measure of typing speed based on how many five-character words a player types each minute. |
-| IT-01 to IT-24 | Identifiers for the 24 Integration Test cases in Section 4. |
-| VT-01 to VT-27 | Identifiers for the 27 Validation Test cases in Section 5. |
-| ST-01 to ST-16 | Identifiers for the 16 System Test cases in Section 6. |
-| P1 to P4 | Labels for the four target test computers in Section 6. |
+| IT-01 to IT-04 | Identifiers for the 4 Integration Test cases in Section 4. |
+| VT-01 to VT-05 | Identifiers for the 5 Validation Test cases in Section 5. |
+| ST-01 to ST-02 | Identifiers for the 2 System Test cases in Section 6. |
 | → and :left_right_arrow: | Arrows showing how parts of the game connect: → means one part sends data or commands to another; :left_right_arrow: means two parts communicate both ways. |
 | @BeforeEach and @TempDir | JUnit test labels that reset test objects before each test (@BeforeEach) and create a temporary folder for file tests (@TempDir) so real save data is untouched. |
 | Pass (partial) | A test result meaning the steps executed passed, while specific steps noted in Remarks were left for Windows/hardware runs or checked by automated tests. |
@@ -45,8 +44,8 @@ The [Video Demo](https://youtu.be/t7OpIqLttmI) is also included in this document
 | Entry and Exit Criteria | The conditions needed to begin testing (entry) and the standards that must be met before the game is ready for release (exit). |
 | Equivalence Partitioning | Grouping similar inputs (such as valid vs. invalid passwords, or locked vs. unlocked levels) and testing representative examples from each group. |
 | Exception and Stack Trace | An exception is an error signal raised when something goes wrong; a stack trace is the technical error readout printed if an error is not handled. |
-| Fixture | Controlled sample data  such as small test word lists, used so automated tests can produce the same results every time for each test that requires them. |
-| GitLab and Merge Request | GitLab holds all of the team's code and documentation.  A merge request is a review step where code must pass tests before joining the main and stable version of the game. |
+| Fixture | Controlled sample data such as small test word lists, used so automated tests can produce the same results every time for each test that requires them. |
+| GitLab and Merge Request | GitLab holds all of the team's code and documentation. A merge request is a review step where code must pass tests before joining the main and stable version of the game. |
 | Gson | A library that converts game data to JSON and from JSON save files. |
 | Guard Clause | An early safety check that rejects invalid input before it can cause incorrect or unintended behavior. |
 | Integration Testing | Testing how separate, already-tested parts of the game work together once connected. |
@@ -55,7 +54,7 @@ The [Video Demo](https://youtu.be/t7OpIqLttmI) is also included in this document
 | JUnit 5 (Jupiter) | The automated testing framework used to run all 274 unit tests. |
 | Maven, Maven Wrapper, and Surefire | Maven builds the game and manages all of the libraries: the Maven Wrapper (mvnw / mvnw.cmd) lets anyone run Maven without installing it: Surefire is what runs the JUnit tests. |
 | Regression Test | A test added after fixing a bug to verify the fix made and make sure the bug does not come back. |
-| Stub | Placeholder piece of code to simulate what a missing component would do during testing.  |
+| Stub | Placeholder piece of code to simulate what a missing component would do during testing. |
 | System Testing | Testing the complete game on real computers to verify performance, stability, display scaling, saving, and Windows compatibility. |
 | Traceability Matrix | A table linking every project requirement to the test cases that verify it. |
 | Unit Testing | Testing each individual logic component on its own to confirm its rules and calculations work before connecting it to other parts. |
