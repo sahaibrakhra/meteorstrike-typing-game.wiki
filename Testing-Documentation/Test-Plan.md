@@ -13,11 +13,7 @@ this is a JavaFX typing game, Group 1's test plan for Meteor Strike
 
 ## 1. Scope
 
-We test everything a player, parent or teacher can reach from the screen.
-
-* **In scope:** accounts, gameplay, levels, titans, power-ups, saving, high scores, statistics, parent mode, example data.
-* **Not tested in the GUI:** `changeUsername`, music, sound effects, `highestLevel`, `levelPeakWpm`. No screen uses them. Unit tests cover them.
-* **Out of scope:** art checks, automated GUI tests, `data/` folder.
+Every visual object that players can directly interact with is tested, alongside containers for player information, to minimize observable errors. To be specific , we test accounts, gameplay, levels (including highest level unlocked), titans, power-ups, saving, high scores, statistics, parent mode, example data. By contrast, we do not employ art checks, automated GUI tests, tests for `data/` folder.
 
 ---
 
@@ -28,7 +24,7 @@ We test everything a player, parent or teacher can reach from the screen.
 * **Order:** unit, integration (bottom-up), validation, system.
 * **Environment:** Java 25, JavaFX 25, Gson 2.13.2, JUnit 5.13.4, Maven wrapper.
 * **Test data:** JUnit uses temporary folders. Manual tests use the example `data/` folder (kid1, kid2, parent password `teach`).
-* **Manual runs so far:** Linux, Ubuntu 24.04, OpenJDK 25.0.5. 
+* **Manual runs so far:** Linux, Ubuntu 24.04, OpenJDK 25.0.5.
 * **Exit criteria:** all JUnit tests pass, every case passes.
 
 ---
@@ -41,7 +37,7 @@ We unit test every class in `meteorstrike.logic`.
 
 We use JUnit 5.
 
-White box tests cover every branch. 
+White box tests cover every branch.
 
 Black box tests use one value per class: good and bad passwords, safe and unsafe usernames, parent and player.
 
