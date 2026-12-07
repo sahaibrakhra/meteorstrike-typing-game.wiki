@@ -19,12 +19,7 @@ Every visual object that players can directly interact with is tested, alongside
 
 ## 2. Approach
 
-* **White box:** cases come from the code. We test every branch and boundary.
-* **Black box:** cases come from the requirements. We use classes, boundary values and use cases.
-* **Environment:** Java 25, JavaFX 25, Gson 2.13.2, JUnit 5.13.4, Maven wrapper.
-* **Test data:** JUnit uses temporary folders. Manual tests use the example `data/` folder (kid1, kid2, parent password `teach`).
-* **Manual runs so far:** Linux, Ubuntu 24.04, OpenJDK 25.0.5.
-* **Exit criteria:** all JUnit tests pass, every case passes.
+As per the outline, we will be utilizing a combination of white and black box methodology. For the former, cases will be constructed based on the code where the goal is to test every branch and boundary. The latter entails cases being constructed from the requirements/goals set during our project planning. Classes, boundary values, and use cases will be the foundation.Our testing will be conducted inside the previously established environment that utilizes: Java 25, JavaFX 25, Gson 2.13.2, JUnit 5.13.4, Maven wrapper. Moreover, our manual tests only cover Windows 11 with OpenJDK 25.0.5.Acceptance of the quality will only occur if, and only if, every JUnit test passes--every CASE passes.
 
 ---
 
