@@ -1,11 +1,11 @@
 # 1.3 Test Plan — Meteor Strike
 
-Group 1's test plan for Meteor Strike, a JavaFX typing game.
+this is a JavaFX typing game, Group 1's test plan for Meteor Strike
 
 | Level | Covers | Technique | Run |
 |-------|--------|-----------|-----|
-| Unit | Each back-end class alone | White box + black box | 277 JUnit tests |
-| Integration | Classes joined bottom-up | Mostly white box | 3 JUnit + 1 manual |
+| Unit | Each back end class | White box and black box | 277 JUnit tests |
+| Integration | Classes joined together | Mostly white box | 3 JUnit + 1 manual |
 | Validation | Main requirements in the game | Black box | Manual |
 | System | Whole game on real machines | Black box | Manual |
 
@@ -17,19 +17,19 @@ We test everything a player, parent or teacher can reach from the screen.
 
 * **In scope:** accounts, gameplay, levels, titans, power-ups, saving, high scores, statistics, parent mode, example data.
 * **Not tested in the GUI:** `changeUsername`, music, sound effects, `highestLevel`, `levelPeakWpm`. No screen uses them. Unit tests cover them.
-* **Out of scope:** pixel-level art checks, automated GUI tests, `data/` folder security.
+* **Out of scope:** art checks, automated GUI tests, `data/` folder.
 
 ---
 
 ## 2. Approach
 
 * **White box:** cases come from the code. We test every branch and boundary.
-* **Black box:** cases come from the requirements. We use equivalence classes, boundary values and use cases.
+* **Black box:** cases come from the requirements. We use classes, boundary values and use cases.
 * **Order:** unit, integration (bottom-up), validation, system.
-* **Environment:** Java 25, JavaFX 25, Gson 2.13.2, JUnit 5.13.4, Maven wrapper. Target: Windows 10/11.
+* **Environment:** Java 25, JavaFX 25, Gson 2.13.2, JUnit 5.13.4, Maven wrapper.
 * **Test data:** JUnit uses temporary folders. Manual tests use the example `data/` folder (kid1, kid2, parent password `teach`).
-* **Manual runs so far:** Linux, Ubuntu 24.04, OpenJDK 25.0.5. A script sent the keys and read the screen. No game code was changed.
-* **Exit criteria:** all JUnit tests pass, every case passes, at least one Windows system test passes.
+* **Manual runs so far:** Linux, Ubuntu 24.04, OpenJDK 25.0.5. 
+* **Exit criteria:** all JUnit tests pass, every case passes.
 
 ---
 
@@ -37,15 +37,13 @@ We test everything a player, parent or teacher can reach from the screen.
 
 ### Approach
 
-We unit test every class in `meteorstrike.logic`. It holds all the game rules. It has no JavaFX code, so tests run fast without a window. `Credits` is also tested. The JavaFX screens are tested by hand.
+We unit test every class in `meteorstrike.logic`.
 
-We use JUnit 5 with Maven Surefire. `@TempDir` keeps save tests away from real data. A seeded `Random` and fixed word files make results repeatable. Dates and times are passed in, not read from the clock.
+We use JUnit 5.
 
-White-box tests cover every branch. Examples: lose before win, each typing path, each free Mega Blast rule.
+White box tests cover every branch. 
 
-Boundary tests: shield 1 → 0, 3 power-up charges, 10 vs 11 high scores, 5 vs 6 password characters, day 1 vs day 7 of a time limit.
-
-Black-box tests use one value per class: good and bad passwords, safe and unsafe usernames, parent and player. Corrupt files must not crash the game.
+Black box tests use one value per class: good and bad passwords, safe and unsafe usernames, parent and player.
 
 ### How to run
 
