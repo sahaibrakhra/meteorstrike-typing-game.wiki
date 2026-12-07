@@ -13,7 +13,7 @@ this is a JavaFX typing game, Group 1's test plan for Meteor Strike
 
 ## 1. Scope
 
-Every visual object that players can directly interact with is tested, alongside containers for player information, to minimize observable errors. To be specific , we test accounts, gameplay, levels (including highest level unlocked), titans, power-ups, saving, high scores, statistics, parent mode, example data. By contrast, we do not employ art checks, automated GUI tests, tests for `data/` folder.
+Every visual object that players can directly interact with is tested, alongside containers for player information, to minimize observable errors. To be specific, we test accounts, gameplay, levels (including highest level unlocked), titans, power-ups, saving, high scores, statistics, parent mode, example data. By contrast, we do not employ art checks, automated GUI tests, tests for `data/` folder.
 
 ---
 
