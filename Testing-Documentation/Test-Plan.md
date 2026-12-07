@@ -21,7 +21,6 @@ Every visual object that players can directly interact with is tested, alongside
 
 * **White box:** cases come from the code. We test every branch and boundary.
 * **Black box:** cases come from the requirements. We use classes, boundary values and use cases.
-* **Order:** unit, integration (bottom-up), validation, system.
 * **Environment:** Java 25, JavaFX 25, Gson 2.13.2, JUnit 5.13.4, Maven wrapper.
 * **Test data:** JUnit uses temporary folders. Manual tests use the example `data/` folder (kid1, kid2, parent password `teach`).
 * **Manual runs so far:** Linux, Ubuntu 24.04, OpenJDK 25.0.5.
